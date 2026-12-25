@@ -753,6 +753,24 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cb
 @media(max-width:720px){.sdFilters{grid-template-columns:1fr 1fr}.sdFilters label:first-child{grid-column:1/-1}.sdFilters :is(input,select),.sdDate input,.sdTable .btn,.sdNew :is(input,select,.btn),#sd-plan :is(input,.btn),#sd-status :is(input,.btn){min-height:44px}
  .sdTable,.sdTable tbody{display:block}.sdTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sdTable tr:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
  .panel table.sdTable:not(.strip) td{display:block;border:0;padding:0;min-width:0;height:auto;font-size:13px;text-align:left;overflow-wrap:anywhere}.sdTable td:first-child{grid-column:1/-1}.sdTable td:first-child small{display:inline;margin-left:8px}[aria-label="Katalog sumber daya"] :is([data-label=Tipe] small,[data-label="Dipakai WO"],[data-label=Satuan]){display:none!important}[aria-label="Pemetaan yang menunggu RTM"] [data-label="Belum jelas"]{grid-column:1/-1}[aria-label="Rencana draf"] td:last-child{align-self:center;justify-self:end}.sdTable td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--mut)}}
+/* M10.2 persiapan per metode */
+.prep{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;background:#fff}.prep header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.prep h3{margin:0;font-size:14.5px}.prep .templateFieldGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.prep .waFacts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.prep small{color:var(--mut)}
+.prep details{border-top:1px solid var(--line);padding:10px 0;margin-top:10px}.prep summary{cursor:pointer;font-weight:600;font-size:13.5px}.prep details>div{margin-top:10px}.prepCheck{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px;font-size:13.5px}.prepCheck input{margin-top:3px}
+.prepPhase{border:0;padding:0;margin:0 0 12px;display:flex;gap:18px;align-items:center}.prepPhase legend{font-weight:600;font-size:13px;margin-bottom:6px}.prepPhase label{display:flex;gap:6px;align-items:center;min-height:32px}
+.prepGate{border-top:1px solid var(--line);padding-top:10px;margin:10px 0 0;font-size:13.5px;color:var(--mut)}.vdim+.kv{margin-top:14px}
+.rsHead{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;align-items:center}.rsSingle td.n{text-align:right}.rsDoc{overflow-x:auto}.rsDoc td:last-child{min-width:150px}.rsSingle td{vertical-align:top}.rsSingle td div+div{margin-top:4px}.rsTools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}.rsJump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.rsChart{margin-top:14px;scroll-margin-top:70px}.rsChart h4{margin:0 0 6px;font-size:14px}.rsChart circle{cursor:pointer}.rsChart circle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.rsSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.rsMatrix{max-height:480px;overflow:auto;border:1px solid var(--line);border-radius:8px}.rsMatrix table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}.rsMatrix :is(th,td){padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}.rsMatrix thead th{position:sticky;top:0;z-index:2;background:#f5f4f0}.rsMatrix tr>th:first-child{position:sticky;left:0;z-index:1;text-align:left}.rsMatrix thead th:first-child{z-index:3}.rsMatrix .rsGrp th{background:#faf9f6;text-align:left}.rsMatrix .rsGrp span{position:sticky;left:10px}.rsMatrix tbody th i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}.rsMatrix .on{background:#e6f0f1}.rsMatrix .st-warn{color:#8a5a00;font-weight:600}.rsMatrix .st-bad{color:#b42318;font-weight:600}.rsMatrix .mlink{display:inline;min-height:0;border:0;background:none;padding:2px 0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:720px){.panel .rsSingle [data-rs-k=nilai],.sdTable td.evWide{grid-column:1/-1}.ocForm .ocPts,.ocForm .ocMult{grid-template-columns:1fr 1fr!important}.rsWide{display:none!important}.rsTools .segwrap{width:100%}}[data-trace-session]{max-width:100%}.ocForm{margin-top:16px}.ocForm h3{margin:0 0 4px;font-size:15px}.ocForm fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0 0;min-width:0}.ocForm legend{font-weight:600}.ocForm .ocPts,.ocForm .ocMult{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.ocForm label{display:block;font-size:13px}.ocForm :is(input,select){width:100%;min-width:0;margin-top:4px;min-height:38px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit}.ocForm :is(input,select):disabled{background:#f3f2ee}.ocForm select{color:var(--mut);font-size:12.5px}.rlRef{margin:8px 0}.srNote{display:block}.srNote textarea{display:block;width:100%;margin-top:4px}[data-sr-param] .mlink{display:inline;min-height:0;border:0;background:none;padding:4px 0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}@media(max-width:720px){[data-sr-param] td[data-label=Review]{grid-column:1/-1}[data-sr-row] td{white-space:normal!important;overflow-wrap:anywhere}[data-sr-row] td[data-label=Status]{grid-column:span 2}}.prepGate .mlink{display:inline;min-height:0;border:0;background:none;padding:4px 0;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}.prepSet .flt[hidden]{display:none}.prepSet{border:0;padding:0;margin:0;min-width:0}.prepSet:disabled{opacity:.55}
+@media(max-width:720px){.prep :is(.btn,input:not([type=checkbox]),select){min-height:44px}.prepPhase label,.prepCheck{min-height:44px}}
+/* M10.1 dari WO ke aset */
+.waHead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.waHead small,.waCard small{display:block;color:var(--mut);font-size:12.5px}.waLevel{background:var(--blue);color:#fff;font-weight:700;border-radius:8px;padding:8px 12px;font-size:18px}.waLevel.s{font-size:12px;padding:2px 7px;border-radius:6px}
+.waCount{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 14px;font-size:13.5px}.waCount span{color:var(--mut)}
+.waCard header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.waCard h2{font-size:16px;margin:0}.waFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:0 0 14px}.waFacts dt{color:var(--mut);font-size:12.5px}.waFacts dd{margin:2px 0 0;font-size:13.5px;overflow-wrap:anywhere}
+.waMsg{background:var(--soft,#f6f6f2);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}.waMsg .btn{margin-top:8px}.waForm{border-top:1px solid var(--line);padding:10px 0}.waForm summary{cursor:pointer;font-weight:600;font-size:13.5px}.waForm form,.waForm table{margin-top:10px}.waLink{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--blue);font-weight:600;text-decoration:none;margin-top:8px}.waCard .templateActions,.waCard .tplWhy{margin-bottom:12px}
+@media(max-width:720px){.waFacts{grid-template-columns:1fr 1fr}.waCard :is(.btn,input,select),.waForm summary{min-height:44px}.waForm summary{display:flex;align-items:center}.waForm{padding:0}}
+/* M9.3 rencana dan aktual */
+.rwList details{border-top:1px solid var(--line)}.rwList summary{display:grid;grid-template-columns:minmax(0,2fr) 1fr 1fr 1fr 18px;gap:14px;padding:12px 0;cursor:pointer;align-items:center;list-style:none;font-size:13.5px}.rwList summary::-webkit-details-marker{display:none}.rwList summary::after{content:'›';color:var(--mut);font-size:18px;text-align:center}.rwList [open]>summary::after{transform:rotate(90deg)}.rwList summary small{display:block;color:var(--mut);font-size:12px}.rwList .sdTable{margin:0 0 14px}
+@media(max-width:720px){.rwList summary{grid-template-columns:1fr 1fr 1fr 14px;gap:6px 10px}.rwList summary>span:first-child{grid-column:1/-1}#rw-form .btn,:is(#rw-add,#rw-reopen) :is(input,select,.btn),[data-rp-issue]{min-height:44px}}
 /* M9.2 rencana kebutuhan */
 .backLink{margin-bottom:14px}.rpTpl select{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font:inherit}.kv+.sdTable{margin-top:14px}#rt-form .templateFieldGrid{margin-top:16px}.rpUse input{flex:none}.sdTable .rpUse small{display:block!important;margin-left:0!important}
 .rpHead{display:grid;grid-template-columns:1fr 1fr;gap:24px}.rpTpl{display:grid;gap:8px;align-content:start;justify-items:start}.rpTpl label{display:grid;gap:5px;font-weight:600;width:100%}.rpTpl select{width:100%;min-width:0;min-height:38px}
@@ -969,9 +987,10 @@ function resolveRoute(parts){
  if(parts[0]==='verifikasi'&&parts.length>1){
    const id=decodeSafe(parts[1]),queue=['Antrean verifikasi','#/verifikasi','list-check-2'];
    if(parts.length!==2||!id)return guardPage('session','Alamat verifikasi tidak dikenal','Gunakan satu ID sesi setelah alamat verifikasi.',[queue,home]);
+   if(srOf(id))return;
    const f=Object.hasOwn(REVIEW_FIX,id)?REVIEW_FIX[id]:null;
    if(!f){
-     if((session.runs||[]).some(r=>r.id===id))return guardPage('run','Review per sesi formulir belum tersedia',`Sesi formulir <b>${safe(id)}</b> ada, tetapi keputusan review per sesi belum tersedia di prototipe. Buka isian untuk membaca.`,[['Buka isian sesi','#/isian/'+encodeURIComponent(id),'file-list-3-line'],queue]);
+     if((session.runs||[]).some(r=>r.id===id))return guardPage('run','Sesi belum diajukan',`Sesi formulir <b>${safe(id)}</b> ada, tetapi belum diajukan untuk verifikasi.`,[['Buka isian sesi','#/isian/'+encodeURIComponent(id),'file-list-3-line'],queue]);
      return guardPage('session','Sesi tidak ditemukan',`ID sesi <b>${safe(id)}</b> tidak ada pada antrean verifikasi. Tidak ada sesi fixture lain dibuka sebagai pengganti.`,[queue,home]);
    }
    if(!f.detail)return guardPage('sample','Detail sesi belum tersedia',`<b>${safe(id)}</b> hanya baris contoh pada antrean (unit ${f.unit}). Detail review hanya tersedia untuk INS-DEMO-0142.`,[queue,home]);
@@ -1030,6 +1049,10 @@ const SCHED=(()=>{const cats=[['Relai OCR/GFR','IL3'],['Trafo Tenaga','IL2'],['P
  out.push({id:'JDW-0157',wo:'WO-PI-DEMO-0157',unit:'ULTG CAKRAWALA',gi:ORG.gi,asset:'Kapasitor',level:'IL3',kind:'Kondisional',due:'2026-12-14',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
  out.push({id:'JDW-0161',wo:'—',unit:'ULTG DEMO-A',gi:'GI DEMO-A',asset:'PMT 150 kV',level:'IL3',kind:'Kondisional',due:'2026-12-28',st:'Belum terbit',outage:true,conflict:true,verif:'—',resched:false});
  out.push({id:'JDW-0301',wo:'—',unit:'ULTG DEMO-B',gi:'GI DEMO-B 150 kV',asset:'Trafo Tenaga · IBT',level:'IL3',kind:'Periodik',due:'2027-03-09',st:'Belum terbit',outage:true,conflict:false,verif:'—',resched:false});
+ // WO dengan beberapa aset dalam satu bay (sintetis).
+ out.push({id:'JDW-0302',wo:'WO-PI-DEMO-0302',unit:'ULTG CAKRAWALA',gi:ORG.gi,bay:ORG.bay,asset:'Bay Trafo 1 · trafo dan diferensial',assetIds:['A-TRF','A-DIFF'],level:'IL3',kind:'Periodik',due:'2027-01-20',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
+ out.push({id:'JDW-0303',wo:'WO-PI-DEMO-0303',unit:'ULTG DEMO 1',gi:'GI DEMO 1',bay:'Bay Trafo · GI DEMO 1',asset:'Bay Trafo · PMT dan diferensial',assetIds:['F-001','F-007'],level:'IL3',kind:'Periodik',due:'2027-01-22',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
+ out.push({id:'JDW-0304',wo:'WO-PI-DEMO-0304',unit:'ULTG DEMO 1',gi:'GI DEMO 1',bay:'Bay Trafo · GI DEMO 1',asset:'Bay Trafo · trafo, CT dan diferensial',assetIds:['F-006','F-002','F-007'],level:'IL3',kind:'Periodik',due:'2027-01-25',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
  // Fixture penerimaan. Enam jadwal berbagi cakupan Uji B pada Desember.
  const checks=[
   ['01','2026-12-02','Terealisasi'],['02','2026-12-11','Terealisasi'],
@@ -1123,7 +1146,7 @@ function realRate(rows=scheduleRows()){
 function workload(){
  const rows=scheduleRows(),scope=scheduleScope();
  return `<table><tr><th>Unit</th><th>Rencana</th><th>Terealisasi</th><th>Terlambat</th><th>Menunggu verifikasi</th><th>Realisasi s.d. acuan</th></tr>
- ${(scope.unit?[scope.unit]:UNITS).map(unit=>{
+ ${(scope.unit?[scope.unit]:[...new Set([...UNITS,...rows.map(x=>x.unit)])]).map(unit=>{
    const group=rows.filter(x=>x.unit===unit);
    return `<tr><td><a href="${safe(scheduleHref('#/populasi/plan',{unit}))}">${safe(unit)}</a></td><td>${group.length}</td><td>${kpiRows('real',group).length}</td><td>${kpiRows('over',group).length}</td><td>${kpiRows('verif',group).length}</td><td>${realRate(group)}</td></tr>`;
  }).join('')}</table>`;
@@ -1310,16 +1333,17 @@ function portfolio(eam){
  <div id="deskPanel">${selected?deskPanel(selected,eam):''}</div></div></div>`;
 }
 /* ===== M3 · EAM drill-down: organisasi → kelas → merk → model → umur → aset (data sintetis) ===== */
-const EAM_LV=[['upt','UPT',r=>r.upt||'UPT belum dipetakan'],['ultg','ULTG',r=>r.ultg||'ULTG belum dipetakan'],['jenis','Kelas aset',r=>r.jenis],['merk','Merk',r=>r.merk||'Merk tidak diketahui'],['tipe','Model',r=>r.tipe||'Model tidak diketahui'],
+const EAM_LV=[['upt','UPT',r=>r.upt||'UPT belum dipetakan'],['ultg','ULTG',r=>r.ultg||'ULTG belum dipetakan'],['gi','GI',r=>r.gi||'GI belum dipetakan'],['jenis','Kelas aset',r=>r.jenis],['merk','Merk',r=>r.merk||'Merk tidak diketahui'],['tipe','Model',r=>r.tipe||'Model tidak diketahui'],
  ['age','Kelompok umur',r=>{const y=+r.thn;if(!y)return 'Umur tidak diketahui';const a=2026-y;return a<10?'< 10 th':a<20?'10–19 th':'≥ 20 th'}]];
 const EAM_MIN_N=5;
+const eamAge=date=>(Date.parse(TODAY)-Date.parse(date))/31557600000;
 function eamStats(rows){
  const n=rows.length,assessed=rows.filter(r=>r.ahi!=null),poor=assessed.filter(r=>r.ahi>=4).length,dqRows=rows.filter(r=>r.dq!=null);
  const ver=rows.map(r=>r.latest?latestVerified(r.id,fnKeyOf(r)):null),withV=ver.filter(Boolean);
  const fleet=rows.filter(r=>r.latest).length;
  return {n,dist:[1,2,3,4,5,null].map(k=>rows.filter(r=>(r.ahi??null)===k).length),assessed:assessed.length,poor,
   dq:dqRows.length?dqRows.reduce((a,r)=>a+r.dq,0)/dqRows.length:null,dqN:dqRows.length,
-  evid:withV.length?withV.map(v=>v.date).sort().at(-1):null,ver:withV.length,fleet};
+  evid:withV.length?withV.map(v=>v.date).sort().at(-1):null,ver:withV.length,fleet,fresh:withV.filter(v=>eamAge(v.date)<=2).length};
 }
 const pct=(a,b)=>b?fx(100*a/b,0)+'%':'—';
 function eamDist(st){return `<span class="eamBar" title="AHI 1–5 dan belum dinilai">${st.dist.map((c,i)=>c?`<i style="flex:${c};background:${AHI_CLR[[1,2,3,4,5,null][i]]||'#98a4b5'}" title="${AHI_LBL[[1,2,3,4,5,null][i]]||'Belum dinilai'}: ${c}"></i>`:'').join('')}</span><small>${st.dist.slice(0,5).join(' · ')} · N/A ${st.dist[5]}</small>`}
@@ -1335,7 +1359,8 @@ R['/eam']=(...seg)=>{
  if(!rows.length)return page('EAM · Cakupan kosong',crumbs,P('Tidak ada aset dalam cakupan ini','<a class="btn" href="#/eam">Lihat semua aset</a>'));
  const st=eamStats(rows);
  const head=`<div class="deskMetrics" style="--cols:5">${[['Populasi',st.n,'ID aset unik'],['AHI tersedia',st.assessed,'dari '+st.n+' · '+pct(st.assessed,st.n)],['AHI 4–5',st.poor,'dari '+st.assessed+' yang dinilai · '+pct(st.poor,st.assessed)],['Kualitas data rata-rata',st.dq==null?'—':fx(st.dq,0)+'%','n = '+st.dqN],['Cakupan hasil terverifikasi',st.ver,'dari '+st.fleet+' aset dengan sesi uji · '+pct(st.ver,st.fleet)+(st.evid?' · bukti terakhir '+st.evid:'')]].map(([a,b,c])=>`<div class="eamSummary">${a}<strong>${b}</strong><small>${c}</small></div>`).join('')}</div>
- <div class="deskHealth"><b>Distribusi AHI · ${st.n} aset</b>${[1,2,3,4,5,null].map((k,i)=>`<span><i style="background:${AHI_CLR[k]||'#98a4b5'}"></i>${AHI_LBL[k]||'Belum dinilai'} <b>${st.dist[i]}</b></span>`).join('')}</div>`;
+ <div class="deskHealth"><b>Distribusi AHI · ${path.length?safe(path.at(-1)):'Seluruh unit'} · ${st.n} aset</b>${[1,2,3,4,5,null].map((k,i)=>`<span><i style="background:${AHI_CLR[k]||'#98a4b5'}"></i>${k?'AHI '+k+' '+AHI_LBL[k]:'Belum dinilai'}: <b>${st.dist[i]}</b></span>`).join('')}${path.length?(all=>`<span data-eam-all>Seluruh unit: ${all.dist[3]} Poor dan ${all.dist[4]} Critical dari ${all.n} aset</span>`)(eamStats(all)):''}</div>
+ <div class="deskHealth" data-eam-fresh><b>Umur hasil terverifikasi · ${st.n} aset</b><span>Sampai 2 tahun: <b>${st.fresh}</b> aset</span><span>Lebih dari 2 tahun: <b>${st.ver-st.fresh}</b> aset</span><span>Belum ada hasil: <b>${st.n-st.ver}</b> aset</span></div>`;
  let body;
  if(lv<EAM_LV.length){
   const groups=[...new Set(rows.map(EAM_LV[lv][2]))].map(k=>{const g=rows.filter(r=>EAM_LV[lv][2](r)===k);return {k,g,st:eamStats(g)}});
@@ -1348,7 +1373,7 @@ R['/eam']=(...seg)=>{
   <tr data-eam-total><td><b>Total</b></td><td class="n"><b>${sum}</b></td><td colspan="5">${sum===st.n?'<span class="b ok">Rekonsiliasi: jumlah kelompok = populasi simpul</span>':'<span class="b bad">Selisih rekonsiliasi '+(st.n-sum)+'</span>'}</td></tr></table></div>
   <p style="font-size:12px;color:#475569">Tingkat dihitung dengan penyebut eksplisit. Kelompok dengan kurang dari ${EAM_MIN_N} aset ber-AHI tidak diperingkat. Perbedaan antarmerk/model bukan klaim sebab; umur, beban dan jumlah sampel berbeda. Komposisi dan AHI sintetis, bukan statistik PLN.</p>`);
  }else{
-  body=P('Aset · '+rows.length,`<div class="gridScroll"><table data-eam-level="asset"><tr><th>Aset</th><th>Lokasi</th><th>Tahun</th><th>AHI</th><th class="n">DQ</th><th>Hasil terverifikasi terakhir</th></tr>${rows.map(r=>{const v=r.latest?latestVerified(r.id,fnKeyOf(r)):null;return `<tr data-eam-asset="${r.id}"><td><a href="#/aset/${r.id}/hasil">${r.id}</a> · ${safe(r.fn)}</td><td>${r.gi} · ${r.bay}</td><td>${r.thn||'—'}</td><td>${r.ahi?r.ahi+' · '+AHI_LBL[r.ahi]:'Not Assessed'}</td><td class="n">${r.dq==null?'—':r.dq+'%'}</td><td>${v?v.ins+' · '+v.date:'<span class="b na">Belum ada</span>'}</td></tr>`}).join('')}</table></div>`);
+  body=P('Aset · '+rows.length,`<div class="gridScroll"><table data-eam-level="asset"><tr><th>Aset</th><th>Lokasi</th><th>Tahun</th><th>AHI</th><th class="n">DQ</th><th>Hasil terverifikasi terakhir</th><th>Bukti kondisi</th></tr>${rows.map(r=>{const v=r.latest?latestVerified(r.id,fnKeyOf(r)):null;return `<tr data-eam-asset="${r.id}"><td><a href="#/aset/${r.id}/hasil">${r.id}</a> · ${safe(r.fn)}</td><td>${r.gi} · ${r.bay}</td><td>${r.thn||'—'}</td><td>${r.ahi?r.ahi+' · '+AHI_LBL[r.ahi]:'Not Assessed'}</td><td class="n">${r.dq==null?'—':r.dq+'%'}</td><td>${v?v.ins+' · '+v.date:'<span class="b na">Belum ada</span>'}</td><td data-eam-evidence>${v?`<a href="${rsHref(r.id,v.sid)}">Hasil per parameter</a> · <a href="${traceHref(r.id,v.sid)}">Jejak sesi</a>`:r.ahi?'Pemicu AHI belum dipetakan ke sesi uji':'—'}</td></tr>`}).join('')}</table></div>`);
  }
  return page('EAM · Drill-down portofolio',crumbs,`<p><a class="btn p" data-eng-switch href="#/eng${path.length?'/'+path.map(encodeURIComponent).join('/'):''}">Buka di Engineering dengan cakupan ini →</a></p><div class="banner"><span class="b">DATA SINTETIS</span><span>Pilih kelompok untuk menelusuri aset. Cakupan verifikasi dihitung dari aset dengan sesi uji. Lembar tanpa ID aset dilaporkan terpisah.</span></div>`+head+body);
 };
@@ -1363,7 +1388,7 @@ function engineeringSample(a){
  const previous=current.status==='snapshot'
    ?list.find(s=>s.status==='snapshot'&&s.def===current.def&&byRecent(current,s)<0)
    :previousComparable(current).s;
- return {...a,latest:{...current,iset:a.latest.iset},previous:previous||null};
+ return {...a,latest:{...current,iset:current.iset??a.latest.iset},previous:previous||null};
 }
 function engKey(a){const s=a.latest;const def=s?.def||'TD-'+a.code+'-v1';const set=a.code==='OC'?'Iset '+a.latest.iset+' A (terpasang; persetujuan belum tersedia)':'Setting terpasang belum tersedia';return {def,set,key:def+'|'+set}}
 function engGroups(rows){
@@ -1375,13 +1400,71 @@ function engGroups(rows){
   const d=TEST_DEFS[g.def],items=g.assets.map(a=>{const issues=fleetIssues(a,a.latest.points,a.previous);const comparable=a.latest.status!=='submitted'&&(!!a.previous||a.code==='OC');return {a,issues:comparable?issues:[],comparable}});
   const dates=g.assets.flatMap(a=>[a.latest.date,a.previous?.date].filter(Boolean)).sort();
   const brands=[...new Set(g.assets.map(a=>a.merk))].map(b=>[b,g.assets.filter(a=>a.merk===b).length]);
-  const ages=['< 10 th','10–19 th','≥ 20 th','Umur tidak diketahui'].map(k=>[k,g.assets.filter(a=>EAM_LV[5][2](a)===k).length]).filter(x=>x[1]);
+  const ages=['< 10 th','10–19 th','≥ 20 th','Umur tidak diketahui'].map(k=>[k,g.assets.filter(a=>EAM_LV[6][2](a)===k).length]).filter(x=>x[1]);
   return {...g,d,group:g.assets[0].group,items,n:g.assets.length,used:items.filter(x=>x.comparable),excl:items.filter(x=>!x.comparable),
    affected:items.filter(x=>x.issues.length),points:items.reduce((s,x)=>s+x.issues.length,0),pointsTotal:items.filter(x=>x.comparable).reduce((s,x)=>s+x.a.latest.points.length*2,0),window:dates.length?dates[0]+' s.d. '+dates.at(-1):'—',brands,ages};
  }).sort((x,y)=>(ENG_ORDER[x.group]??9)-(ENG_ORDER[y.group]??9)||x.def.localeCompare(y.def));
  return {groups,excluded};
 }
+/* ===== M13.2 · Hasil terverifikasi per sesi, dikelompokkan menurut definisi, metode, satuan dan setting ===== */
+const EV_SET={OC:['iset','Iset'],DIF:['pickup','Pickup'],DIST:['z1','Reach Z1']};
+function evTraits(s){
+ const d=TEST_DEFS[s.def],m=EV_SET[d.code],v=m&&s.pv?rlSec(s.pv,m[0]):null;
+ return {def:s.def+' · '+d.units.join(' / '),mode:s.pv?.mode||'Mode uji tidak tercatat',set:!m?'':v?m[1]+' '+rsNum(v,{})+' sekunder':'Setting tidak tercatat'};
+}
+const evDiff=(o,s)=>{const x=evTraits(s),y=evTraits(o);return [['def','definisi atau satuan'],['mode','metode'],['set','setting']].filter(([k])=>x[k]!==y[k]).map(([k,l])=>`${l} berbeda dari ${o.sid} (${y[k]} → ${x[k]})`).join('; ')};
+const evKey=s=>Object.values(evTraits(s)).join('|');
+/* Satu titik = satu fasa dan satu parameter terukur. Dua alasan pada titik yang sama tetap satu titik. */
+function evSession(a,s,list){
+ const older=sessionsOf(a.id,s.fn,list).filter(x=>x.status==='verified'&&byRecent(s,x)<0),prev=older.find(x=>evKey(x)===evKey(s)),pts=[];
+ const iset=s.pv?rlSec(s.pv,'iset'):s.iset;
+ for(const p of s.points){
+   const old=prev?.points.find(x=>x.phase===p.phase),row=rsRow(p,s,a.code);
+   ['first','second'].forEach((k,j)=>{
+     const v=p[k];if(v==null)return;
+     const why=[];let basis=false;
+     if(a.code!=='OC'&&old?.[k]){basis=true;const d=100*(v-old[k])/old[k];if(Math.abs(d)>20+1e-9)why.push(`berubah ${rsNum(d,{sign:true})}% dari ${prev.sid}`)}
+     if(a.code==='OC'&&!j&&iset>0){basis=true;const d=100*(v-iset)/iset;if(Math.abs(d)>5+1e-9)why.push(`deviasi ${rsNum(d,{sign:true})}% terhadap Iset`)}
+     if(a.code==='TRF'&&j){const c=rsCols(s,a.code).filter(c=>!['first','second'].includes(c.k)).map(c=>[c,rsDef(a.code).assess(c.k,row,s)]).find(([,x])=>x&&x.cls!=='na');if(c){basis=true;if(c[1].cls!=='ok')why.push(`${c[0].l} ${rsNum(row[c[0].k],c[0])}%: ${c[1].text.toLowerCase()}`)}}
+     pts.push({phase:p.phase,param:a.method[1+j*3],unit:TEST_DEFS[s.def].units[j],v,old:old?.[k]??null,basis,why});
+   });
+ }
+ let reason='';
+ if(!pts.some(p=>p.basis)){
+   reason=older[0]?evDiff(older[0],s):'belum ada sesi terverifikasi sebelumnya yang setara';
+ }
+ return {a,s,pts,judged:pts.filter(p=>p.basis),hits:pts.filter(p=>p.why.length),reason};
+}
+function evGroups(rows,list=fleetSessions()){
+ const map=new Map();
+ for(const a of rows.filter(r=>r.latest))for(const s of sessionsOf(a.id,fnKeyOf(a),list).filter(s=>s.status==='verified')){
+   const key=evKey(s);if(!map.has(key))map.set(key,{key,traits:evTraits(s),code:a.code,group:a.group,d:TEST_DEFS[s.def],items:[]});
+   map.get(key).items.push(evSession(a,s,list));
+ }
+ const uniq=xs=>new Set(xs.map(x=>x.a.id)).size,all=[...map.values()].map(g=>{
+   const used=g.items.filter(x=>!x.reason),bad=used.filter(x=>x.hits.length),dates=g.items.map(x=>x.s.date).sort();
+   return {...g,used,excl:g.items.filter(x=>x.reason),assets:uniq(g.items),points:bad.reduce((n,x)=>n+x.hits.length,0),total:used.reduce((n,x)=>n+x.judged.length,0),badSessions:bad.length,badAssets:uniq(bad),period:[dates[0],dates.at(-1)]};
+ });
+ for(const g of all){const o=all.filter(x=>x!==g&&x.code===g.code);g.split=[['def','definisi atau satuan'],['mode','metode'],['set','setting']].filter(([k])=>o.some(x=>x.traits[k]!==g.traits[k])).map(x=>x[1])}
+ return all.sort((x,y)=>(ENG_ORDER[x.group]??9)-(ENG_ORDER[y.group]??9)||x.key.localeCompare(y.key));
+}
+const evPeriod=g=>g.period[0]===g.period[1]?fmtD(g.period[0]):fmtD(g.period[0])+' – '+fmtD(g.period[1]);
+const evHref=(key,path)=>'#/eng/v/'+encodeURIComponent(key)+(path.length?'/'+path.map(encodeURIComponent).join('/'):'');
+function evPanel(rows,path){
+ const groups=evGroups(rows),forms=session.submits.filter(x=>x.src!=='aset'&&x.status==='verified').length;
+ return P('Hasil terverifikasi',`${groups.length?`<table class="sdTable" data-ev-table><thead><tr><th>Uji</th><th class="n">Titik abnormal</th><th class="n">Sesi abnormal</th><th class="n">Aset terdampak</th><th class="n">Dikecualikan</th><th>Periode</th></tr></thead><tbody>${groups.map(g=>`<tr data-ev-group="${safe(g.key)}"><td><a href="${evHref(g.key,path)}"><b>${g.d.params.join(' / ')}</b></a><small>${[g.group,...Object.values(g.traits)].filter(Boolean).map(safe).join(' · ')}</small>${g.split.length?`<small data-ev-split>Dipisah menurut ${g.split.join(', ')}.</small>`:''}</td><td class="n" data-label="Titik abnormal">${g.total?`<b>${g.points}</b> dari ${g.total}`:'Not Assessed'}</td><td class="n" data-label="Sesi abnormal">${g.used.length?g.badSessions+' dari '+g.used.length:'—'}</td><td class="n" data-label="Aset terdampak">${g.used.length?g.badAssets+' dari ':''}${g.assets}</td><td class="n" data-label="Dikecualikan">${g.excl.length} sesi</td><td data-label="Periode">${evPeriod(g)}</td></tr>`).join('')}</tbody></table>`:'<p>Belum ada sesi terverifikasi dalam cakupan ini.</p>'}
+ <p class="tplHint">Titik abnormal memakai ambang simulasi: perubahan lebih dari 20% dari sesi setara sebelumnya atau pickup OCR menyimpang lebih dari 5%. ΔC1 bushing memakai Pedoman 520 Trafo Tabel 3-24.${forms?` ${forms} sesi dari formulir belum dipetakan ke uji ini dan tidak dihitung.`:''}</p>`);
+}
+function evPage(key,path){
+ const rows=engScope(path),g=evGroups(rows).find(x=>x.key===key),up='#/eng'+(path.length?'/'+path.map(encodeURIComponent).join('/'):'');
+ if(!g)return page('Engineering · Kelompok tidak tersedia',[['Engineering',up]],P('Tidak ada kelompok yang cocok','<p>Kelompok ini tidak ada pada cakupan terpilih.</p>'));
+ return page('Engineering · '+g.d.params[0],[['Engineering',up],['Hasil terverifikasi']],
+  P(g.d.params.join(' / '),kv([['Definisi dan satuan',safe(g.traits.def)],['Mode uji',safe(g.traits.mode)],...(g.traits.set?[['Setting',safe(g.traits.set)]]:[]),['Titik abnormal',g.total?g.points+' dari '+g.total+' titik':'Not Assessed'],['Sesi abnormal',g.badSessions+' dari '+g.used.length+' sesi dinilai'],['Aset terdampak',g.badAssets+' dari '+g.assets+' aset'],['Periode',evPeriod(g)]])+(g.split.length?`<p class="tplHint">Dipisah dari hasil lain menurut ${g.split.join(', ')}.</p>`:''))
+  +P('Sesi dinilai · '+g.used.length,g.used.length?`<table class="sdTable"><thead><tr><th>Aset</th><th>Sesi</th><th class="n">Titik abnormal</th><th>Uraian</th></tr></thead><tbody>${g.used.map(x=>`<tr data-ev-session="${x.s.sid}"><td><a href="${rsHref(x.a.id,x.s.sid)}"><b>${x.a.id}</b></a><small>${safe(x.a.gi)}</small></td><td data-label="Sesi"><a href="${traceHref(x.a.id,x.s.sid)}">${safe(x.s.sid)}</a><small>${fmtD(x.s.date)}</small></td><td class="n" data-label="Titik abnormal">${x.hits.length} dari ${x.judged.length}</td><td data-label="Uraian" class="evWide">${x.hits.map(p=>`<div>${p.phase} · ${p.param} ${rsNum(p.v,{})} ${p.unit}: ${safe(p.why.join('; '))}</div>`).join('')||'Tidak ada titik abnormal'}</td></tr>`).join('')}</tbody></table>`:'<p>Belum ada sesi yang dapat dinilai.</p>')
+  +(g.excl.length?P('Dikecualikan · '+g.excl.length,`<table class="sdTable"><thead><tr><th>Aset</th><th>Sesi</th><th>Alasan</th></tr></thead><tbody>${g.excl.map(x=>`<tr data-ev-excl="${x.s.sid}"><td><a href="${rsHref(x.a.id,x.s.sid)}"><b>${x.a.id}</b></a></td><td data-label="Sesi">${safe(x.s.sid)}<small>${fmtD(x.s.date)}</small></td><td data-label="Alasan" class="evWide">${safe(x.reason[0].toUpperCase()+x.reason.slice(1))}</td></tr>`).join('')}</tbody></table>`):''));
+}
 R['/eng']=(...seg)=>{
+ if(seg[0]==='v')return evPage(decodeScope(seg[1]||''),seg.slice(2).filter(Boolean).map(decodeScope).slice(0,EAM_LV.length));
  const sel=seg[0]==='g'?decodeScope(seg[1]||''):'';
  const path=(seg[0]==='g'?seg.slice(2):seg).filter(Boolean).map(decodeScope).slice(0,EAM_LV.length);
  const enc=p=>p.map(encodeURIComponent).join('/');
@@ -1389,11 +1472,11 @@ R['/eng']=(...seg)=>{
  const scope=path.length?path.map((v,i)=>EAM_LV[i][1]+': '+safe(v)).join(' › '):'Semua aset terdaftar';
  const back=path.length?`#/eam/nama/${enc(path)}`:'#/eam';
  const g=groups.find(x=>x.key===sel);
- const head=`<div class="banner"><span class="b">DATA SINTETIS</span><span>Cakupan: <b>${scope}</b> · ${rows.length} aset (${rows.length-excluded.length} punya sesi uji fleet). Prioritas hasil terverifikasi. Snapshot sintetis dipakai untuk simulasi jika tersedia tanpa hasil terverifikasi. Draf dan pengajuan tidak masuk perhitungan. Tanpa setting, hanya definisi uji yang setara. <a href="${back}">← Kembali ke EAM dengan cakupan yang sama</a></span></div>`;
+ const head=`<div class="banner"><span class="b">DATA SINTETIS</span><span>Cakupan: <b>${scope}</b> · ${rows.length} aset (${rows.length-excluded.length} punya sesi uji fleet). Prioritas hasil terverifikasi. Snapshot sintetis dipakai untuk simulasi jika tersedia tanpa hasil terverifikasi. Draf dan pengajuan tidak masuk perhitungan. EAM menghitung seluruh aset; Engineering hanya aset yang punya sesi uji. <a href="${back}">← Kembali ke EAM dengan cakupan yang sama</a></span></div>`;
  if(sel&&!g)return page('Engineering · Kelompok tidak tersedia',[['Engineering','#/eng']],P('Tidak ada kelompok yang cocok',head));
  if(!g){
   const tbl=groups.map(x=>`<tr data-eng-group="${safe(x.key)}"><td><a href="#/eng/g/${encodeURIComponent(x.key)}${path.length?'/'+enc(path):''}">${x.d.params.join(' / ')}</a><small>${x.group} · ${x.def} (v${x.d.version}) · ${x.d.units.join(' / ')}</small><small>${x.set}</small></td><td class="n">${x.n}</td><td class="n">${x.used.length}${x.excl.length?` <small>${x.excl.length} tanpa pembanding setara</small>`:''}</td><td class="n">${x.affected.length} aset</td><td class="n">${x.points} / ${x.pointsTotal} titik</td><td>${x.window}</td><td>${x.n<EAM_MIN_N?'<span class="b na">Sampel kecil (n &lt; '+EAM_MIN_N+')</span>':'—'}</td></tr>`).join('');
-  return page('Engineering · Kelompok fungsi setara',[['Dashboard','#/'],['Engineering']],head+P('Kelompok fungsi · HV apparatus dan proteksi utama didahulukan',`<div class="gridScroll"><table><tr><th>Fungsi · definisi uji · setting</th><th class="n">Aset</th><th class="n">Dipakai</th><th class="n">Aset terdampak</th><th class="n">Titik abnormal / titik dinilai</th><th>Rentang waktu</th><th>Catatan</th></tr>${tbl||'<tr><td colspan="7">Tidak ada aset fleet dengan sesi uji dalam cakupan ini. Lihat halaman uji khusus aset di bawah.</td></tr>'}</table></div>
+  return page('Engineering · Kelompok fungsi setara',[['Dashboard','#/'],['Engineering']],head+evPanel(rows,path)+P('Ilustrasi per aset · termasuk snapshot',`<p class="tplHint">Satu sesi terakhir per aset. Snapshot simulasi ikut dihitung di sini dan tidak masuk Hasil terverifikasi.</p><div class="gridScroll"><table><tr><th>Fungsi · definisi uji · setting</th><th class="n">Aset</th><th class="n">Dipakai</th><th class="n">Aset terdampak</th><th class="n">Titik abnormal / titik dinilai</th><th>Rentang waktu</th><th>Catatan</th></tr>${tbl||'<tr><td colspan="7">Tidak ada aset fleet dengan sesi uji dalam cakupan ini. Lihat halaman uji khusus aset di bawah.</td></tr>'}</table></div>
   <p style="font-size:12px;color:#475569">Aset terdampak (punya ≥ 1 titik abnormal) dipisah dari jumlah titik abnormal. Penanda abnormal = aturan simulasi demo (perubahan &gt; 20% terhadap pengujian sebelumnya; OCR: deviasi pickup &gt; 5% atau drop-off ≥ pickup), bukan batas kelayakan resmi. Exposure (jumlah operasi, beban, gangguan) belum tersedia di data.</p>`)
   +(excluded.length?P('Tanpa sesi uji fleet · '+excluded.length+' aset',`<p>${excluded.map(a=>`<a href="${a.url}">${a.id}</a>`).join(' · ')}</p><p style="font-size:12px;color:#475569">Aset bukti unit memakai halaman uji khusus (kurva OCR, differential, distance, HV, PMT, baterai) dengan bukti per titik; tidak digabung ke statistik kelompok karena definisi ujinya berbeda.</p>`):''));
  }
@@ -1623,8 +1706,8 @@ const TEST_DEFS=Object.fromEntries(Object.entries(fleetMethods).map(([code,m])=>
  {id:'TD-'+code+'-v1',code,version:1,params:[m[1],m[4]],units:[m[2],m[5]],cond:m[7],ref:'Simulasi demo · belum ada rujukan resmi yang dikonfirmasi'}]));
 TEST_DEFS['TD-DIST-v2']={...TEST_DEFS['TD-DIST-v1'],id:'TD-DIST-v2',version:2,params:['Reach Z1','Operate time Z1'],units:['Ω primer','ms'],ref:'Simulasi demo · reach dinyatakan sisi primer (tidak setara v1)'};
 const fnKeyOf=a=>a.id+'#'+(a.code==='OC'?'OCR':a.code);
-const STATUS_LBL={verified:'Terverifikasi',submitted:'Diajukan · belum diverifikasi',draft:'Draf',snapshot:'Snapshot demo · status verifikasi tidak tercatat'};
-const STATUS_CLS={verified:'ok',submitted:'warn',draft:'na',snapshot:'na'};
+const STATUS_LBL={verified:'Terverifikasi',submitted:'Diajukan · belum diverifikasi',returned:'Dikembalikan',draft:'Draf',snapshot:'Snapshot demo · status verifikasi tidak tercatat'};
+const STATUS_CLS={verified:'ok',submitted:'warn',returned:'bad',draft:'na',snapshot:'na'};
 function mkSession(a,t,status,extra={}){
  return {sid:'SES-'+t.ins,aid:a.id,fn:fnKeyOf(a),def:extra.def||'TD-'+a.code+'-v1',status,date:t.date,ins:t.ins,
   cond:extra.cond||a.method[7]+' · tercatat di sesi',ref:extra.ref||'Sesi demo',evidence:extra.evidence||'EVD-'+t.ins,
@@ -1644,17 +1727,20 @@ const FLEET_SESSIONS=demoFleet.flatMap(a=>[a.previous&&mkSession(a,a.previous,'s
  // Dua sesi terverifikasi bertanggal sama: tie-break ID sesi menurun. Sesi v2 berbeda satuan → tidak setara.
  set(dist,[[scale(dist.previous,.98,'2024-04-12','INS-F2024-016A'),'verified'],[dist.previous,'verified'],[dist.latest,'verified'],[scale(dist.latest,4,'2026-06-02','INS-F2026B-016'),'verified',{def:'TD-DIST-v2'}],[scale(dist.latest,1.01,'2026-09-10','INS-F2026C-016'),'submitted']]);
 })();
+/* Pengajuan lewat WO ikut selektor yang sama; hanya status verified yang dipakai sebagai hasil terverifikasi. */
+const fleetSessions=()=>[...FLEET_SESSIONS,...session.submits.filter(x=>x.src==='aset'&&TEST_DEFS[x.form.version]&&x.status!=='returned').map(srSession)];
 const byRecent=(x,y)=>y.date.localeCompare(x.date)||y.sid.localeCompare(x.sid);
 // Selektor tunggal untuk semua tampilan: hanya status verified, aset dan fungsi sama, urut tanggal lalu ID sesi.
-function sessionsOf(aid,fn,list=FLEET_SESSIONS){return list.filter(s=>s.aid===aid&&(!fn||s.fn===fn)).sort(byRecent)}
-function latestVerified(aid,fn,list=FLEET_SESSIONS,def){return sessionsOf(aid,fn,list).find(s=>s.status==='verified'&&(!def||s.def===def))||null}
-function latestSubmitted(aid,fn,list=FLEET_SESSIONS){return sessionsOf(aid,fn,list).find(s=>s.status==='submitted')||null}
+function sessionsOf(aid,fn,list=fleetSessions()){return list.filter(s=>s.aid===aid&&(!fn||s.fn===fn)).sort(byRecent)}
+function latestVerified(aid,fn,list=fleetSessions(),def){return sessionsOf(aid,fn,list).find(s=>s.status==='verified'&&(!def||s.def===def))||null}
+function latestSubmitted(aid,fn,list=fleetSessions()){return sessionsOf(aid,fn,list).find(s=>s.status==='submitted')||null}
 // Pengujian sebelumnya yang setara: terverifikasi, lebih lama dari sesi acuan, definisi (versi & satuan) sama.
-function previousComparable(ref,list=FLEET_SESSIONS){
+function previousComparable(ref,list=fleetSessions()){
  if(!ref)return {s:null,why:'Belum ada hasil terverifikasi sebagai acuan.'};
  const older=sessionsOf(ref.aid,ref.fn,list).filter(s=>s.status==='verified'&&byRecent(ref,s)<0);
- const same=older.find(s=>s.def===ref.def);
+ const same=older.find(s=>evKey(s)===evKey(ref)),near=older.find(s=>s.def===ref.def);
  if(same)return {s:same,why:''};
+ if(near)return {s:null,why:'Pengujian sebelumnya ada ('+near.ins+') tetapi '+evDiff(near,ref)+'.'};
  if(older.length)return {s:null,why:'Pengujian sebelumnya ada ('+older[0].ins+') tetapi definisi uji berbeda ('+older[0].def+' vs '+ref.def+'): satuan/metode tidak setara.'};
  return {s:null,why:'Belum ada pengujian sebelumnya yang terverifikasi.'};
 }
@@ -1675,11 +1761,11 @@ function sessionPanel(a){
 }
 /* ===== M5 · jejak temuan → sesi → bukti → verifikasi → BA inspeksi → pemetaan kondisi (data sintetis) ===== */
 let selectedTrace=JSON.parse(sessionStorage.getItem('pi-trace')||'null'); // sesi terpilih untuk dipakai ulang oleh skenario, FFE dan laporan
-const traceBaNo=s=>s.status==='verified'||s.status==='submitted'?'BA-'+s.ins+'-DEMO':null;
+const traceBaNo=s=>s.live?srOf(s.sid)?.ba?.no||null:s.status==='verified'||s.status==='submitted'?'BA-'+s.ins+'-DEMO':null;
 // Fungsi murni: seluruh jejak satu sesi dari daftar sesi yang diberikan. Tidak membaca status global.
-function traceOf(a,s,list=FLEET_SESSIONS){
+function traceOf(a,s,list=fleetSessions()){
  const prev=previousComparable(s,list);
- const findings=fleetIssues(a,s.points,prev.s?{points:prev.s.points}:null);
+ const findings=issuesOf(a,s,prev.s);
  return {sid:s.sid,aid:s.aid,ins:s.ins,def:s.def,status:s.status,date:s.date,evidence:s.evidence,
   verifier:s.status==='verified'?s.verifiedBy:null,ba:traceBaNo(s),prev:prev.s?prev.s.ins:null,prevWhy:prev.why,findings,
   mapping:'Not Assessed',mappingWhy:'Belum ada aturan pemetaan hasil uji ke subsistem AHI yang dikonfirmasi.',work:null};
@@ -1704,7 +1790,7 @@ R['/jejak']=(aid,sid)=>{
  setTrace({aid:a.id,sid:s.sid});
  const T=traceOf(a,s),td=TEST_DEFS[s.def];
  const card=(n,t,b)=>`<section class="panel" data-trace-step="${n}"><h3><span>${t}</span></h3><div class="pb">${b}</div></section>`;
- const fnd=T.findings.length?`<ul>${T.findings.map(f=>`<li><b>${f.type}</b> · ${safe(f.label)}</li>`).join('')}</ul><p style="font-size:12px;color:#475569">Berasal dari satu set hasil sesi ini ${T.prev?'terhadap sesi terverifikasi sebelumnya '+T.prev:'tanpa pembanding'}; ambang simulasi, bukan batas kelayakan resmi. Dapat dilampirkan pada BA inspeksi.</p>`:`<p>Tidak ada indikasi pada pemeriksaan demo.${T.prev?'':' '+safe(T.prevWhy)}</p>`;
+ const fnd=T.findings.length?`<ul>${T.findings.map(f=>`<li><b>${f.type}</b> · ${safe(f.label)}</li>`).join('')}</ul><p style="font-size:12px;color:#475569">Berasal dari satu set hasil sesi ini ${T.prev?'terhadap sesi terverifikasi sebelumnya '+T.prev:'tanpa pembanding'}; ambang simulasi kecuali yang menyebut rujukan. Dapat dilampirkan pada BA inspeksi.</p>`:`<p>Tidak ada indikasi pada pemeriksaan demo.${T.prev?'':' '+safe(T.prevWhy)}</p>`;
  const sel=`<select data-trace-session onchange="location.hash='${traceHref(a.id,'')}'+encodeURIComponent(this.value)">${list.map(x=>`<option value="${x.sid}" ${x.sid===s.sid?'selected':''}>${x.sid} · ${STATUS_LBL[x.status]}</option>`).join('')}</select>`;
  return page('Jejak temuan · '+a.id,[['Monitoring AHI','#/ahi'],[a.id,'#/aset/'+a.id+'/hasil'],['Jejak']],
  `<p style="font-size:12px;color:#475569">Data sintetis. Satu sesi = satu set hasil teramati; temuan diturunkan dari data itu. Pilih sesi: ${sel}</p>
@@ -1713,7 +1799,7 @@ R['/jejak']=(aid,sid)=>{
  ${card(2,'Sesi',kv([['ID sesi',s.sid],['No. inspeksi',s.ins],['Tanggal',s.date],['Definisi uji',s.def+' (v'+td.version+')'],['Status',stBadge(s.status)]]))}
  ${card(3,'Bukti',kv([['ID bukti',s.evidence]]))}
  ${card(4,'Verifikasi',T.verifier?kv([['Status',stBadge(s.status)],['Verifikator',T.verifier]]):`<p>${stBadge(s.status)} · belum diverifikasi, tidak dipakai sebagai hasil terverifikasi.</p>`)}
- ${card(5,'BA inspeksi',T.ba?kv([['No. BA (sintetis)',T.ba],['Lampiran','Temuan sesi ini dapat dilampirkan']]):'<p>Belum ada BA (sesi belum diajukan/diverifikasi).</p>')}
+ ${card(5,'BA inspeksi',T.ba?kv([['No. BA (sintetis)',T.ba],['Lampiran','Temuan sesi ini dapat dilampirkan']]):`<p>${s.status==='verified'?'BA inspeksi belum dibuat.':'Belum ada BA (sesi belum diverifikasi).'}</p>`)}
  ${card(6,'Pemetaan kondisi',`<p><span class="b na">${T.mapping}</span> ${T.mappingWhy} AHI register ${AHI_LBL[a.ahi]||'belum dinilai'} bersifat sintetis dan tidak diturunkan dari sesi ini.</p>`)}
  </div>
  ${P('Referensi pekerjaan terpisah',`<p data-trace-work>Belum ada referensi WO/penggantian tertaut. Penggantian adalah proses terpisah dengan berita acara penggantian sendiri; halaman ini tidak mensimulasikan penggantian dan bukan bagian dari formulir inspeksi.</p>`)}
@@ -1804,7 +1890,7 @@ function demoHistoryStatus(record,asOf){
  return !asOf||record.submittedAt<=asOf?'submitted':'draft';
 }
 function fleetHistory(a){
- return sessionsOf(a.id,fnKeyOf(a)).map(s=>{
+ return sessionsOf(a.id,fnKeyOf(a),FLEET_SESSIONS).map(s=>{
    const def=TEST_DEFS[s.def];
    return {...s,measuredAt:s.date,params:def.params,units:def.units,method:s.def,methodKey:s.def,condition:s.cond,
      reference:def.ref,template:null,sourceHref:traceHref(s.aid,s.sid)};
@@ -1835,7 +1921,7 @@ function selectTechnicalHistory(scope){
  const records=demo?HISTORY_DEMO.filter(s=>!asOf||(s.recordedAt<=asOf&&s.measuredAt<=cutoff)).map(s=>{
    const installation=demoInstallFor(s,asOf);
    return {...s,installation,status:demoHistoryStatus(s,asOf)};
- }).filter(s=>scope.kind==='location'?s.installation?.lid===scope.id:s.aid===scope.id):assetHistory(scope.id);
+ }).filter(s=>scope.kind==='location'?s.installation?.lid===scope.id:s.aid===scope.id):[...srHistory(scope.id),...assetHistory(scope.id)];
  return records.sort((a,b)=>(b.measuredAt||'').localeCompare(a.measuredAt||'')||b.sid.localeCompare(a.sid));
 }
 function historyHref(kind,id,changes={}){
@@ -1921,7 +2007,7 @@ R['/riwayat']=(route,id)=>{
  <span>${kind==='location'?'Posisi pemasangan':'Aset fisik'} · ${safe(subject||'identitas belum tertaut')}${work?` · ${safe(work.unit+' / '+work.gi)}`:''}</span></div>
  <div class="deskLinks">
  <span class="seg" role="group" aria-label="Cakupan riwayat">${scopeLink('aset',linkedAsset,'Riwayat aset',kind==='asset')}${scopeLink('lokasi',linkedLocation,'Riwayat lokasi',kind==='location')}</span>
- ${work?`<a class="btn s" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a>`:backToWork}
+ ${work?`<a class="btn s" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a><a class="btn s" href="${safe(waHref(work.id))}">Daftar aset</a>${session.woPlans[work.id]?`<a class="btn s" href="${safe(rwHref(work.id))}">Rencana dan aktual sumber daya</a>`:''}`:backToWork}
  </div>
  ${asset&&!work?`<p class="kdef">Konteks register saat ini · ${[asset.ultg,asset.gi,asset.bay].filter(Boolean).map(safe).join(' / ')}. Pemasangan saat ukur ditampilkan per sesi bila tercatat.</p>`:''}
  ${work&&demo?'<p class="kdef">WO menunjuk posisi L1. Daftar ini memuat riwayat posisi, tanpa mengatribusikan sesi sebagai hasil WO ini.</p>':''}
@@ -1991,34 +2077,42 @@ function fleetResult(a,points,previous){
  ${ocr?'<th rowspan="2">Deviasi vs Iset</th><th rowspan="2" class="cbc">Posisi terhadap batas<small>±5% simulasi</small></th><th rowspan="2">Reset ratio</th>':''}</tr>
  <tr>${'<th>Sebelumnya</th><th>Saat ini</th><th>Δ (%)</th>'.repeat(2)}</tr>${rows}</table></div>
  <p><b>${complete}/3 lengkap</b> · ${findings.map(x=>x.label).join(' · ')||(complete<3?'Data belum lengkap':!previous&&!ocr?'Perubahan belum dapat dinilai':'Tidak ada indikasi pada pemeriksaan demo')}</p>
- <p class="note">${ocr?'Iset terpasang 2,5 A · toleransi pickup ±5% (simulasi) · reset ratio = drop-off / pickup.':'Perubahan absolut di atas 20% ditandai untuk review pada simulasi ini. Bukan batas kelayakan teknis.'} AHI berasal dari register. Penilaian terhadap standar resmi belum tersedia.</p>`;
+ <p class="note">${ocr?`Iset ${fx(a.latest.iset,2)} A · toleransi pickup ±5% (simulasi) · reset ratio = drop-off / pickup.`:'Perubahan absolut di atas 20% ditandai untuk review pada simulasi ini. Bukan batas kelayakan teknis.'} AHI berasal dari register. Penilaian terhadap standar resmi belum tersedia.</p>`;
 }
 function fleetDetail(a,tab){
- const m=a.method,t=a.latest,edit=tab==='form',preview=tab==='draft',draft=JSON.parse(localStorage.getItem('pi-draft-'+a.id)||'{}');
- const field=(key,label,numeric=false)=>`<label>${label} <input class="in" name="${key}" ${numeric?'inputmode="decimal"':''} value="${safe(draft[key])}"></label>`;
- const form=`<form id="fleetForm" data-id="${a.id}" >
- <div ${preview?'hidden':''}>
- <div class="flt">${field('instrument','Nomor seri alat uji')}${field('evidence','Referensi bukti')}${field('note','Catatan inspeksi')}</div>
- <div class="flt">${field('condition',m[7])}${field('obstacle','Kendala inspeksi')}<label><input type="checkbox" name="comparable" ${draft.comparable?'checked':''}> Kondisi dan metode setara dengan pengujian sebelumnya</label></div>
- <div class="puRows">${t.points.map(({phase:p,first,second})=>`<fieldset><legend>${p}</legend><small>Sesi terakhir tercatat · ${fx(first)} ${m[2]} / ${fx(second)} ${m[5]}</small>${field(p+'first',m[1]+' ('+m[2]+')',true)}${field(p+'second',m[4]+' ('+m[5]+')',true)}</fieldset>`).join('')}</div></div>
- <p role="status"></p><div id="fleetPreview"></div></form>`;
+ const m=a.method,t=a.latest,edit=tab==='form',preview=tab==='draft',work=edit||preview?fleetWork(a):null,fk=fleetKey(a),draft=fleetDraft(fk);
+ if(work===undefined)return guardPage('schedule','Aset tidak ada dalam WO ini','Buka form dari daftar aset WO.',[['Jadwal inspeksi','#/jadwal']]);
+ const sent=work&&srOf(fleetSid(work.id,a.id));
+ if(sent&&sent.status!=='returned')return page(a.fn,[['Jadwal','#/jadwal'],[a.tid]],P('Hasil sudah diajukan',srFacts(sent)+`<div class="deskLinks"><a class="btn p" href="${safe(srHref(sent))}">Buka sesi</a></div>`));
+ const stop=work?waDenied(work)||waStop(waCheck(work.id,a.id)):'';
+ const field=(key,label,numeric=false)=>`<label>${label} <input class="in" name="${key}" ${numeric?`inputmode="decimal" data-phase="${key[0]}"`:''} value="${safe(draft[key])}"></label>`;
+ const profile=PREP_FLEET[a.code],key='aset:'+fk,open=!stop&&(!profile||prepOpen(key)),identity=[a.tid,a.merk,a.tipe,'SN '+a.sn].join(' · ');
+ const prep=profile?(preview?prepHtml(key,profile,identity,{readonly:true}):prepHtml(key,profile,identity)+prepDuringHtml(key,profile)):'';
+ const form=`${sent?`<div class="waMsg" data-sr-returned><b>Dikembalikan verifikator</b>${srMarks(sent)}</div>`:''}${prep}<form id="fleetForm" data-id="${a.id}" >
+ <div ${preview?'hidden':''}><fieldset class="prepSet" ${open?'':'disabled'}>
+ <div class="flt">${profile?'':field('instrument','Nomor seri alat uji')}${field('evidence','Referensi bukti')}${field('note','Catatan inspeksi')}</div>
+ <div class="flt">${profile?'':field('condition',m[7])+field('obstacle','Kendala inspeksi')}<label><input type="checkbox" name="comparable" ${draft.comparable?'checked':''}> Kondisi dan metode setara dengan pengujian sebelumnya</label></div>
+ <div class="puRows">${t.points.map(({phase:p,first,second})=>`<fieldset ${profile&&open&&!prepPhase(key,profile,p)?'disabled':''}><legend>${p}${profile&&open&&!prepPhase(key,profile,p)?' · tidak diuji':''}</legend><small>Sesi terakhir tercatat · ${fx(first)} ${m[2]} / ${fx(second)} ${m[5]}</small>${field(p+'first',m[1]+' ('+m[2]+')',true)}${field(p+'second',m[4]+' ('+m[5]+')',true)}</fieldset>`).join('')}</div>${a.code==='OC'&&open?ocForm(draft,prepOf(key).v):''}</fieldset></div>
+ <p role="status"></p><div id="fleetPreview"></div></form>${edit?fleetSubmitPanel(a,work):''}`;
  return page(a.fn,[['Monitoring AHI','#/ahi'],[a.tid]],(edit||preview?'':assetBay(a.id))+P('Identitas aset · data sintetis',`
  <p>${[a.uit,a.upt,a.ultg,a.gi,a.bay].join(' / ')}</p>
  <p>${a.merk} · ${a.tipe} · SN ${a.sn} · Tahun produksi ${a.thn} · AHI ${AHI_LBL[a.ahi]||'Belum dinilai'} · Kualitas data ${a.dq}%</p>
- <div class="deskLinks"><a class="btn" href="${safe(assetHistoryHref(a.id))}">Riwayat teknis</a><a class="btn" href="#/master/form/pilih?objek=${a.id}">Formulir yang berlaku</a><a class="btn" href="#/aset/${a.id}/hasil">Hasil inspeksi</a><a class="btn p" href="#/aset/${a.id}/form">Form inspeksi</a><a class="btn" href="#/aset/${a.id}/draft">Tinjau draf</a></div>`)+
+ <div class="deskLinks"><a class="btn" href="${safe(assetHistoryHref(a.id))}">Riwayat teknis</a><a class="btn" href="${safe(rsHref(a.id))}">Grafik dan matriks</a><a class="btn" href="#/master/form/pilih?objek=${a.id}">Formulir yang berlaku</a><a class="btn" href="#/aset/${a.id}/hasil">Hasil inspeksi</a><a class="btn p" href="#/aset/${a.id}/form${work?'?wo='+encodeURIComponent(work.id):''}">Form inspeksi</a><a class="btn" href="#/aset/${a.id}/draft${work?'?wo='+encodeURIComponent(work.id):''}">Tinjau draf</a></div>`)+
  P(edit||preview?'Draf lokal · '+m[0]:'Sesi terakhir tercatat · '+m[0]+' · '+t.ins,`${edit||preview?'':(()=>{const st=(FLEET_SESSIONS.find(x=>x.ins===t.ins&&x.aid===a.id)||{}).status||'snapshot',v=latestVerified(a.id,fnKeyOf(a));return `<p>Sumber: ${t.ins} · ${stBadge(st)}</p>${v&&v.ins!==t.ins?`<p class="b info" style="display:inline-block">Bukan hasil terverifikasi terakhir (${v.ins}). Lihat panel riwayat di bawah.</p>`:''}`})()}
  <p>${edit||preview?'Belum diajukan · input disimpan di perangkat':t.date+' · WO-F-'+a.id+' · alat SIM-'+a.sn}</p>
  <p>${edit||preview?`Pembanding di form · sesi terakhir tercatat ${t.ins} / ${t.date} · ${STATUS_LBL[(FLEET_SESSIONS.find(x=>x.ins===t.ins&&x.aid===a.id)||{}).status||'snapshot']}`:'Pengujian sebelumnya · '+(a.previous?a.previous.ins+' / '+a.previous.date:'Belum tersedia')}</p>
- ${preview?kv([['Alat uji',safe(draft.instrument)||'—'],['Referensi bukti',safe(draft.evidence)||'—'],[m[7],safe(draft.condition)||'—'],['Kendala',safe(draft.obstacle)||'—'],['Catatan',safe(draft.note)||'—']]):''}
- ${edit||preview?form:fleetResult(a,t.points,a.previous)}`)+(edit||preview?'':sessionPanel(a))+reviewLinks(a.id)+runLinks(a.id));
+ ${preview?kv([...(profile&&!draft.instrument?[]:[['Alat uji',safe(draft.instrument)||'—']]),['Referensi bukti',safe(draft.evidence)||'—'],...(profile&&!draft.condition?[]:[[m[7],safe(draft.condition)||'—']]),['Kendala',safe(prepOf(key).obstacle?.text||draft.obstacle)||'—'],['Catatan',safe(draft.note)||'—']]):''}
+ ${edit||preview?form:fleetResult(a,t.points,a.previous)}`)+(edit||preview?'':sessionPanel(a))+reviewLinks(a.id)+runLinks(a.id)+srPanel(a.id));
 }
+const srPanel=aid=>{const rows=session.submits.filter(x=>x.aid===aid&&x.src==='aset');return rows.length?P('Sesi diajukan dari WO',`<ul>${rows.map(x=>`<li><a href="${safe(srHref(x))}">${safe(x.id)}</a> · ${safe(x.wo)} · ${stBadge(x.status)}</li>`).join('')}</ul>`):''};
 function bindFleet(){
  const form=main.querySelector('#fleetForm');
  if(!form)return;
  const a=demoFleet.find(x=>x.id===form.dataset.id);
  form.onsubmit=e=>e.preventDefault();
  function update(save){
-   const data=Object.fromEntries(new FormData(form)),errors=[];
+   /* Input terkunci tetap ikut dibaca supaya draf lama tidak hilang. */
+   const data={...fleetDraft(fleetKey(a)),comparable:undefined,...Object.fromEntries([...form.elements].filter(e=>e.name&&(e.type!=='checkbox'||e.checked)).map(e=>[e.name,e.value]))},errors=[];
    function read(key){
      const v=data[key].trim().replace(',','.');
      if(!v)return null;
@@ -2027,13 +2121,14 @@ function bindFleet(){
    }
    const points=a.latest.points.map(({phase})=>({phase,first:read(phase+'first'),second:read(phase+'second')}));
    if(save){
-     try{localStorage.setItem('pi-draft-'+a.id,JSON.stringify(data))}
+     try{localStorage.setItem('pi-draft-'+fleetKey(a),JSON.stringify(data))}
      catch{form.querySelector('[role=status]').textContent='Draf gagal disimpan. Periksa penyimpanan browser.';return}
    }
    form.querySelector('[role=status]').textContent=errors.length?'Masukkan angka positif untuk '+errors.join(', '):'Pratinjau hasil · draf tidak mengubah histori maupun AHI';
-   form.querySelector('#fleetPreview').innerHTML=fleetResult(a,points,data.comparable?a.latest:null)+(data.comparable?'':'<p>Konfirmasi kesetaraan kondisi dan metode untuk melihat perubahan antarperiode.</p>');
+   form.querySelector('#fleetPreview').innerHTML=fleetResult(prepAsset(a),points,data.comparable?a.latest:null)+(RS[a.code]?rsTable({sid:'draf',def:'TD-'+a.code+'-v1',points,pv:prepOf('aset:'+fleetKey(a)).v},a.code,{name:'Evaluasi'}):'')+(a.code==='OC'&&prepOpen('aset:'+fleetKey(a))?ocResult(data,prepOf('aset:'+fleetKey(a)).v):'')+(data.comparable?'':'<p>Konfirmasi kesetaraan kondisi dan metode untuk melihat perubahan antarperiode.</p>');
  }
  form.oninput=()=>update(true);update(false);
+ form.querySelectorAll('[data-oc-mult]').forEach(e=>e.onchange=()=>{const y=scrollY;render();scrollTo(0,y)});
 }
 
 const assetRows = register.map(asset=>({...ORG,...asset.loc,...asset}));
@@ -2377,7 +2472,7 @@ function diffPage(t){if(t!==undefined)return diffTabs(t);const ev=diffEval();con
  <div class="g g2">${CARD(2,'Hasil Uji: Arus Minimum Kerja',[AHI_TAG],STATUS('warn','1 peringatan satuan'),`<table><tr><th>Sisi</th><th>Fasa</th><th class="n">Setting</th><th class="n">Pickup</th><th class="n">Waktu kerja</th></tr><tr><td>HV</td><td>R</td><td class="n">0.35 A</td><td class="n">0.35 A</td><td class="n">32 ms</td></tr><tr><td>HV</td><td>S</td><td class="n">0.35 A</td><td class="n">0.35 A</td><td class="n">34 ms</td></tr><tr><td>LV</td><td>R</td><td class="n">1.95 A</td><td class="n">1.94 A</td><td class="n">48 ms</td></tr></table>${INFO('Di laptek asli, kolom berlabel "ms" berisi 0.032 (kemungkinan detik). Validator menandai ketidakcocokan satuan seperti ini, tidak menebak.')}`)}
  ${CARD(3,'Hasil Uji: Fungsi PMT',[NOAHI],STATUS('ok','7/8 Sesuai · 1 tidak diuji'),`<table><tr><th>Injeksi</th><th>PMT HV</th><th>PMT LV</th><th>Kondisi</th></tr>${DIFF_FUNC.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]==='ok'?'<span class="lbl ok">Sesuai <i class="ri-checkbox-circle-line"></i></span>':'Tidak diuji'}</td></tr>`).join('')}</table>`)}</div>`;}
 
-R['/hasil']=(sub='ocr',t='overview')=>{const S=[['ocr','1.3 OCR-GFR HV'],['diff','1.1 Differential'],['ref','1.2 REF HV/LV'],['ocrlv','1.4 OCR-GFR LV'],['sbef','1.5 SBEF'],['fungsi','1.6 Uji Fungsi Trafo'],['rct','1.7 RCT & Grounding'],['meter','1.8 Metering'],['avr','1.9 AVR'],['dukung','Peralatan pendukung'],['check','Checklist'],['evidence','Evidence & Catatan']];
+R['/hasil']=(sub='ocr',t='overview')=>{if(sub==='uji')return rsPage(decodeSafe(t));const S=[['ocr','1.3 OCR-GFR HV'],['diff','1.1 Differential'],['ref','1.2 REF HV/LV'],['ocrlv','1.4 OCR-GFR LV'],['sbef','1.5 SBEF'],['fungsi','1.6 Uji Fungsi Trafo'],['rct','1.7 RCT & Grounding'],['meter','1.8 Metering'],['avr','1.9 AVR'],['dukung','Peralatan pendukung'],['check','Checklist'],['evidence','Evidence & Catatan']];
  const OT=[['overview','Overview',[]],['settings','Settings',[5]],['pickup','Pickup & Drop-off',[2]],['time','Operating Time',[1]],['high','High Set',[3]],['trip','Trip Matrix',[4]],['evidence','Evidence',[]],['history','History',[]]];
  const ocrBody=()=>{if(session.missing)return ocrWorkspace();const extra={overview:ocrOverview,settings:ocrSettings,evidence:()=>gallery(),history:()=>P('History · sesi IL3 (diskrit)',`<div class="g g2"><div>${sparkHist()}</div><div>${kv([['INS-DEMO-0142','2026-04-20 · setting v3 · sesi ini'],['INS-DEMO-0071','2024-04-18 · setting v3 · terverifikasi'],['INS-DEMO-0019','2022-04-11 · setting v2 · terverifikasi']])}<p class="note">Nilai pengujian sebelumnya hanya pembanding; tidak mengisi pengukuran saat ini.</p></div></div>`)}[t]||(()=>'');return ocrSummary()+STABS('#/hasil/ocr',OT,(OT.find(x=>x[0]===t)||OT[0])[0])+`<a class="btn s" style="float:right;margin-top:-46px" href="#/laporan/laptek"><i class="ri-file-text-line"></i> Laptek</a>`+extra()+`<div class="grp ocrgrp" data-show="${(OT.find(x=>x[0]===t)||OT[0])[2].join(',')}">${ocrWorkspace()}</div>`};
  const body={ocr:ocrBody,diff:()=>diffPage(t==='overview'?'overview':t),ocrlv:()=>tocPage('A-OCR-LV'),
@@ -2410,7 +2505,7 @@ R['/pelaksanaan']=()=>page('Pelaksanaan Inspeksi — entri hasil uji',[['Inspeks
  <p class="dim">Draf tersimpan di browser. Impor instrumen belum tersedia di referensi statis.</p>`)}</div>${gallery()}`,
  `<button class="btn p" data-submit>${locked()?'Lihat verifikasi':'Ajukan / buka verifikasi'}</button>`);
 
-R['/verifikasi']=()=>page('Verifikasi Inspeksi',[['Monitoring','#/'],['Verifikasi']],reviewLinks('A-OCR-HV')+reviewPanel()+gallery());
+R['/verifikasi']=id=>srOf(decodeSafe(id))?srPage(srOf(decodeSafe(id))):page('Verifikasi Inspeksi',[['Monitoring','#/'],['Verifikasi']],srQueue()+reviewLinks('A-OCR-HV')+reviewPanel()+gallery());
 
 function findingsTable(){return P('Temuan & Tindak Lanjut',`<table><tr><th>No</th><th>Status</th><th>Nomor TL</th><th>Klasifikasi</th><th>Parameter</th><th>Bukti teknis</th><th>Skala Kondisi</th><th>Nomor Inspeksi</th><th>Waktu temuan</th><th>Penutupan administratif</th><th>Penutupan teknis</th></tr>
  ${exc().length?`<tr><td>1</td><td><span class="b warn">${locked()?'Open':'Draf'}</span></td><td>TL-DEMO-0031</td><td>Investigasi</td><td>Uji individu relai OCR HV</td><td><a href="#/hasil">${ocrEvidence()}</a></td><td>—</td><td>INS-DEMO-0142</td><td>21 Apr 2026</td><td>—</td><td><span class="b na">menunggu bukti</span></td></tr>`:''}
@@ -2421,6 +2516,9 @@ R['/temuan']=()=>page('Temuan & Tindak Lanjut',[['Temuan & Tindak Lanjut']],`${e
 
 R['/jadwal']=(sub,id)=>{
  if(sub==='kebutuhan')return rpPage(decodeSafe(id));
+ if(sub==='pekerjaan')return waPage(decodeSafe(id));
+ if(sub==='sumberdaya')return rwPage(decodeSafe(id));
+ if(sub==='ringkasan')return page('Rencana dan aktual sumber daya',[['Jadwal','#/jadwal'],['Rencana dan aktual']],`<a class="btn s backLink" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a>`+P('Ringkasan per periode',rwReport()));
  const {params}=routeState();
  const jdF={level:params.get('level')||'',kind:params.get('kind')||'',st:(params.get('st')||'').replace('Kedaluwarsa','Terlambat'),conflict:params.get('conflict')==='1'};
  const scoped=scheduleRows();
@@ -2430,17 +2528,17 @@ R['/jadwal']=(sub,id)=>{
  <div class="segwrap"><span class="seglab" id="jdStLab">Status jadwal</span><div class="seg" role="group" aria-labelledby="jdStLab">${['','Belum terbit','Terbit','Terealisasi','Terlambat'].map(v=>`<button type="button" data-jd-seg="st" data-v="${v}" aria-pressed="${jdF.st===v}">${v||'Semua'}</button>`).join('')}</div></div>
  <button type="button" class="sw" role="switch" data-jd-conf aria-checked="${jdF.conflict}"><span class="swt" aria-hidden="true"></span>Hanya jadwal konflik padam</button>
  <button class="btn s" data-jdreset><i class="ri-restart-line"></i> Reset</button><span class="note" role="status">${rows.length} dari ${scoped.length} jadwal dalam cakupan${jdF.conflict?' · hanya konflik':''}</span></div>
- ${P('Jadwal',`<div class="gridScroll"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Tanggal rencana</th><th>Status</th><th>Padam</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td>${x.outage==null?'Belum dikonfirmasi':x.outage?'JALUR':'—'}</td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:x.st==='Belum terbit'?'<span class="b na" title="Penerbitan WO belum disimulasikan">Belum terbit</span>':''}${x.st==='Terealisasi'&&!session.resPlans[x.id]?'':` <a class="btn s" href="${safe(rpHref(x.id))}" aria-label="Kebutuhan ${x.id}"><i class="ri-list-check-2"></i> Kebutuhan</a>`}</td></tr>`).join('')}</table></div>`)}`)};
+ ${P('Jadwal',`<div class="gridScroll"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Tanggal rencana</th><th>Status</th><th>Padam</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td>${x.outage==null?'Belum dikonfirmasi':x.outage?'JALUR':'—'}</td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:x.st==='Belum terbit'?'<span class="b na" title="Penerbitan WO belum disimulasikan">Belum terbit</span>':''}${x.st==='Terealisasi'&&!session.resPlans[x.id]?'':` <a class="btn s" href="${safe(session.woPlans[x.id]?rwHref(x.id):rpHref(x.id))}" aria-label="${session.woPlans[x.id]?'Aktual':'Kebutuhan'} ${x.id}"><i class="ri-list-check-2"></i> ${session.woPlans[x.id]?'Aktual':'Kebutuhan'}</a>`}</td></tr>`).join('')}</table></div>`)}`,`<a class="btn" href="#/jadwal/ringkasan"><i class="ri-scales-3-line" aria-hidden="true"></i> Rencana dan aktual</a>`)};
 const PREP_FLOW=['Jadwal','Persiapan','Identifikasi aset','Pelaksanaan','Review','Submit'];
 window.openPrep=(id='JDW-0157')=>{const x=SCHED.find(y=>y.id===id);if(!x)return;const task=MWO.find(w=>w.wo===x.wo&&w.gi===x.gi);const ocr=x.ins===ASSETS[0].ins;const d=document.getElementById('drawer');
  d.innerHTML=`<div class="hd"><h3>Persiapan · ${x.id}</h3><button class="btn s" aria-label="Tutup panel" onclick="drawer.classList.remove('on')">✕</button></div>
  <ol class="pflow">${PREP_FLOW.map((t,i)=>`<li class="${i<1?'done':i===1?'cur':''}">${t}</li>`).join('')}</ol>
- ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],...(x.assetId&&assetRows.some(a=>a.id===x.assetId)?[['Pemilihan formulir',`<a href="#/master/form/pilih?objek=${x.assetId}&tanggal=${x.due}&il=${x.level}" onclick="drawer.classList.remove('on')">Periksa formulir yang berlaku</a>`]]:[]),['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit'],['Kebutuhan sumber daya',`<a href="${safe(rpHref(x.id))}" onclick="drawer.classList.remove('on')">${session.resPlans[x.id]?'Buka rencana draf':'Susun rencana'}</a>`]])}
+ ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],...(x.assetId&&assetRows.some(a=>a.id===x.assetId)?[['Pemilihan formulir',`<a href="#/master/form/pilih?objek=${x.assetId}&tanggal=${x.due}&il=${x.level}" onclick="drawer.classList.remove('on')">Periksa formulir yang berlaku</a>`]]:[]),['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit'],['Kebutuhan sumber daya',`<a href="${safe(session.woPlans[x.id]?rwHref(x.id):rpHref(x.id))}" onclick="drawer.classList.remove('on')">${session.woPlans[x.id]?'Rencana dan aktual':session.resPlans[x.id]?'Buka rencana draf':'Susun rencana'}</a>`]])}
  <h4>Riwayat inspeksi</h4><p>${x.wo==='—'?'WO belum terbit':`<a href="${safe(workHistoryHref(x))}">Riwayat teknis · ${safe(x.wo)}</a>`}</p>
  <h4>Temuan & tindak lanjut terbuka</h4>${ocr&&exc().length?`<div class="exc-box">TL-DEMO-0031 · ${ocrEvidence()}</div>`:'<p>Tidak ada</p>'}
  <h4>Setting</h4>${kv([['Terpasang',ocr?'v3 (2026-04-20)':'—'],['Disetujui','Belum tersedia']])}
  <h4>Alat uji & bukti wajib</h4>${kv([['Alat uji',ocr?INSTR.name+' · output '+INSTR.out+' A':'Sesuai formulir'],['Kalibrasi',ocr?INSTR.cal:'Belum tersedia'],['Bukti wajib',ocr?'Foto nameplate · foto panel · ekspor hasil alat uji':'Periksa prosedur yang berlaku']])}
- <p class="note">Nilai historis tidak otomatis menjadi pengukuran baru.</p><div style="display:flex;gap:8px;margin-top:10px">${task?.blk?`<a class="btn p" href="${safe(scheduleHref('#/mobile/work/'+task.blk))}" onclick="drawer.classList.remove('on')">Buka formulir · ${task.wo} →</a>`:'<span class="b na">Formulir mobile belum tertaut ke WO ini</span>'}</div>`;d.classList.add('on')};
+ <p class="note">Nilai historis tidak otomatis menjadi pengukuran baru.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${x.wo==='—'?'':`<a class="btn" href="${safe(waHref(x.id))}" onclick="drawer.classList.remove('on')">Daftar aset</a>`}${task?.blk?`<a class="btn p" href="${safe(scheduleHref('#/mobile/work/'+task.blk))}" onclick="drawer.classList.remove('on')">Buka formulir · ${task.wo} →</a>`:'<span class="b na">Formulir mobile belum tertaut ke WO ini</span>'}</div>`;d.classList.add('on')};
 
 R['/master']=(sub,mode,id)=>{
  const G=[['form','Katalog formulir'],['periode','Katalog periode'],['sd','Sumber daya'],['cgi','Critical GI']];
@@ -2465,7 +2563,7 @@ R['/master']=(sub,mode,id)=>{
    `<a class="btn" href="#/master/form/pilih"><i class="ri-filter-3-line" aria-hidden="true"></i> Pilih formulir untuk WO</a> <button class="btn p" type="button" data-template-new ${templateWriteReason()?'disabled aria-describedby="tpl-new-why"':''}><i class="ri-add-line" aria-hidden="true"></i> Buat draf dari jenis aset</button>${templateWriteReason()?'<small class="tplWhy" id="tpl-new-why">Mode baca · peran ini tidak menyusun formulir</small>':''}`);
 };
 
-R['/laporan']=(s,x)=>{if(s==='laptek'&&x==='bay')return laptekBay();if(s==='laptek'&&['A-DIFF','A-DIST','A-SBEF','A-OCR-LV','A-OCR-PHT'].includes(x))return boxPage(laptekGen(x));if(s==='laptek'&&x==='pht')return laptekPht();if(s==='laptek'&&x==='A-BAT')return laptekBat();if(s==='laptek'&&x==='A-PMT')return laptekPmt();if(s==='laptek'&&x==='hv')return laptekHV();if(s==='rekap')return administrative();if(s==='ats')return discrepancyReport();if(s==='laptek')return boxPage(laptek());if(s==='ba')return ba();return page('Monitoring & Laporan',[['Monitoring & Laporan']],`<div class="g g3">${[['Laporan Hasil Inspeksi','Rekap periode & level, anomali Poor/Critical, WO belum selesai','#/laporan/rekap'],['Laporan Asset Tidak Sesuai','Asset tidak ada / identitas berbeda','#/laporan/ats'],['Laporan Realisasi Data Inspeksi','Rencana vs realisasi','#/'],['Analisa Hasil Inspeksi','Anomali per parameter','#/ahi'],['Laptek (baru)','Laporan teknis dari dataset sesi','#/laporan/laptek'],['Laptek Bay Trafo (gabungan)','Satu dokumen per sesi: bab 1.1–1.9, pendukung, checklist','#/laporan/laptek/bay'],['Laptek Bay Penghantar (gabungan)','Distance, OCR-GFR, uji fungsi, metering','#/laporan/laptek/pht'],['BA Inspeksi (baru)','Berita acara + lampiran temuan','#/laporan/ba']].map(([t,d,h])=>P(t,`<p class="note">${d}</p><a class="btn s" href="${h}">Buka</a>`)).join('')}</div>${P('Monitoring kelengkapan & ekspor',kelengkapan())}`)};
+R['/laporan']=(s,x,y)=>{if(s==='uji')return rsReport(decodeSafe(x),decodeSafe(y));if(s==='sesi')return srReport(decodeSafe(x));if(s==='laptek'&&x==='bay')return laptekBay();if(s==='laptek'&&['A-DIFF','A-DIST','A-SBEF','A-OCR-LV','A-OCR-PHT'].includes(x))return boxPage(laptekGen(x));if(s==='laptek'&&x==='pht')return laptekPht();if(s==='laptek'&&x==='A-BAT')return laptekBat();if(s==='laptek'&&x==='A-PMT')return laptekPmt();if(s==='laptek'&&x==='hv')return laptekHV();if(s==='rekap')return administrative();if(s==='ats')return discrepancyReport();if(s==='laptek')return boxPage(laptek());if(s==='ba')return ba();return page('Monitoring & Laporan',[['Monitoring & Laporan']],`<div class="g g3">${[['Laporan Hasil Inspeksi','Rekap periode & level, anomali Poor/Critical, WO belum selesai','#/laporan/rekap'],['Laporan Asset Tidak Sesuai','Asset tidak ada / identitas berbeda','#/laporan/ats'],['Laporan Realisasi Data Inspeksi','Rencana vs realisasi','#/'],['Analisa Hasil Inspeksi','Anomali per parameter','#/ahi'],['Laptek (baru)','Laporan teknis dari dataset sesi','#/laporan/laptek'],['Laptek Bay Trafo (gabungan)','Satu dokumen per sesi: bab 1.1–1.9, pendukung, checklist','#/laporan/laptek/bay'],['Laptek Bay Penghantar (gabungan)','Distance, OCR-GFR, uji fungsi, metering','#/laporan/laptek/pht'],['BA Inspeksi (baru)','Berita acara + lampiran temuan','#/laporan/ba']].map(([t,d,h])=>P(t,`<p class="note">${d}</p><a class="btn s" href="${h}">Buka</a>`)).join('')}</div>${P('Monitoring kelengkapan & ekspor',kelengkapan())}`)};
 
 
 function tocEvalPanel(id){const X=TOC[id];const E=tocEval(id);const F=tocFault(id);const ex=E.filter(x=>x.st==='bad');const mx=E.reduce((a,x)=>Math.abs(x.dev)>Math.abs(a.dev)?x:a,E[0]);const L=(t,ic,a)=>`<div class="interp"><h4><i class="ri-${ic}"></i>${t}</h4><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
@@ -3126,7 +3224,8 @@ const MWO=[
  {wo:'WO-DEMO-0409',aset:'PMT Bay Penghantar 1 (A-PMT)',gi:'GI DEMO-B 150 kV',lvl:'IL3',form:'Uji keserempakan — 2 Tahunan',due:'2026-12-02',st:'Antre sinkron',src:'Lokal'},
  {wo:'WO-DEMO-0421',aset:'PMS Line Bay Penghantar 1',gi:'GI DEMO-B 150 kV',lvl:'IL3',form:'Tahanan kontak PMS — 2 Tahunan',due:'2026-12-18',st:'Mulai',src:'Lokal',blk:'pmsrk'},
  {wo:'WO-DEMO-0422',aset:'LA Bay Penghantar 1',gi:'GI DEMO-B 150 kV',lvl:'IL3',form:'Arus bocor resistif LA',due:'2026-12-19',st:'Mulai',src:'Lokal',blk:'lalcm'},
- {wo:'WO-DEMO-0423',aset:'DEF Bay Penghantar 1',gi:'GI DEMO-B 150 kV',lvl:'IL3',form:'Uji DEF — 6 Tahunan',due:'2026-12-22',st:'Mulai',src:'Lokal',blk:'def'}];
+ {wo:'WO-DEMO-0423',aset:'DEF Bay Penghantar 1',gi:'GI DEMO-B 150 kV',lvl:'IL3',form:'Uji DEF — 6 Tahunan',due:'2026-12-22',st:'Mulai',src:'Lokal',blk:'def'},
+ {wo:'WO-PI-DEMO-0302',aset:'Bay Trafo 1 · 2 aset',gi:ORG.gi,lvl:'IL3',form:'Per aset',due:'2027-01-20',st:'Mulai',src:'Lokal'}];
 // Field tasks with an actual form share their WO and location with planning.
 for(const w of MWO.filter(w=>w.blk)){
  if(!SCHED.some(x=>x.wo===w.wo))SCHED.push({id:'JDW-'+w.wo.split('-').at(-1),wo:w.wo,unit:'ULTG DEMO-B',gi:w.gi,asset:w.aset,level:w.lvl,kind:'Periodik',due:w.due,st:'Terbit',verif:'—',outage:null});
@@ -3145,12 +3244,13 @@ function mTaskContext(work,subtitle,status){
 function mBlock(){const b=BLOCKS[mBlk],w=MWO.find(x=>x.blk===mBlk)||{};const CI=b.cols.map((c,i)=>i).filter(i=>i!==b.historyColumn);const cells=b.rows.length*CI.length;const done=Object.keys(mBV).filter(k=>k.startsWith(mBlk+'|')&&mBV[k]!=='').length+Object.keys(mBNT).filter(k=>k.startsWith(mBlk+'|')).length;
  const st=(r,c)=>{const k=`${mBlk}|${r}|${c}`,v=mBV[k];if(mBNT[k])return mBadge('na','Tidak diuji');if(v==null||v==='')return mBadge('na','Belum diisi');if(cellType(b,0,c)==='text')return mBadge('na','Tercatat');const x=+String(v).replace(',','.');if(!Number.isFinite(x)||(['pmsrk','lalcm'].includes(mBlk)&&x<0))return mBadge('bad','Tidak valid');
   if(mBlk==='pmsrk'&&c===0)return x<100?mBadge('ok','< 100 µΩ'):mBadge('warn','≥ 100 µΩ · cek rasio');if(mBlk==='lalcm'&&c===0)return x<=150?mBadge('ok',fx(x/150*100,0)+'% batas'):mBadge('bad','> batas');return mBadge('na','Not Assessed');};
+ const profile=PREP_BLOCK[mBlk],key='blok:'+mBlk,open=!profile||prepOpen(key);
  return `<div class="mhd"><button class="mlink" data-ms="wo">Pekerjaan</button><b>Entri hasil</b></div>
  ${mTaskContext(w,b.name,mBadge('warn','Draf lokal'))}
  <div class="mcard"><div class="mbar"><i style="width:${done/cells*100}%"></i></div><div class="msub">${done}/${cells} sel terisi atau ditandai tidak diuji</div></div>
- <div class="mcard"><div class="msub" style="margin:0 0 4px">Kondisi uji</div>${b.cond.map(c=>`<input class="in" style="width:100%;text-align:left;margin:2px 0" data-condition="${mBlk}|${c}" value="${safe(blockMeta[mBlk+'|'+c])}" placeholder="${c}">`).join('')}</div>
+ ${profile?`<div class="mcard">${prepHtml(key,profile,w.aset)}${prepDuringHtml(key,profile)}</div>`:''}<fieldset class="prepSet" ${open?'':'disabled'}><div class="mcard"><div class="msub" style="margin:0 0 4px">Kondisi uji</div>${b.cond.map(c=>`<input class="in" style="width:100%;text-align:left;margin:2px 0" data-condition="${mBlk}|${c}" value="${safe(blockMeta[mBlk+'|'+c])}" placeholder="${c}">`).join('')}</div>
  ${b.rows.map(r=>`<div class="mcard"><b>${r}</b>${CI.map(ci=>{const c=b.cols[ci];const k=`${mBlk}|${r}|${ci}`,unit=cellType(b,0,ci);return `<div class="shot"><label>${c}<small>${unit==='text'?'':unit}</small></label><input class="in" data-mbv="${k}" value="${safe(mBV[k])}" inputmode="${unit==='text'?'text':'decimal'}" placeholder="${unit==='text'?'Keterangan':unit}"><button class="mlink" data-mbnt="${k}">${mBNT[k]?'Batal':'Tidak diuji'}</button></div><div style="margin:-2px 0 6px">${st(r,ci)}</div>`}).join('')}</div>`).join('')}
- <div class="mcard msub" style="background:#eef4ff">Templat: ${b.eval} · ${b.crit}. Struktur blok diatur di Master › Formulir. Kosong tetap null; "Tidak diuji" wajib alasan saat ringkasan. Hasil pengujian sebelumnya hanya digunakan sebagai pembanding.</div>`;}
+ </fieldset><div class="mcard msub" style="background:#eef4ff">Templat: ${b.eval} · ${b.crit}. Struktur blok diatur di Master › Formulir. Kosong tetap null; "Tidak diuji" wajib alasan saat ringkasan. Hasil pengujian sebelumnya hanya digunakan sebagai pembanding.</div>`;}
 const MFLD=[
  {id:'f1',g:'Relay Checks & Pickup',lbl:'Fungsi trip & alarm',t:'radio',opt:['Sesuai','Tidak sesuai'],prev:'Sesuai'},
  {id:'f2',g:'Relay Checks & Pickup',lbl:'Kurva terpasang',t:'sel',opt:['SI (IEC)','VI (IEC)','EI (IEC)','DT'],prev:'SI (IEC)',ref:'SI (IEC)',refsrc:'Setting terpasang v3'},
@@ -3172,9 +3272,9 @@ function mWO(){const L=MWO.filter(w=>mF==='semua'||(mF==='telat'?w.due<'2026-12-
  <input class="msearch" placeholder="Cari nomor WO, gardu, atau bay …">
  <div class="mchips">${[['semua','Semua'],['telat','Terlambat'],['Mulai','Belum mulai'],['Sedang','Sedang'],['Antre sinkron','Antre sinkron']].map(([k,t])=>`<button data-mf="${k}" class="${mF===k?'on':''}">${t}</button>`).join('')}</div>
  ${L.map(w=>{const late=w.due<'2026-12-11'&&w.st!=='Antre sinkron';return `<div class="mcard" ${w.wo==='WO-PI-DEMO-0142'?'data-ms="form"':w.blk?`data-ms="blk" data-mb="${w.blk}"`:''}>
-  <div style="display:flex;justify-content:space-between;gap:6px"><b>${w.aset}</b>${mBadge(w.st==='Antre sinkron'?'warn':w.st==='Sedang'?'ok':'na',w.st)}</div>
+  <div style="display:flex;justify-content:space-between;gap:6px"><b><span class="waLevel s">${w.lvl}</span> ${w.aset}</b>${mBadge(w.st==='Antre sinkron'?'warn':w.st==='Sedang'?'ok':'na',w.st)}</div>
   <div class="msub">${w.gi}</div><div class="mkv">${[['Nomor WO',w.wo],['Level',w.lvl],['Formulir',w.form],['Tanggal rencana',fmtD(w.due)+(late?' '+mBadge('bad','terlambat'):'')],['Sumber',w.src]].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}</div>
-  ${w.wo==='WO-PI-DEMO-0142'?'<div class="mbtn">Lanjutkan inspeksi →</div>':w.blk?'<div class="mbtn">Isi blok uji IL3 →</div>':''}</div>`}).join('')||'<div class="msub">Tidak ada pekerjaan.</div>'}`;}
+  ${w.wo==='WO-PI-DEMO-0142'?'<div class="mbtn">Lanjutkan inspeksi →</div>':w.blk?'<div class="mbtn">Isi blok uji IL3 →</div>':''}${(x=>x?`<a class="waLink" href="${safe(waHref(x.id,'mobile'))}" onclick="event.stopPropagation()">Daftar aset</a>`:'')(SCHED.find(x=>x.wo===w.wo&&x.gi===w.gi))}</div>`}).join('')||'<div class="msub">Tidak ada pekerjaan.</div>'}`;}
 function mField(f){const v=mV[f.id],[c,t]=mEval(f),nt=mNT[f.id];
  const inp=nt?`<div class="msub">Alasan: ${safe(nt)}</div>`:f.t==='radio'?`<div class="mseg">${f.opt.map(o=>`<button data-mv="${f.id}|${o}" class="${v===o?'on':''}">${o}</button>`).join('')}</div>`
   :f.t==='sel'?`<select data-mi="${f.id}" class="min"><option value="">— pilih —</option>${f.opt.map(o=>`<option ${v===o?'selected':''}>${o}</option>`).join('')}</select>`
@@ -3631,7 +3731,7 @@ R['/ffe']=(id)=>{const entries=FFE.filter(x=>x.id!=='FFE-DEMO-006'||exc().length
  ${P('Masukan ke FFE',`<table><tr><th>Sumber</th><th>Masuk sebagai</th><th>Pemicu</th></tr><tr><td>Temuan engineering (sesi inspeksi PI)</td><td>Tiket per NIA dengan rujukan sesi & titik uji</td><td>Temuan terverifikasi</td></tr><tr><td>Rapat mingguan gangguan transmisi</td><td>Tiket per event + akar masalah + keputusan</td><td>Notulen rapat</td></tr><tr><td>Event gangguan (failure reporting di luar PI)</td><td>Rujukan event, DFR, hasil sesi kondisional</td><td>Penutupan WO kondisional</td></tr></table>`)}
  ${P('Tahapan (dari deck konsep pemilik)',`<table><tr><th>Fase</th><th>Isi</th><th>Status di referensi</th></tr><tr><td>0</td><td>Tiket dari forum/rapat</td><td><span class="b ok">Demo</span></td></tr><tr><td>1</td><td>Tiket dari FOIS/TFA</td><td><span class="b na">Belum</span></td></tr><tr><td>2</td><td>Closed loop ke WO & risiko</td><td><span class="b warn">Sebagian (status terpisah)</span></td></tr><tr><td>3</td><td>Recommender kasus serupa</td><td><span class="b warn">Ilustrasi kata kunci</span></td></tr></table>`)}`);};
 /* ---------- Dialog & notifikasi aplikasi (pengganti alert/prompt/confirm) ---------- */
-function toast(msg,kind='info'){let h=document.getElementById('toasts');if(!h){h=document.createElement('div');h.id='toasts';h.setAttribute('aria-live','polite');document.body.appendChild(h)}const t=document.createElement('div');t.className='toast '+kind;t.innerHTML=`<i class="ri-${kind==='bad'?'error-warning':kind==='ok'?'checkbox-circle':'information'}-line"></i><span>${String(msg).replace(/</g,'&lt;')}</span>`;h.appendChild(t);setTimeout(()=>t.remove(),4200)}
+function toast(msg,kind='info'){let h=document.getElementById('toasts');if(!h){h=document.createElement('div');h.id='toasts';h.setAttribute('aria-live','polite');document.body.appendChild(h)}while(h.children.length>2)h.firstElementChild.remove();const t=document.createElement('div');t.className='toast '+kind;t.innerHTML=`<i class="ri-${kind==='bad'?'error-warning':kind==='ok'?'checkbox-circle':'information'}-line"></i><span>${String(msg).replace(/</g,'&lt;')}</span>`;h.appendChild(t);setTimeout(()=>t.remove(),4200)}
 function uiDialog({title,text='',label='',value='',input=false,required=false,min=3,ok='Simpan',danger=false}){return new Promise(res=>{const d=document.createElement('dialog');d.className='dlg';d.innerHTML=`<form method="dialog"><h3>${title}</h3>${text?`<p>${text}</p>`:''}${input?`<label>${label}${required?' <span class="req">*</span>':''}<textarea rows="3" name="v">${String(value||'').replace(/</g,'&lt;')}</textarea></label><p class="err" hidden>Wajib diisi, minimal ${min} karakter.</p>`:''}<div class="acts"><button type="button" class="btn" value="x">Batal</button><button type="submit" class="btn ${danger?'r':'p'}" value="ok">${ok}</button></div></form>`;document.body.appendChild(d);const f=d.querySelector('form'),ta=d.querySelector('textarea');d.querySelector('[value=x]').onclick=()=>{d.close();d.remove();res(input?null:false)};d.addEventListener('cancel',()=>{d.remove();res(input?null:false)});f.onsubmit=e=>{if(input){const v=ta.value.trim();if(required&&v.length<min){e.preventDefault();d.querySelector('.err').hidden=false;ta.setAttribute('aria-invalid','true');ta.focus();return}d.remove();res(v)}else{d.remove();res(true)}};d.showModal();(ta||d.querySelector('[value=ok]')).focus()})}
 const ask=(title,label,value='',o={})=>uiDialog({title,label,value,input:true,required:true,...o});
 const confirmDlg=(title,text,o={})=>uiDialog({title,text,ok:'Lanjutkan',...o});
@@ -3822,7 +3922,7 @@ function administrative(){
 }
 function discrepancyReport(){
  return page('Laporan Aset Tidak Sesuai',[['Laporan','#/laporan'],['Aset tidak sesuai']],P('Laporan lapangan',`<table><tr><th>Nomor inspeksi</th><th>Techidentno</th><th>Jenis</th><th>Deskripsi</th><th>Status</th></tr>
- ${session.mismatches.map(row=>`<tr><td>INS-DEMO-0142</td><td>DEMO-0001-OCR</td><td>${safe(row.type)}</td><td>${safe(row.text)}<br>${safe(row.fields)}</td><td>Menunggu tinjauan PST · simulasi</td></tr>`).join('')||'<tr><td colspan="5">Belum ada laporan pada sesi ini.</td></tr>'}</table><a class="btn" href="#/mobile/ats">Laporkan dari mobile</a>`)+gallery());
+ ${waReports().map(({w,a,r})=>`<tr><td><a href="${safe(waHref(w.id))}">${safe(w.wo)}</a></td><td>${safe(a.tid)}</td><td>${WA_REPORT[r.type]}</td><td>${safe(r.text)}</td><td>Menunggu tinjauan pengelola data aset · simulasi</td></tr>`).join('')}${session.mismatches.map(row=>`<tr><td>INS-DEMO-0142</td><td>DEMO-0001-OCR</td><td>${safe(row.type)}</td><td>${safe(row.text)}<br>${safe(row.fields)}</td><td>Menunggu tinjauan PST · simulasi</td></tr>`).join('')||(waReports().length?'':'<tr><td colspan="5">Belum ada laporan pada sesi ini.</td></tr>')}</table><a class="btn" href="#/mobile/ats">Laporkan dari mobile</a>`)+gallery());
 }
 
 
@@ -3959,7 +4059,7 @@ function runLinks(aid){
  return rows.length?P('Inspeksi dari formulir terbit',`<div class="gridScroll"><table>
  <tr><th>Sesi</th><th>Aset</th><th>Formulir</th><th>Status</th></tr>
  ${rows.slice().reverse().map(r=>`<tr><td><a href="#/isian/${r.id}">${r.id}</a></td><td>${safe(r.asset)}</td>
- <td>${safe(r.name)} · v${templateRevision(session.versions.find(f=>f.v===r.v)||r)}</td><td>${r.saved?'Hasil tersimpan':'Draf'}</td></tr>`).join('')}</table></div>`):'';
+ <td>${safe(r.name)} · v${templateRevision(session.versions.find(f=>f.v===r.v)||r)}</td><td>${srOf(r.id)?`<a href="${safe(srHref(srOf(r.id)))}">${STATUS_LBL[srOf(r.id).status]}</a>`:r.saved?'Hasil tersimpan':'Draf'}</td></tr>`).join('')}</table></div>`):'';
 }
 function startRun(e){
  e.preventDefault();
@@ -3974,7 +4074,7 @@ function startRun(e){
  location.hash='#/isian/'+r.id;
 }
 function runContext(f,r){
- return {...f,values:r.values,run:true,confirmed:r.confirmed,aid:r.aid};
+ return {...f,values:r.values,run:true,rid:r.id,saved:r.saved,confirmed:r.confirmed,aid:r.aid};
 }
 function runStatus(r){
  const fields=[...main.querySelectorAll('[data-run-field]')].filter(e=>!/-meta|-curve/.test(e.dataset.runField));
@@ -3982,21 +4082,23 @@ function runStatus(r){
  const form=session.versions.find(f=>f.v===r.v);
  const invalid=form.blocks.some((b,i)=>b.spec&&blockEval(b,i,runContext(form,r)).cells.some(c=>c.st==='inv'));
  const summary=main.querySelector('[data-progress]');
- summary.textContent=count+' / '+fields.length+' hasil terisi'+(invalid?' · Periksa nilai tidak valid':'');
+ const profiles=form.blocks.map((b,i)=>[`run:${r.id}:${i}`,prepBlockKey(b)]).filter(x=>x[1]);
+ const wait=r.saved?'':profiles.some(([k])=>!prepOpen(k))?'Persiapan belum lengkap':profiles.map(([k,x])=>prepDuring(k,x)?.text).find(Boolean)||'';
+ summary.textContent=count+' / '+fields.length+' hasil terisi'+(invalid?' · Periksa nilai tidak valid':'')+(wait?' · '+wait:'');
  const btn=main.querySelector('[data-save-run]');
- if(btn)btn.disabled=!r.confirmed||!count||count!==fields.length||invalid;
+ if(btn)btn.disabled=!r.confirmed||!count||count!==fields.length||invalid||!!wait;
 }
 R['/isian']=id=>{
  const r=session.runs.find(x=>x.id===id),f=session.versions.find(x=>x.v===r?.v);
  if(!r||!f)return page('Sesi tidak ditemukan',[['Master','#/master/form']],'<a href="#/master/form">Kembali ke formulir</a>');
  const ctx=runContext(f,r);
  return page(r.saved?'Hasil inspeksi':'Pelaksanaan inspeksi',[['Master formulir','#/master/form'],[r.id]],
- P(safe(r.name)+' · v'+templateRevision(f),`<div id="runSession">${kv([['Aset',safe(r.asset)],['Lokasi',safe(r.location)],['Sesi',r.id],['WO',r.wo||'Tanpa WO'],['Referensi formulir',safe(f.id)+' · '+templateVersion(f)],['Status',r.saved?'Hasil tersimpan · belum diverifikasi':'Draf lokal · simulasi']])}
- <p>Pastikan blok dan referensi sesuai untuk aset ini. Pemetaan AHI tetap Not Assessed.</p>
+ P(safe(r.name)+' · v'+templateRevision(f),`<div id="runSession">${kv([['Aset',safe(r.asset)],['Lokasi',safe(r.location)],['Sesi',r.id],['WO',r.wo||'Tanpa WO'],['Referensi formulir',safe(f.id)+' · '+templateVersion(f)],['Status',srOf(r.id)?STATUS_LBL[srOf(r.id).status]:r.saved?'Hasil tersimpan · belum diajukan':'Draf lokal · simulasi']])}
+ ${srOf(r.id)?.status==='returned'?`<div class="waMsg" data-sr-returned><b>Dikembalikan verifikator</b>${srMarks(srOf(r.id))}</div>`:''}<p>Pastikan blok dan referensi sesuai untuk aset ini. Pemetaan AHI tetap Not Assessed.</p>
  <label><input type="checkbox" data-confirm-run ${r.confirmed?'checked':''} ${r.saved?'disabled':''}> Saya sudah memeriksa kesesuaian lingkup dan referensi demo.</label>
  ${f.blocks.map((block,i)=>`<section class="reviewbox"><b>${i+1}. ${safe(block.label)}</b><p>${safe(block.source)} · Parameter kondisi ${safe(block.mapping)||'belum dipetakan'}</p>
  ${blockPreview(block,i,ctx)}</section>`).join('')}
- <div class="deskLinks"><strong data-progress></strong>${r.saved?`<a class="btn" href="#/aset/${r.aid}/hasil">Buka aset</a>`:'<button class="btn p" data-save-run disabled>Simpan hasil</button>'}
+ <div class="deskLinks"><strong data-progress></strong>${r.saved?`${srReady(r.id)?`<a class="btn p" href="${safe(srHref(srOf(r.id)))}">Buka review</a>`:`<button type="button" class="btn p" data-sr-run="${safe(r.id)}">${srOf(r.id)?'Ajukan ulang':'Ajukan untuk verifikasi'}</button>`}<a class="btn" href="#/aset/${r.aid}/hasil">Buka aset</a>`:'<button class="btn p" data-save-run disabled>Simpan hasil</button>'}
  <a class="btn" href="#/master/form">Kembali ke Master</a></div></div>`));
 };
 function bindRun(){
@@ -4019,6 +4121,8 @@ function bindRun(){
    persist();runStatus(r);
  };
  host.querySelector('[data-save-run]').onclick=()=>{
+   runStatus(r);
+   if(host.querySelector('[data-save-run]').disabled)return;
    r.saved=new Date().toISOString();
    if(!persist()){delete r.saved;return}
    render();window.scrollTo(0,0);
@@ -4337,7 +4441,7 @@ function versionUsage(form){
  return `<section class="actCard" data-form-wo="${w.id}"><div class="actHead"><b>${w.id}</b><span class="b ${w.status==='Terbit'?'ok':'info'}">WO ${w.status.toLowerCase()}</span><span class="b na">Terikat ${templateVersion(f)}</span></div>
  <p>${safe(a.id)} · ${safe(a.fn)} · ${safe(bayName(a))}<br>Tanggal rencana ${fmtD(w.date)}<br>Dasar pemilihan: ${safe(snapshotText(w.scope))}</p>
  ${live?'':`<p class="tplWhy" data-wo-inactive>${templateVersion(f)} tidak aktif pada tanggal rencana. ${w.status==='Terbit'?'WO sudah terbit, jadi versinya tetap.':'Migrasikan sebelum WO diterbitkan.'}</p>`}
- <div class="templateActions">${w.status==='Draf'&&!off?`<button type="button" class="btn p s" data-publish-wo="${w.id}">Terbitkan WO</button>`:''}${run?`<a class="btn s" href="#/isian/${run.id}">Buka ${run.id}</a>`:w.status==='Terbit'&&!fieldRoleReason()&&!fieldUnitReason(w.ultg)?`<button type="button" class="btn p s" data-start-wo="${w.id}">Mulai sesi ${templateVersion(f)}</button>`:''}</div>
+ <div class="templateActions"><a class="btn s" href="${safe(waHref(w.id))}">Daftar aset</a>${w.status==='Draf'&&!off?`<button type="button" class="btn p s" data-publish-wo="${w.id}">Terbitkan WO</button>`:''}${run?`<a class="btn s" href="#/isian/${run.id}">Buka ${run.id}</a>`:w.status==='Terbit'&&!fieldRoleReason()&&!fieldUnitReason(w.ultg)?`<button type="button" class="btn p s" data-start-wo="${w.id}">Mulai sesi ${templateVersion(f)}</button>`:''}</div>
  ${w.status==='Draf'?off?whyOff(off):targets.length?`<details><summary>Migrasi ke versi lain</summary><form class="templateFieldGrid" data-migrate-wo="${w.id}" novalidate><label>Versi aktif<select name="v">${targets.map(t=>`<option value="${t.v}">${templateVersion(t)}</option>`).join('')}</select></label><label>Alasan<input name="reason" maxlength="160" required></label>${formError}<div class="templateActions"><button class="btn">Migrasikan WO draf</button></div></form></details>`:'':''}
  <details><summary>Jejak WO (${w.log.length})</summary>${auditTable(w.log,'Jejak '+w.id)}</details></section>`}).join(''):'<p class="empty">Belum ada WO demo.</p>'}
  ${!local?'<p class="tplWhy">WO demo hanya dapat dibuat dari versi yang diterbitkan di builder ini.</p>':denied?whyOff(denied):!live.some(a=>a.ultg===userUnit)?`<p class="tplWhy">Aktifkan ${templateVersion(form)} untuk ${safe(userUnit)} sebelum membuat WO.</p>`:!assets.length?`<p class="tplWhy">Tidak ada ${safe(form.asset||'aset')} terdaftar dalam cakupan aktivasi ini.</p>`:`<h3>Buat WO draf</h3><form class="templateFieldGrid" id="form-wo" novalidate>
@@ -4566,7 +4670,8 @@ function sdWorkOrders(){
  const line=(key,qty)=>{const x=SD_SEED.find(y=>sdKey(y)===key);return {key,code:x.code,name:x.name,unit:x.unit,type:x.type,qty}};
  return [{wo:'WO-DEMO-0398',date:'2026-03-10',st:'Selesai',lines:[line('hr:DEMO-TNG-001',12),line('alat:DEMO-ALT-000',1)]},
   {wo:'WO-PI-DEMO-0157',date:'2026-12-12',st:ggStep>=4?'Selesai':'Berjalan',lines:[line('hr:DEMO-TNG-002',15),line('alat:DEMO-ALT-002',null)]},
-  ...(ggPath==='ganti'?[{wo:'WO-PI-DEMO-0158',date:'2026-12-12',st:ggStep>=3?'Selesai':'Berjalan',lines:[line('hr:DEMO-TNG-002',24),line('alat:DEMO-ALT-003',null),line('sapmm:DEMO-MAT-001',1)]}]:[])];
+  ...(ggPath==='ganti'?[{wo:'WO-PI-DEMO-0158',date:'2026-12-12',st:ggStep>=3?'Selesai':'Berjalan',lines:[line('hr:DEMO-TNG-002',24),line('alat:DEMO-ALT-003',null),line('sapmm:DEMO-MAT-001',1)]}]:[]),
+  ...rwAll().map(r=>({wo:r.wo,date:r.date,st:r.closed?'Pencatatan ditutup':'Terbit',lines:rwLines(r).map(l=>({...l,qty:l.qty??null}))}))];
 }
 const sdUsage=key=>sdWorkOrders().flatMap(w=>w.lines.filter(l=>l.key===key).map(l=>({...l,wo:w.wo,date:w.date,st:w.st})));
 const sdQty=l=>l.qty==null?'<span class="b na">Jumlah belum tercatat</span>':l.qty.toLocaleString('id-ID')+' '+safe(l.unit);
@@ -4583,7 +4688,7 @@ function sdProblem(x){
  return same?`Kode ${same.code} sudah dipakai “${same.name}” di ${SD_SOURCES[x.src][0]}.`:'';
 }
 function sdCommit(change){
- const keys=['sdItems','resPlans','resTemplates'],before=structuredClone(keys.map(k=>session[k]));
+ const keys=['sdItems','resPlans','resTemplates','woPlans','woAssets','preps','submits','runs'],before=structuredClone(keys.map(k=>session[k]));
  change();
  if(persist())return '';
  keys.forEach((k,i)=>session[k]=before[i]);
@@ -4731,7 +4836,7 @@ const rpNeed=l=>l.type==='LABOR'?l.orang*l.jam:l.rate;
 const rpTotal=(l,assets)=>rpNeed(l)*(l.basis==='aset'?assets:1);
 const rpNum=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2});
 const rpLine=(key,values,src)=>{const {code,name,unit,type}=sdFind(key);return {key,code,name,unit,type,src,on:!values.opt,opt:!!values.opt,basis:values.basis,...(type==='LABOR'?{orang:values.orang,jam:values.jam}:{rate:values.rate}),reason:''}};
-const rpDenied=x=>sdDenied()||(x.st==='Terealisasi'?'Jadwal sudah terealisasi. Rencana hanya dapat dibaca.':'');
+const rpDenied=x=>session.woPlans[x.id]?`Rencana sudah disalin ke ${session.woPlans[x.id].wo}. Catat perbedaannya sebagai aktual.`:sdDenied()||(x.st==='Terealisasi'?'Jadwal sudah terealisasi. Rencana hanya dapat dibaca.':'');
 function rpQtyProblem(l){
  if(!RP_BASIS[l.basis])return ['basis','Pilih dasar hitung.'];
  if(l.type==='LABOR'){
@@ -4850,7 +4955,7 @@ function rpPage(id){
  const pre=routeState().params.get('item')||'',choices=sdAll().filter(i=>sdState(i,date)==='Aktif'&&!plan.lines.some(l=>l.key===sdKey(i)));
  return page('Rencana kebutuhan · '+x.id,[['Jadwal','#/jadwal'],['Rencana kebutuhan']],`<a class="btn s backLink" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a>
  ${denied?`<p class="guard tplGuard" role="status" data-sd-guard><strong>Mode baca.</strong> ${safe(denied)}</p>`:''}
- ${P('Pekerjaan',`<div class="rpHead">${kv([['Aset',safe(x.asset)+' · '+x.level],['Lokasi',safe(x.gi)+' · '+safe(x.bay||'bay belum tercatat')],['Tanggal rencana',fmtD(x.due)],['WO',x.wo==='—'?'Belum terbit':safe(x.wo)+' · draf ini belum tertaut ke WO']])}
+ ${P('Pekerjaan',`<div class="rpHead">${kv([['Aset',safe(x.asset)+' · '+x.level],['Lokasi',safe(x.gi)+' · '+safe(x.bay||'bay belum tercatat')],['Tanggal rencana',fmtD(x.due)],['WO',x.wo==='—'?'Belum terbit':safe(x.wo)+(session.woPlans[x.id]?'':' · draf ini belum tertaut ke WO')]])}
  <div class="rpTpl">${tpls.length?`<label>Template kebutuhan<select id="rp-tpl" ${off}>${selectOptions(tpls.map(t=>[t.id,`${t.name} · v${t.v}`]),plan.tpl?.id||tpls[0].id)}</select></label>${denied?'':`<button type="button" class="btn${plan.lines.length?'':' p'}" data-rp-apply>${plan.tpl?'Terapkan lagi':'Terapkan template'}</button>`}`:'<p class="empty">Belum ada template untuk jenis aset dan level ini. Tambahkan item satu per satu.</p>'}
  ${used?`<p class="tplHint" data-rp-used>Rencana ini memakai <a href="${safe(rtHref(used))}">${safe(used.name)} · v${used.v}</a>.${newer?` <b>Versi ${newer.v} sudah berlaku.</b> Rencana tidak berubah sampai template diterapkan lagi.`:''}</p>`:''}</div></div>`)}
  ${P('Kebutuhan',`<form id="rp-form" novalidate><label class="sdDate">Jumlah aset <input name="assets" class="in" inputmode="numeric" maxlength="2" value="${plan.assets}" ${off}></label><small class="tplHint">Diisi perencana. Mengalikan baris dengan dasar "Per aset".</small>
@@ -4860,6 +4965,7 @@ function rpPage(id){
  ${denied?'':P('Tambah item',`<form id="rp-add" class="templateFieldGrid" novalidate><label>Item katalog<select name="key">${selectOptions([['','Pilih item'],...choices.map(i=>[sdKey(i),`${i.name} · ${i.unit}`])],choices.some(i=>sdKey(i)===pre)?pre:'')}</select></label>
  <label data-rp-rate>Jumlah <input name="rate" inputmode="decimal" maxlength="8"></label><label data-rp-labor hidden>Orang <input name="orang" inputmode="numeric" maxlength="3"></label><label data-rp-labor hidden>Jam per orang <input name="jam" inputmode="decimal" maxlength="5"></label>
  <label>Dasar hitung<select name="basis">${selectOptions(Object.entries(RP_BASIS),'wo')}</select></label><label>Alasan<input name="reason" maxlength="160"></label>${formError}<div class="templateActions"><button class="btn">Tambah item</button></div></form>`)}
+ ${rpIssuePanel(x,plan)}
  ${plan.log.length?P('Riwayat draf',auditTable(plan.log,'Riwayat draf')):''}<p class="tplHint">Kuantitas template adalah contoh (Asumsi demo). Rencana ini bukan reservasi dan tidak menyatakan stok tersedia.</p>`);
 }
 function rtPublish(id,data){
@@ -4926,7 +5032,7 @@ function bindPlan(){
    for(const l of view.lines){const r=row(l.key),total=rpTotal(l,view.assets);
      r.classList.toggle('rpOff',!l.on);
      r.querySelector('[data-rp-total]').innerHTML=l.on?`<b>${Number.isFinite(total)?rpNum(total):'—'}</b> ${safe(l.unit)}`:'Tidak dipakai';
-     r.querySelector('[data-rp-hint]').textContent=l.src!=='template'?'':!l.on?l.opt?'':'Wajib diisi':rpSame(l,l.tpl)?'':`Template: ${rpNeedText({...l,...l.tpl})}, ${RP_BASIS[l.tpl.basis].toLowerCase()}`;
+     r.querySelector('[data-rp-hint]').textContent=l.src!=='template'?'':!l.on?l.opt?'':'Wajib diisi':rpSame(l,l.tpl)?'':`Template: ${rpNeedText({...l,...l.tpl})}, ${l.tpl.basis==='wo'?'sekali per WO':'per aset'}`;
    }
    if(plan.lines.length)main.querySelector('[data-rp-summary]').innerHTML=rpSummaryHtml(view);
  };
@@ -4936,11 +5042,853 @@ function bindPlan(){
  const apply=main.querySelector('[data-rp-apply]');
  if(apply)apply.onclick=()=>{const result=rpApply(id,main.querySelector('#rp-tpl').value,rpReadForm(form));done(result.ok?null:result,result.text)};
  form.querySelectorAll('[data-rp-remove]').forEach(b=>b.onclick=()=>done(rpRemove(id,b.dataset.rpRemove,rpReadForm(form)),'Item dihapus.'));
+ const issue=main.querySelector('[data-rp-issue]');
+ if(issue)issue.onclick=async()=>{
+   const data=rpReadForm(form),x=SCHED.find(y=>y.id===id);
+   if(!await confirmDlg('Salin rencana ke WO?','Rencana dikunci setelah disalin. Perbedaan di lapangan dicatat sebagai aktual.',{ok:'Salin rencana'}))return;
+   const problem=rpIssue(id,data);
+   if(!problem){toast('Rencana disalin ke '+x.wo+'.','ok');return navigateTemplate(rwHref(id),'main h1')}
+   done(problem,'');const box=main.querySelector('[data-rp-issue-error]');if(!problem.key&&!problem.field){box.textContent=problem.text;box.hidden=false}
+ };
  if(!add)return;
  const kind=()=>{const labor=sdFind(add.elements.key.value)?.type==='LABOR';add.querySelectorAll('[data-rp-labor]').forEach(e=>e.hidden=!labor);add.querySelector('[data-rp-rate]').hidden=labor};
  add.elements.key.onchange=kind;kind();
  add.onsubmit=event=>{event.preventDefault();done(rpAdd(id,Object.fromEntries(new FormData(add)),rpReadForm(form)),'Item ditambahkan.',add)};
 }
+/* ---------- M9.3 · Rencana dan aktual WO ----------
+   Saat WO terbit, rencana disalin ke session.woPlans dan tidak lagi mengikuti draf atau template.
+   qty null = belum diisi, bukan nol. Selisih = aktual − rencana. Tidak menyentuh hasil uji, stok atau SAP. */
+session.woPlans??={};
+const RW_ROLES=['lap','pln','all'];
+const rwHref=id=>scheduleHref('#/jadwal/sumberdaya/'+encodeURIComponent(id));
+const rwNumber=x=>/^JDW-\d+$/.test(x.id)?'WO-PI-DEMO-'+x.id.slice(4):x.id.replace(/^JDW/,'WO');
+/* Penerbitan demo hanya mengubah status jadwal di browser ini. */
+function rwSync(){
+ for(const x of SCHED){
+   if(x.st!=='Belum terbit'&&!x.issuedLocal)continue;
+   const rec=session.woPlans[x.id];
+   x.issuedLocal=!!rec;x.wo=rec?rec.wo:'—';x.st=rec?'Terbit':'Belum terbit';
+ }
+}
+rwSync();
+const rwRound=n=>Math.round(n*100)/100;
+const rwLines=rec=>[...rec.lines,...rec.extra].map(l=>({...l,...rec.actual[l.key]}));
+const rwDiff=l=>l.qty==null?null:rwRound(l.qty-(l.plan??0));
+const rwSigned=n=>(n>0?'+':n<0?'−':'')+rpNum(Math.abs(n));
+const rwEmpty='<span class="b na">Belum diisi</span>';
+const rwDenied=rec=>!RW_ROLES.includes(role)?`Peran ${roleName(role)} hanya dapat membaca. Aktual diisi Petugas lapangan atau Perencana (Asumsi demo).`:rec.closed?'Pencatatan sudah ditutup.':'';
+function rpIssue(id,form){
+ const x=SCHED.find(y=>y.id===id);
+ if(!x)return {text:'Jadwal tidak ditemukan.'};
+ const problem=rpUpdate(id,form,'Rencana final disimpan',plan=>plan.lines.some(l=>l.on)?'':'Pakai minimal satu baris sebelum menyalin rencana ke WO.');
+ if(problem)return problem;
+ const plan=session.resPlans[id],wo=x.wo==='—'?rwNumber(x):x.wo;
+ const bad=sdCommit(()=>{session.woPlans[id]={id,wo,date:x.due,assets:plan.assets,tpl:plan.tpl&&{...plan.tpl,name:rtVersions(plan.tpl.id)[0].name},
+   lines:rpSorted(plan.lines.filter(l=>l.on)).map(l=>({key:l.key,code:l.code,name:l.name,unit:l.unit,type:l.type,need:rpNeedText(l)+' · '+(l.basis==='wo'?'sekali per WO':'per aset'),plan:rwRound(rpTotal(l,plan.assets)),planReason:l.reason})),
+   extra:[],actual:{},closed:null,log:[auditEntry('Rencana disalin ke WO',wo)]}});
+ rwSync();
+ return rpResult(bad);
+}
+/* form: {key:{qty,reason}}. Kosong tetap null. */
+function rwUpdate(id,form,act,change){
+ const saved=session.woPlans[id];
+ if(!saved)return {text:'WO belum punya rencana.'};
+ const denied=rwDenied(saved);
+ if(denied)return {text:denied};
+ const rec=structuredClone(saved),notes=[];
+ for(const l of rwLines(rec)){
+   const f=form?.[l.key];
+   if(!f)continue;
+   const blank=!String(f.qty??'').trim(),qty=blank?null:sdQuantity(f.qty);
+   if(Number.isNaN(qty))return {key:l.key,field:'qty',text:l.name+': isi angka 0 atau lebih, atau kosongkan bila belum diketahui.'};
+   if(qty!=null&&RP_COUNT.includes(l.unit)&&!Number.isInteger(qty))return {key:l.key,field:'qty',text:`${l.name}: jumlah dalam ${l.unit} harus bilangan bulat.`};
+   if(qty!==(l.qty??null))notes.push(`${l.name}: ${l.qty==null?'kosong':rpNum(l.qty)} → ${qty==null?'kosong':rpNum(qty)}`);
+   rec.actual[l.key]={qty,reason:(f.reason||'').trim()};
+ }
+ const problem=change?.(rec,notes);
+ if(problem)return typeof problem==='string'?{text:problem}:problem;
+ rec.log.push(auditEntry(act,notes.join('; ')));
+ return rpResult(sdCommit(()=>{session.woPlans[id]=rec}));
+}
+const rwSave=(id,form)=>rwUpdate(id,form,'Aktual disimpan');
+const rwClose=(id,form)=>rwUpdate(id,form,'Pencatatan ditutup',rec=>{
+ for(const l of rwLines(rec)){
+   if(l.qty==null)return {key:l.key,field:'qty',text:l.name+': aktual belum diisi. Isi 0 bila memang tidak dipakai.'};
+   if(rwDiff(l)&&!l.reason)return {key:l.key,field:'reason',text:l.name+': isi alasan selisih.'};
+ }
+ rec.closed=auditEntry('Pencatatan ditutup');
+});
+function rwReopen(id,reason){
+ const rec=session.woPlans[id];
+ if(!RW_ROLES.includes(role))return rwDenied(rec);
+ if(!rec?.closed)return 'Pencatatan belum ditutup.';
+ if(!reason?.trim())return 'Isi alasan koreksi.';
+ return sdCommit(()=>{const r=session.woPlans[id]=structuredClone(rec);r.closed=null;r.log.push(auditEntry('Dibuka untuk koreksi',reason.trim()))});
+}
+const rwAdd=(id,data,form)=>rwUpdate(id,form,'Item di luar rencana ditambahkan',(rec,notes)=>{
+ const item=sdFind(data.key);
+ if(!item)return 'Pilih item dari katalog.';
+ if(sdState(item,rec.date<TODAY?TODAY:rec.date)!=='Aktif')return item.name+' tidak aktif pada tanggal WO.';
+ if(rwLines(rec).some(l=>l.key===data.key))return item.name+' sudah ada. Isi aktual pada barisnya.';
+ const qty=sdQuantity(data.qty);
+ if(!(qty>0))return 'Isi jumlah lebih dari 0.';
+ if(RP_COUNT.includes(item.unit)&&!Number.isInteger(qty))return `Jumlah dalam ${item.unit} harus bilangan bulat.`;
+ if(!data.reason?.trim())return 'Isi alasan pemakaian di luar rencana.';
+ rec.extra.push({key:data.key,code:item.code,name:item.name,unit:item.unit,type:item.type,plan:null});
+ rec.actual[data.key]={qty,reason:data.reason.trim()};
+ notes.push(`${item.name}: ${rpNum(qty)} ${item.unit}`);
+});
+const rwState=rec=>{const n=rwLines(rec),f=n.filter(l=>l.qty!=null).length;return rec.closed?['ok','Ditutup']:f?['warn',`${f} dari ${n.length} terisi`]:['na','Aktual belum diisi']};
+const rwBadge=rec=>{const [c,t]=rwState(rec);return `<span class="b ${c}">${t}</span>`};
+const rwDiffHtml=l=>{const d=rwDiff(l);return d==null?'—':d?`<b>${rwSigned(d)}</b> ${safe(l.unit)}`:'0 · sesuai rencana'};
+function rwPage(id){
+ const x=SCHED.find(y=>y.id===id),rec=session.woPlans[id];
+ if(!x||!rec)return guardPage('schedule','Rencana WO tidak ditemukan',x?'Rencana jadwal ini belum disalin ke WO.':'Periksa nomor jadwal.',x?[['Susun kebutuhan',rpHref(id)]]:[['Jadwal inspeksi','#/jadwal']]);
+ const denied=rwDenied(rec),off=denied?'disabled':'',lines=rwLines(rec),day=rec.date<TODAY?TODAY:rec.date;
+ const choices=sdAll().filter(i=>sdState(i,day)==='Aktif'&&!lines.some(l=>l.key===sdKey(i)));
+ return page('Rencana dan aktual · '+rec.wo,[['Jadwal','#/jadwal'],['Rencana dan aktual']],`<a class="btn s backLink" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a>
+ ${denied&&!rec.closed?`<p class="guard tplGuard" role="status" data-sd-guard><strong>Mode baca.</strong> ${safe(denied)}</p>`:''}
+ ${P('Pekerjaan',kv([['Jadwal',safe(x.id)],['Aset',`${safe(x.asset)} · ${x.level} · ${rec.assets} aset`],['Lokasi',safe(x.gi)],['Tanggal rencana',fmtD(rec.date)],['Template',rec.tpl?`${safe(rec.tpl.name)} · v${rec.tpl.v}`:'Tanpa template'],['Pencatatan aktual',rwBadge(rec)]]))}
+ ${P('Rencana dan aktual',`<form id="rw-form" novalidate><p class="tplHint">Rencana adalah salinan saat WO terbit. Kosongkan aktual yang belum diketahui; isi 0 hanya bila item tidak dipakai.</p>
+ <table class="sdTable rpTable" aria-label="Rencana dan aktual"><thead><tr><th>Item</th><th>Rencana</th><th>Aktual</th><th>Selisih</th><th>Alasan selisih</th></tr></thead><tbody>${lines.map(l=>`<tr data-rw-line="${safe(l.key)}"><td><b>${safe(l.name)}</b><small>${SD_TYPES[l.type][0]} · <code>${safe(l.code)}</code></small></td><td data-label="Rencana">${l.plan==null?'Di luar rencana':`<b>${rpNum(l.plan)}</b> ${safe(l.unit)}<small>${l.need}</small>`}</td>
+ <td data-label="Aktual">${rec.closed?`<b>${rpNum(l.qty)}</b> ${safe(l.unit)}`:`<span class="rpQty">${rpInput('qty',l.qty,safe(l.unit)+' · aktual '+safe(l.name),off)}</span>`}</td><td data-label="Selisih" data-rw-diff>${rwDiffHtml(l)}</td><td data-label="Alasan">${rec.closed?safe(l.reason)||'—':`<input name="reason" maxlength="160" value="${safe(l.reason)}" aria-label="Alasan selisih ${safe(l.name)}" ${off}>`}</td></tr>`).join('')}</tbody></table>
+ ${formError}${denied?'':`<div class="templateActions"><button class="btn p">Simpan aktual</button><button type="button" class="btn" data-rw-close>Tutup pencatatan</button><span role="status" data-rp-dirty></span></div>`}</form>`)}
+ ${denied?'':P('Pemakaian di luar rencana',`<form id="rw-add" class="templateFieldGrid" novalidate><label>Item katalog<select name="key">${selectOptions([['','Pilih item'],...choices.map(i=>[sdKey(i),`${i.name} · ${i.unit}`])],'')}</select></label><label>Jumlah aktual<input name="qty" inputmode="decimal" maxlength="8"></label><label>Alasan<input name="reason" maxlength="160"></label>${formError}<div class="templateActions"><button class="btn">Tambah pemakaian</button></div></form>`)}
+ ${rec.closed&&RW_ROLES.includes(role)?P('Koreksi',`<form id="rw-reopen" class="templateFieldGrid" novalidate><label>Alasan koreksi<input name="reason" maxlength="160"></label>${formError}<div class="templateActions"><button class="btn">Buka untuk koreksi</button></div></form>`):''}
+ ${P('Riwayat pencatatan',auditTable(rec.log,'Riwayat pencatatan'))}<p class="tplHint">Menutup pencatatan ini tidak menutup WO di Maximo, tidak memposting ke SAP dan tidak mengubah hasil uji.</p>`);
+}
+/* Ringkasan periode → item → WO. Selisih hanya dari WO yang aktualnya sudah terisi; satuan tidak pernah dicampur. */
+const rwAll=()=>Object.values(session.woPlans);
+const rwPeriods=()=>[...new Set(rwAll().map(r=>r.date.slice(0,7)))].sort().reverse();
+function rwSummary(period){
+ const items=new Map();
+ for(const rec of rwAll().filter(r=>r.date.startsWith(period)))for(const l of rwLines(rec)){
+   const id=l.key+'|'+l.unit,row=items.get(id)||items.set(id,{id,name:l.name,code:l.code,unit:l.unit,type:l.type,plan:0,actual:null,diff:null,filled:0,wos:[]}).get(id);
+   row.plan=rwRound(row.plan+(l.plan??0));row.wos.push({rec,l});
+   if(l.qty!=null){row.filled++;row.actual=rwRound((row.actual??0)+l.qty);row.diff=rwRound((row.diff??0)+rwDiff(l))}
+ }
+ return rpSorted([...items.values()]);
+}
+const rwPeriodName=p=>months[+p.slice(5)-1]+' '+p.slice(0,4);
+function rwReport(){
+ const periods=rwPeriods(),{params}=routeState(),period=periods.includes(params.get('periode'))?params.get('periode'):periods[0];
+ if(!period)return '<p class="empty">Belum ada rencana yang disalin ke WO. Susun kebutuhan dari jadwal, lalu salin ke WO.</p>';
+ return `<label class="sdDate">Periode <select class="in" data-rw-period>${selectOptions(periods.map(p=>[p,rwPeriodName(p)]),period)}</select></label><p class="tplHint">Periode mengikuti tanggal rencana. Selisih hanya menghitung WO yang aktualnya sudah terisi. Buka baris untuk melihat WO.</p>
+ <div class="rwList">${rwSummary(period).map(r=>`<details data-rw-item="${safe(r.id)}"><summary><span><b>${safe(r.name)}</b><small>${SD_TYPES[r.type][0]} · ${r.wos.length} WO</small></span><span><small>Rencana</small>${r.wos.every(w=>w.l.plan==null)?'Di luar rencana':`${rpNum(r.plan)} ${safe(r.unit)}`}</span><span><small>Aktual</small>${r.actual==null?rwEmpty:`${rpNum(r.actual)} ${safe(r.unit)}`}${r.actual!=null&&r.filled<r.wos.length?`<small>${r.filled} dari ${r.wos.length} WO terisi</small>`:''}</span><span><small>Selisih</small>${r.diff==null?'—':`${rwSigned(r.diff)} ${safe(r.unit)}`}</span></summary>
+ <table class="sdTable" aria-label="WO untuk ${safe(r.name)}"><thead><tr><th>WO</th><th>Rencana</th><th>Aktual</th><th>Selisih</th><th>Alasan</th></tr></thead><tbody>${r.wos.map(({rec,l})=>`<tr><td><a href="${safe(rwHref(rec.id))}">${safe(rec.wo)}</a><small>${fmtD(rec.date)}</small></td><td data-label="Rencana">${l.plan==null?'Di luar rencana':rpNum(l.plan)+' '+safe(l.unit)}</td><td data-label="Aktual">${l.qty==null?rwEmpty:rpNum(l.qty)+' '+safe(l.unit)}</td><td data-label="Selisih">${rwDiffHtml(l)}</td><td data-label="Alasan">${safe(l.reason)||'—'}</td></tr>`).join('')}</tbody></table></details>`).join('')}</div>`;
+}
+function rpIssuePanel(x,plan){
+ const rec=session.woPlans[x.id];
+ if(rec)return P('WO',`<p>Rencana sudah disalin ke <b>${safe(rec.wo)}</b>. ${rwBadge(rec)}</p><a class="btn p" href="${safe(rwHref(x.id))}">Buka rencana dan aktual</a>`);
+ if(rpDenied(x)||!plan.lines.length)return '';
+ return P(x.wo==='—'?'Terbitkan WO demo':'Salin ke WO',`<p class="tplHint">Rencana disalin ke ${x.wo==='—'?'WO demo baru':safe(x.wo)} lalu dikunci. Perubahan setelah itu dicatat sebagai aktual dan selisih.</p><button type="button" class="btn" data-rp-issue>${x.wo==='—'?'Terbitkan '+rwNumber(x):'Salin ke '+safe(x.wo)}</button><p class="templateError" role="alert" data-rp-issue-error hidden></p>`);
+}
+function bindActual(){
+ const period=main.querySelector('[data-rw-period]');
+ if(period)period.onchange=()=>{const {params,path}=routeState();params.set('periode',period.value);templateFocus='[data-rw-period]';location.hash=scopedHref(path,params)};
+ const form=main.querySelector('#rw-form');
+ if(!form)return;
+ const id=decodeSafe(routeState().path.slice(2).split('/')[2]),add=main.querySelector('#rw-add'),reopen=main.querySelector('#rw-reopen');
+ const rows=[...form.querySelectorAll('[data-rw-line]')],row=key=>rows.find(r=>r.dataset.rwLine===key);
+ const read=()=>Object.fromEntries(rows.filter(r=>r.querySelector('[name=qty]')).map(r=>[r.dataset.rwLine,{qty:r.querySelector('[name=qty]').value,reason:r.querySelector('[name=reason]').value}]));
+ const show=(el,text)=>{const box=el.querySelector('[data-form-error]');box.textContent=text;box.hidden=!text};
+ const done=(problem,message,el=form)=>{
+   if(!problem){toast(message,'ok');return renderAndFocusTemplate('main h1')}
+   show(form,'');if(add)show(add,'');
+   form.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));
+   const field=problem.key&&row(problem.key).querySelector(`[name=${problem.field}]`);
+   show(field?form:el,problem.text);
+   if(field){field.setAttribute('aria-invalid','true');field.focus()}
+ };
+ form.oninput=()=>{const data=read();for(const l of rwLines(session.woPlans[id])){const f=data[l.key];if(!f)continue;const q=f.qty.trim()?sdQuantity(f.qty):null;row(l.key).querySelector('[data-rw-diff]').innerHTML=Number.isNaN(q)?'—':rwDiffHtml({...l,qty:q})}
+   const d=form.querySelector('[data-rp-dirty]');if(d)d.textContent='Perubahan belum disimpan'};
+ form.onsubmit=event=>{event.preventDefault();done(rwSave(id,read()),'Aktual disimpan.')};
+ const close=form.querySelector('[data-rw-close]');
+ if(close)close.onclick=()=>done(rwClose(id,read()),'Pencatatan ditutup.');
+ if(add)add.onsubmit=event=>{event.preventDefault();done(rwAdd(id,Object.fromEntries(new FormData(add)),read()),'Pemakaian ditambahkan.',add)};
+ if(reopen)reopen.onsubmit=event=>{event.preventDefault();done(rpResult(rwReopen(id,reopen.elements.reason.value)),'Pencatatan dibuka untuk koreksi.',reopen)};
+}
+/* ---------- M10.1 · Dari WO ke aset ----------
+   Pemeriksaan, laporan dan kendala dicatat per WO dan per aset di session.woAssets.
+   Tidak menyentuh register, jadwal atau hasil ukur. Hasil kosong tetap kosong. */
+session.woAssets??={};
+const WA_REPORT={identitas:'Identitas berbeda',lokasi:'Lokasi berbeda',tidakada:'Aset tidak ada'};
+const WA_CREW={hv:'Har Gardu Induk',proteksi:'Har Proteksi'};
+const waHref=(id,from='')=>{const h=scheduleHref('#/jadwal/pekerjaan/'+encodeURIComponent(id));return from?h+(h.includes('?')?'&':'?')+'dari='+from:h};
+/* Satu bentuk untuk jadwal dan WO yang dibuat dari formulir. */
+function waWork(id){
+ const x=SCHED.find(y=>y.id===id&&y.wo!=='—');
+ if(x)return {id,wo:x.wo,unit:x.unit,gi:x.gi,bay:x.bay,name:x.asset,level:x.level,kind:x.kind,date:x.due,st:x.st,locationId:x.locationId,assets:(x.assetIds||(x.assetId?[x.assetId]:[])).map(i=>assetRows.find(a=>a.id===i)).filter(Boolean),task:MWO.find(w=>w.wo===x.wo&&w.gi===x.gi),plan:true};
+ const w=session.formWos.find(y=>y.id===id),a=w&&woAsset(w);
+ return a?{id,wo:w.id,unit:w.ultg,gi:a.gi,bay:a.bay,name:a.fn,level:w.scope?.level||'IL3',kind:'Dari formulir',date:w.date,st:w.status,assets:[a],form:woForm(w),run:session.runs.find(r=>r.wo===w.id)}:null;
+}
+const waCheck=(id,aid)=>session.woAssets[id]?.[aid]||{log:[]};
+const waDenied=w=>w.st==='Terealisasi'?'WO sudah terealisasi. Pemeriksaan aset tidak dapat diubah.':w.st==='Draf'?'WO masih draf.':fieldRoleReason()||(userUnit===w.unit?'':`Pekerjaan ini milik ${w.unit}. Unit pengguna simulasi ${userUnit}.`);
+function waState(c){
+ if(c.report?.type==='tidakada')return ['bad','Aset tidak ada'];
+ if(c.obstacle?.stop)return ['warn','Terkendala'];
+ if(c.report)return ['warn',WA_REPORT[c.report.type]];
+ return c.confirmed?['ok','Identitas sesuai']:['na','Belum diperiksa'];
+}
+const waStop=c=>c.report?.type==='tidakada'?'Aset dilaporkan tidak ada. Hasil WO ini tetap kosong, bukan nol.':c.obstacle?.stop?'Terkendala. Lanjutkan setelah kendala selesai.':'';
+function waUpdate(id,aid,act,note,change){
+ const w=waWork(id);
+ if(!w||!w.assets.some(a=>a.id===aid))return 'Aset tidak ada dalam WO ini.';
+ const denied=waDenied(w);
+ if(denied)return denied;
+ const c=structuredClone(waCheck(id,aid)),problem=change(c);
+ if(problem)return problem;
+ c.log.push(auditEntry(act,note));
+ return sdCommit(()=>{(session.woAssets[id]??={})[aid]=c});
+}
+const waConfirm=(id,aid)=>waUpdate(id,aid,'Identitas sesuai','',c=>{
+ if(c.report)return 'Tarik laporan ketidaksesuaian lebih dahulu.';
+ c.confirmed=auditEntry('Identitas sesuai');
+});
+function waReport(id,aid,data){
+ const text=(data.text||'').trim(),evidence=(data.evidence||'').trim();
+ if(!Object.hasOwn(WA_REPORT,data.type))return 'Pilih jenis ketidaksesuaian.';
+ if(!text)return 'Isi kondisi yang ditemukan di lapangan.';
+ return waUpdate(id,aid,'Dilaporkan · '+WA_REPORT[data.type],text,c=>{c.confirmed=null;c.report={...auditEntry('Dilaporkan'),type:data.type,text,evidence}});
+}
+function waObstacle(id,aid,data){
+ const text=(data.text||'').trim();
+ if(!['0','1'].includes(data.stop))return 'Pilih dampak kendala.';
+ if(!text)return 'Isi uraian kendala.';
+ return waUpdate(id,aid,'Kendala dicatat',text,c=>{c.obstacle={...auditEntry('Kendala dicatat'),text,stop:data.stop==='1'}});
+}
+function waClear(id,aid,key,reason){
+ if(!['report','obstacle'].includes(key))return 'Catatan tidak dikenal.';
+ if(!reason?.trim())return 'Isi alasan.';
+ return waUpdate(id,aid,key==='report'?'Laporan ditarik':'Kendala selesai',reason.trim(),c=>{if(!c[key])return 'Tidak ada catatan aktif.';c[key]=null});
+}
+const waFamily=a=>scopeFamily(assetType(a));
+/* Formulir pengisian yang memang ada hari ini; selain itu dinyatakan belum tersedia. */
+const waEntry=(w,a)=>w.run?'#/isian/'+w.run.id:demoFleet.some(f=>f.id===a.id)?`#/aset/${a.id}/form?wo=${encodeURIComponent(w.id)}`:'';
+function waTemplate(w,a){
+ if(w.form)return [`${safe(templateName(w.form))} · ${templateVersion(w.form)}`,'Versi terikat saat WO dibuat.'];
+ const r=resolveTemplate(assetScope(a,{level:w.level,date:w.date})),[,,title,text]=PICK_STATE[r.state],why=r.state==='tanpa'?safe(r.gap)||'Belum ada formulir yang berlaku.':r.gap&&!r.candidates.length?safe(r.gap):text;
+ return [r.candidates.length===1?`${safe(templateName(r.candidates[0].form))} · ${templateVersion(r.candidates[0].form)}`:title,
+  `${why} <a href="#/master/form/pilih?objek=${a.id}&tanggal=${w.date}&il=${w.level}">Lihat alasan pemilihan</a>`];
+}
+const waNote=(value,small)=>`${value}${small?`<small>${small}</small>`:''}`;
+const waNone=text=>`<span class="dim">${text}</span>`;
+function waCard(w,a,denied){
+ const c=waCheck(w.id,a.id),[cls,label]=waState(c),stop=waStop(c),family=waFamily(a),rows=selectTechnicalHistory({kind:'asset',id:a.id,mode:'all'});
+ const last=rows.find(s=>s.status==='verified'),later=rows.filter(s=>s.status==='submitted'&&(!last||s.measuredAt>last.measuredAt)).length;
+ const mapped=!['A-TRF','A-IBT'].includes(a.id),signals=mapped?assetSignal(a):[],entry=waEntry(w,a),sent=session.submits.find(x=>x.work===w.id&&x.aid===a.id),[form,why]=waTemplate(w,a);
+ const facts=[
+  ['Techidentno',safe(a.tid)],['Merk · tipe',safe(a.merk)+' · '+safe(a.tipe)],['Nomor seri',safe(a.sn)||waNone('Belum tercatat')],
+  ['Fungsi',safe(relayFunction(a)||a.fn)],['Lingkup',templateFunctions[family]||waNone('Belum ditetapkan')],
+  ['Petugas',waNote(waNone('Belum ditugaskan'),WA_CREW[family]?`Usulan bidang ${WA_CREW[family]} · Asumsi demo`:'')],
+  ['Formulir',waNote(form,why)],
+  ['Hasil pada WO ini',sent?waNote(`<a href="${safe(srHref(sent))}">${safe(sent.id)}</a>`,STATUS_LBL[sent.status]):waNone(w.run?(w.run.saved?'Tersimpan, belum diajukan':'Draf'):Object.entries(fleetDraft(a.id+'@'+w.id)).some(([k,v])=>/first$|second$/.test(k)&&v)?'Draf':'Belum diisi')],
+  ['Uji terverifikasi terakhir',waNote(last?`<a href="${safe(historyHref('aset',a.id,{session:last.sid,mode:'',at:'',return:w.plan?w.id:''}))}">${fmtD(last.measuredAt.slice(0,10))}</a>`:waNone('Belum ada'),later?later+' sesi lebih baru menunggu verifikasi':!last&&rows.length?'Ada hasil tercatat tanpa status verifikasi':'')],
+  ['Laporan',last?.reportHref?`<a href="${safe(last.reportHref)}">Buka Laptek</a>`:waNone('Belum tersedia')],
+  ['Indikasi dari hasil terakhir',!mapped?waNone('Belum dipetakan'):signals.length?waNote(`<a href="#/aset/${a.id}/hasil">${signals.length} indikasi</a>`,safe(signals[0].label)):'Tidak ada'],
+  ['Bukti uji terakhir',last?.evidence?safe(last.evidence):waNone('Belum tersedia')]];
+ const form2=(kind,title,body)=>`<details class="waForm"><summary>${title}</summary><form class="templateFieldGrid" data-wa-${kind} novalidate>${body}${formError}<div class="templateActions"><button class="btn">Simpan</button></div></form></details>`;
+ return `<section class="panel waCard" data-wa-asset="${safe(a.id)}" aria-label="${safe(a.fn)}"><div class="pb"><header><div><h2>${safe(a.fn)}</h2><small>${safe(a.jenis)}</small></div><span class="b ${cls}" data-wa-state>${label}</span></header>
+ ${c.report?`<div class="waMsg"><b>${WA_REPORT[c.report.type]}</b> · ${safe(c.report.text)}<small>${c.report.evidence?'Bukti: '+safe(c.report.evidence):'Bukti belum dilampirkan'} · menunggu tinjauan pengelola data aset</small>${denied?'':'<button type="button" class="btn s" data-wa-clear="report">Tarik laporan</button>'}</div>`:''}
+ ${c.obstacle?`<div class="waMsg"><b>Kendala</b> · ${safe(c.obstacle.text)}<small>${c.obstacle.stop?'Tidak dapat dikerjakan sekarang':'Masih dapat dikerjakan'}</small>${denied?'':'<button type="button" class="btn s" data-wa-clear="obstacle">Kendala selesai</button>'}</div>`:''}
+ <dl class="waFacts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+ ${stop?`<p class="tplWhy" data-wa-stop>${stop}</p>`:''}
+ ${denied?'':`<div class="templateActions">${c.confirmed||c.report?'':'<button type="button" class="btn p" data-wa-confirm>Identitas sesuai</button>'}${stop?'':sent&&sent.status!=='returned'?`<a class="btn" href="${safe(srHref(sent))}">Buka hasil</a>`:entry?`<a class="btn${c.confirmed?' p':''}" href="${entry}" data-wa-entry>Buka form inspeksi</a>`:'<span class="dim" data-wa-noentry>Form pengisian untuk aset ini belum tersedia.</span>'}</div>
+ ${form2('report',c.report?'Perbarui laporan ketidaksesuaian':'Laporkan ketidaksesuaian',`<label>Jenis<select name="type">${selectOptions([['','Pilih jenis'],...Object.entries(WA_REPORT)],c.report?.type||'')}</select></label><label>Yang ditemukan di lapangan<input name="text" maxlength="200"></label><label>Nomor foto atau dokumen (opsional)<input name="evidence" maxlength="80"></label>`)}
+ ${form2('obstacle',c.obstacle?'Perbarui kendala':'Catat kendala',`<label>Dampak<select name="stop">${selectOptions([['','Pilih dampak'],['0','Masih dapat dikerjakan'],['1','Tidak dapat dikerjakan sekarang']],'')}</select></label><label>Uraian kendala<input name="text" maxlength="200"></label>`)}`}
+ ${c.log.length?`<details class="waForm"><summary>Riwayat pemeriksaan (${c.log.length})</summary>${auditTable(c.log,'Riwayat pemeriksaan '+a.id)}</details>`:''}</div></section>`;
+}
+function waPage(id){
+ const w=waWork(id);
+ if(!w)return guardPage('schedule','WO tidak ditemukan','Periksa nomor jadwal atau WO. Jadwal yang belum terbit belum punya daftar pekerjaan.',[['Jadwal inspeksi','#/jadwal']]);
+ const denied=waDenied(w),mobile=routeState().params.get('dari')==='mobile',done=w.assets.filter(a=>waState(waCheck(id,a.id))[1]!=='Belum diperiksa').length;
+ const plan=session.woPlans[id],draft=session.resPlans[id],tools=(plan?plan.lines:(draft?.lines||[]).filter(l=>l.on)).filter(l=>l.type==='TOOL');
+ const ask=text=>`${text} <span class="b warn">Menunggu konfirmasi</span>`;
+ return page('Aset pada '+w.wo,[['Jadwal','#/jadwal'],['Aset pada WO']],`<a class="btn s backLink" href="${mobile?'#/mobile':safe(scheduleHref('#/jadwal'))}">${mobile?'Kembali ke pekerjaan mobile':'Kembali ke jadwal'}</a>
+ ${denied?`<p class="guard tplGuard" role="status" data-wa-guard><strong>Mode baca.</strong> ${safe(denied)}</p>`:''}
+ ${P('Pekerjaan',`<div class="waHead"><span class="waLevel">${safe(w.level)}</span><div><b>${safe(w.name)}</b><small>${safe(w.unit)} · ${safe(w.gi)} · ${safe(w.bay)||'Bay belum tercatat'}</small></div></div>
+ ${kv([['Status WO',safe(w.st)+' · '+safe(w.kind)],['Tanggal rencana',fmtD(w.date)],...(w.plan?[['Pengusul jadwal',ask('REN UPT, melalui JALUR')],['Penerbit WO',ask('ULTG')]]:[]),['Versi formulir pada WO',w.form?templateVersion(w.form):'Belum terikat'],
+  ...(w.plan?[['Kebutuhan alat',tools.length?tools.map(l=>`${safe(l.name)} · ${rpNum(plan?l.plan:rpTotal(l,draft.assets))} ${safe(l.unit)}`).join('<br>')+(plan?'':'<br><small>Dari rencana draf</small>'):`${plan||draft?.lines.length?'Tidak ada alat dalam rencana':'Belum disusun'} · <a href="${safe(plan?rwHref(id):rpHref(id))}">Buka kebutuhan</a>`]]:[])])}`)}
+ ${w.assets.length?`<div class="waCount" role="status"><b>${done} dari ${w.assets.length} aset diperiksa</b><span>Setiap aset dicatat terpisah. Laporan pada satu aset tidak menghentikan aset lain.</span></div>${w.assets.map(a=>waCard(w,a,denied)).join('')}`:
+  P('Aset',`<p class="empty" data-wa-empty>Daftar aset belum tercatat pada WO ini. ${w.locationId?`WO ini merujuk posisi ${safe(w.locationId)}, bukan aset tertentu.`:`Jadwal hanya menyebut "${safe(w.name)}".`}</p><div class="deskLinks">${w.plan?`<a class="btn" href="${safe(scheduleHref('#/riwayat/wo/'+encodeURIComponent(id)))}">Riwayat teknis WO</a>`:''}${w.task?.blk&&!denied?`<a class="btn" href="${safe(scheduleHref('#/mobile/work/'+w.task.blk))}">Buka formulir</a>`:''}</div>`)}
+ <p class="tplHint">Laporan dari halaman ini tidak mengubah register aset, jadwal atau hasil uji.</p>`);
+}
+/* Baris laporan untuk halaman Aset tidak sesuai. */
+const waReports=()=>Object.entries(session.woAssets).flatMap(([id,set])=>{const w=waWork(id);return w?Object.entries(set).filter(([,c])=>c.report).map(([aid,c])=>({w,a:w.assets.find(a=>a.id===aid),r:c.report})).filter(x=>x.a):[]});
+function bindWork(){
+ const id=decodeSafe(routeState().path.slice(2).split('/')[2]);
+ main.querySelectorAll('[data-wa-asset]').forEach(card=>{
+   const aid=card.dataset.waAsset,at=`[data-wa-asset="${aid}"] h2`;
+   const done=(problem,message,form)=>{
+     if(!problem){toast(message,'ok');return renderAndFocusTemplate(at)}
+     if(!form)return toast(problem,'bad');
+     const box=form.querySelector('[data-form-error]');box.textContent=problem;box.hidden=false;
+     [...form.elements].find(e=>e.name&&e.name!=='evidence'&&!e.value.trim())?.focus();
+   };
+   const confirm=card.querySelector('[data-wa-confirm]');
+   if(confirm)confirm.onclick=()=>done(waConfirm(id,aid),'Identitas dicatat sesuai.');
+   for(const [key,save,message] of [['report',waReport,'Laporan disimpan.'],['obstacle',waObstacle,'Kendala dicatat.']]){
+     const form=card.querySelector(`[data-wa-${key}]`);
+     if(form)form.onsubmit=event=>{event.preventDefault();done(save(id,aid,Object.fromEntries(new FormData(form))),message,form)};
+   }
+   card.querySelectorAll('[data-wa-clear]').forEach(b=>b.onclick=async()=>{
+     const reason=await ask(b.textContent,'Alasan');
+     if(reason!=null)done(waClear(id,aid,b.dataset.waClear,reason),'Catatan diperbarui.');
+   });
+ });
+}
+/* ---------- M10.2 · Persiapan per metode ----------
+   Profil menentukan data yang wajib ada sebelum input ukur dan kondisi yang baru diketahui saat uji.
+   Kolom profil adalah asumsi demo dari kondisi uji pada formulir yang ada. Nilai historis tidak pernah diisikan. */
+session.preps??={};
+const PH_MODE={k:'mode',l:'Mode uji',t:'sel',o:['GST-Ground','GST-Guard','UST']};
+const PH_REF={k:'ref',l:'Nilai referensi',t:'sel',o:['Nameplate','Hasil uji terverifikasi','Belum tersedia']};
+const PH_TOOL={k:'alat',l:'Alat uji',t:'text'};
+const PH_READ=[{k:'sumber',l:'Sumber pembacaan setting',t:'sel',o:['Dibaca langsung di relai','Berkas setting dari relai']},{k:'baca',l:'Waktu pembacaan',t:'time'},{k:'grup',l:'Setting group aktif',t:'text'},{k:'basis',l:'Basis setting',t:'sel',o:['Sekunder','Primer']},{k:'ct',l:'Rasio CT',t:'ratio',opt:true}];
+const PH_NUM=(k,l,u)=>({k,l,u,t:'num'});
+const PH_AIR=[{...PH_NUM('udara','Suhu udara','°C'),opt:true,sign:true},{...PH_NUM('rh','Kelembapan','%'),opt:true,max:100}];
+const PREP={
+ bushing:{name:'Tan δ bushing trafo',phases:true,before:[{k:'objek',l:'Nomor seri atau posisi bushing',t:'text'},PH_MODE,PH_NUM('uji','Tegangan uji','kV'),PH_REF,...['R','S','T'].map(p=>({...PH_NUM('c1'+p,'C1 nameplate fasa '+p,'pF'),opt:true})),PH_TOOL],during:[{...PH_NUM('suhu','Suhu bushing','°C'),sign:true},...PH_AIR]},
+ pmt:{name:'Tahanan kontak dan opening time PMT',phases:true,before:[PH_NUM('arus','Arus uji','A'),PH_NUM('coil','Tegangan coil','V'),PH_REF,PH_TOOL],during:PH_AIR},
+ ct:{name:'Tan δ CT',phases:true,before:[PH_MODE,PH_NUM('uji','Tegangan uji','kV'),PH_REF,PH_TOOL],during:[{...PH_NUM('suhu','Suhu CT','°C'),sign:true},...PH_AIR]},
+ dif:{name:'Relai diferensial',relay:true,before:[...PH_READ,PH_NUM('pickup','Setting minimum pickup','A'),PH_NUM('slope','Setting slope 1','%'),PH_TOOL],during:[]},
+ dist:{name:'Relai distance',relay:true,before:[...PH_READ,PH_NUM('z1','Setting reach Z1','Ω'),PH_NUM('sudut','Sudut impedansi','°'),{k:'vt',l:'Rasio VT',t:'ratio',opt:true},PH_TOOL],during:[]},
+ oc:{name:'Relai OCR',relay:true,before:[...PH_READ,PH_NUM('iset','Setting Iset','A'),{k:'kurva',l:'Kurva',t:'sel',o:Object.keys(CURVES)},PH_NUM('tms','TMS','×'),{...PH_NUM('isetN','Setting Iset ground','A'),opt:true},{k:'kurvaN',l:'Kurva ground',t:'sel',o:Object.keys(CURVES),opt:true},{...PH_NUM('tmsN','TMS ground','×'),opt:true},{...PH_NUM('hs','Setting high set','A'),opt:true},{...PH_NUM('imax','Arus maksimum alat uji','A'),opt:true},PH_TOOL],during:[]},
+ def:{name:'Relai DEF',relay:true,before:[...PH_READ,PH_NUM('iset','Setting Iset','A'),PH_TOOL],during:[]}
+};
+const PREP_FLEET={TRF:'bushing',PMT:'pmt',CT:'ct',DIF:'dif',DIST:'dist',OC:'oc'},PREP_BLOCK={cttd:'ct',def:'def',ocr:'oc'};
+const prepBlockKey=block=>PREP_BLOCK[block.libraryKey||Object.keys(BLOCKS).find(k=>BLOCKS[k].name===block.spec?.name)]||'';
+const prepOf=key=>session.preps[key]||{v:{},log:[]};
+const prepOpen=key=>{const p=prepOf(key);return !!p.confirmed&&!p.obstacle};
+const prepPhase=(key,profile,phase)=>!PREP[profile].phases||!['R','S','T'].includes(phase)||(prepOf(key).v.fasa||[]).includes(phase);
+/* Memeriksa satu kolom; '' berarti sah. */
+function prepCheck(f,value){
+ const text=String(value??'').trim();
+ if(!text)return f.opt?'':f.l+' belum diisi.';
+ if(f.t==='sel'&&!f.o.includes(text))return f.l+' tidak dikenal.';
+ if(f.t==='time')return Number.isNaN(Date.parse(text))?f.l+' tidak valid.':Date.parse(text)>Date.now()?f.l+' tidak boleh setelah waktu sekarang.':'';
+ if(f.t==='ratio')return rlRatio(text)?'':f.l+' ditulis seperti 300/1.';
+ if(f.t!=='num')return '';
+ const n=f.sign&&/^-\d/.test(text)?-sdQuantity(text.slice(1)):sdQuantity(text);
+ if(Number.isNaN(n)||(!f.sign&&n<=0&&f.k!=='rh'))return f.l+(f.sign?' harus berupa angka.':' harus berupa angka lebih dari 0.');
+ return f.max!=null&&n>f.max?`${f.l} paling besar ${f.max}.`:'';
+}
+function prepProblem(profile,v){
+ const x=PREP[profile];
+ if(!v.sesuai)return {k:'sesuai',text:'Cocokkan identitas di lapangan lebih dahulu.',l:'Identitas'};
+ if(x.phases&&!v.fasa?.length)return {k:'fasa',text:'Pilih fasa yang diuji.',l:'Fasa'};
+ for(const f of x.before){const text=prepCheck(f,v[f.k]);if(text)return {k:f.k,text,l:f.l}}
+ if(x.relay&&v.basis==='Primer')for(const k of ['ct','vt']){const f=x.before.find(y=>y.k===k);if(f&&!String(v[k]??'').trim())return {k,text:f.l+' diperlukan untuk setting basis primer.',l:f.l}}
+ if(profile==='oc'&&String(v.isetN??'').trim())for(const k of ['kurvaN','tmsN'])if(!String(v[k]??'').trim())return {k,text:'Lengkapi kurva dan TMS ground.',l:'Setting ground'};
+ if(profile==='bushing'&&v.ref==='Nameplate')for(const p of v.fasa)if(!String(v['c1'+p]??'').trim())return {k:'c1'+p,text:`Isi C1 nameplate fasa ${p}, atau pilih referensi Belum tersedia.`,l:'C1 nameplate'};
+ return null;
+}
+const prepDuring=(key,profile)=>{for(const f of PREP[profile].during){const text=prepCheck(f,prepOf(key).v[f.k]);if(text)return {k:f.k,text}}return null};
+const prepDenied=key=>(key.startsWith('blok:')?mobileBlockReason():fieldRoleReason())||(session.submits.some(x=>x.status!=='returned'&&x.prep.some(([k])=>k===key))?'Sesi sudah diajukan.':'')||(key.startsWith('run:')&&session.runs.find(r=>r.id===key.split(':')[1])?.saved?'Hasil sudah disimpan.':'');
+function prepSet(key,change){
+ const denied=prepDenied(key);
+ if(denied)return denied;
+ const p=structuredClone(prepOf(key)),problem=change(p);
+ return problem||sdCommit(()=>{session.preps[key]=p});
+}
+const prepSave=(key,values)=>prepSet(key,p=>{if(p.confirmed)return 'Persiapan sudah dikonfirmasi.';Object.assign(p.v,values)});
+/* filled: fasa yang sudah punya hasil dan tidak boleh dilepas. */
+const prepConfirm=(key,profile,values,filled=[])=>{
+ const problem=prepProblem(profile,values),lost=PREP[profile].phases?filled.filter(x=>!values.fasa?.includes(x)):[];
+ if(problem)return problem;
+ if(lost.length)return {k:'fasa',text:`Fasa ${lost.join(', ')} sudah punya hasil. Kosongkan hasilnya sebelum melepas fasa.`};
+ const text=prepSet(key,p=>{const change=PREP[profile].relay&&p.prev&&filled.length?rlReview(profile,p.prev,values):null;if(change)p.review={...change,fns:[...new Set([...(p.review?.fns||[]),...change.fns])],changes:[...(p.review?.changes||[]),...change.changes]};Object.assign(p.v,values);p.confirmed=auditEntry('Persiapan dikonfirmasi');p.log.push(auditEntry('Persiapan dikonfirmasi',PREP[profile].before.filter(f=>p.v[f.k]).map(f=>f.l+': '+p.v[f.k]).join('; ')))});
+ return text?{text}:null;
+};
+const prepReopen=key=>prepSet(key,p=>{if(!p.confirmed)return 'Persiapan belum dikonfirmasi.';p.prev={...p.v};p.confirmed=null;p.log.push(auditEntry('Persiapan dibuka lagi'))});
+const prepObstacle=(key,text)=>prepSet(key,p=>{if(!text?.trim())return 'Isi uraian kendala.';p.obstacle={...auditEntry('Kendala dicatat'),text:text.trim()};p.log.push(auditEntry('Kendala dicatat',text.trim()))});
+const prepResume=(key,reason)=>prepSet(key,p=>{if(!p.obstacle)return 'Tidak ada kendala aktif.';if(!reason?.trim())return 'Isi alasan.';p.obstacle=null;p.log.push(auditEntry('Kendala selesai',reason.trim()))});
+const prepTime=at=>new Date(at).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const prepValue=(f,v)=>{const text=String(v??'').trim();return !text?'<span class="dim">Belum dicatat</span>':f.t==='time'?prepTime(text):safe(text)+(f.u?' '+f.u:'')};
+function prepField(f,v,off){
+ const attr=`data-prep-k="${f.k}" ${off}`,value=safe(v??'');
+ return `<label>${f.l}${f.u?` (${f.u})`:''}${f.opt?' <small>opsional</small>':''}${f.t==='sel'?`<select ${attr}>${selectOptions([['','Pilih'],...simpleOptions(f.o)],v||'')}</select>`:`<input ${attr} ${f.t==='time'?'type="datetime-local"':`${f.t==='num'?'inputmode="decimal"':''} maxlength="${f.t==='num'?10:80}"`} value="${value}">`}</label>`;
+}
+/* readonly: sesi tersimpan. Komponen ini dipakai form aset, sesi formulir dan blok mobile. */
+function prepHtml(key,profile,identity,{readonly=false,data}={}){
+ const x=PREP[profile],p=data||prepOf(key),denied=prepDenied(key),off=denied?'disabled':'',gap=prepProblem(profile,p.v);
+ const wrap=(state,body)=>`<section class="prep" data-prep-key="${safe(key)}" data-profile="${profile}" aria-label="Persiapan ${x.name}"><header><h3>Persiapan · ${x.name}</h3>${state}</header>${body}</section>`;
+ const log=p.log.length?`<details><summary>Riwayat persiapan (${p.log.length})</summary>${auditTable(p.log,'Riwayat persiapan')}</details>`:'';
+ const facts=()=>`<dl class="waFacts">${[['Identitas',safe(identity)],...(x.phases?[['Fasa yang diuji',safe((p.v.fasa||[]).join(', '))]]:[]),...x.before.map(f=>[f.l,prepValue(f,p.v[f.k])])].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${p.v.ref==='Belum tersedia'?'<p class="tplHint">Tanpa nilai referensi, hasil dicatat sebagai Not Assessed.</p>':''}`;
+ if(readonly)return p.confirmed?wrap('<span class="b ok">Dikonfirmasi</span>',`${facts()}${prepDuringHtml(key,profile,true,p)}<p class="tplHint">${safe(p.confirmed.by)} · ${prepTime(p.confirmed.at)}</p>`):'<p class="tplHint" data-prep-legacy>Sesi ini dibuat sebelum data persiapan dicatat.</p>';
+ if(p.obstacle)return wrap('<span class="b warn">Terkendala</span>',`<div class="waMsg"><b>Kendala</b> · ${safe(p.obstacle.text)}<small>${safe(p.obstacle.by)} · ${prepTime(p.obstacle.at)}. Hasil ukur tetap kosong atau seperti terakhir disimpan.</small>${denied?'':'<button type="button" class="btn s" data-prep-resume>Kendala selesai</button>'}</div>${log}`);
+ const obstacle=denied?'':`<details data-prep-stop><summary>Catat kendala</summary><div class="templateFieldGrid"><label>Uraian kendala<input data-prep-obstacle maxlength="200"></label></div><div class="templateActions"><button type="button" class="btn" data-prep-stop-save>Simpan kendala</button></div></details>`;
+ if(p.confirmed)return wrap('<span class="b ok">Dikonfirmasi</span>',`${facts()}<p class="tplHint">${safe(p.confirmed.by)} · ${prepTime(p.confirmed.at)}</p>${denied?'':'<div class="templateActions"><button type="button" class="btn s" data-prep-reopen>Ubah persiapan</button></div>'}${p.review?`<div class="waMsg" data-prep-review><b>Setting berubah. Periksa ulang: ${safe(p.review.fns.join(', '))}</b><small>${p.review.changes.map(safe).join('; ')}. Hasil ukur tidak berubah.</small>${denied?'':'<button type="button" class="btn s" data-prep-reviewed>Evaluasi sudah diperiksa</button>'}</div>`:''}${x.relay?rlCompare(key,profile,p.v):''}${obstacle}${log}`);
+ return wrap('<span class="b warn">Belum lengkap</span>',`${denied?`<p class="tplWhy">${safe(denied)}</p>`:''}
+ <label class="prepCheck"><input type="checkbox" data-prep-k="sesuai" ${p.v.sesuai?'checked':''} ${off}><span>Identitas di lapangan sesuai: <b>${safe(identity)}</b></span></label>
+ ${x.phases?`<fieldset class="prepPhase"><legend>Fasa yang diuji</legend>${['R','S','T'].map(f=>`<label><input type="checkbox" data-prep-phase value="${f}" ${p.v.fasa?.includes(f)?'checked':''} ${off}> ${f}</label>`).join('')}</fieldset>`:''}
+ <div class="templateFieldGrid">${x.before.map(f=>prepField(f,p.v[f.k],off)).join('')}</div>
+ ${x.relay?'<p class="tplHint">Isi setting yang terbaca pada relai saat ini. Riwayat tidak diisikan otomatis.</p>'+rlCompare(key,profile,p.v):''}
+ <p class="templateError" role="alert" data-prep-error hidden></p>
+ ${denied?'':'<div class="templateActions"><button type="button" class="btn p" data-prep-confirm>Konfirmasi persiapan</button></div>'}${obstacle}${log}
+ <p class="prepGate" data-prep-gate>Input hasil terbuka setelah persiapan dikonfirmasi.${denied?'':`${gap?` <button type="button" class="mlink" data-prep-go="${gap.k}">Lengkapi: ${gap.l}</button> atau`:' Bila belum bisa diuji,'} <button type="button" class="mlink" data-prep-go="kendala">catat kendala</button>`}</p>`);
+}
+/* Kondisi yang baru diketahui saat uji; tampil di atas input hasil. */
+function prepDuringHtml(key,profile,readonly=false,data){
+ const list=PREP[profile].during,p=data||prepOf(key);
+ if(!list.length||(!readonly&&!prepOpen(key)))return '';
+ if(readonly)return `<dl class="waFacts">${list.map(f=>`<div><dt>${f.l}</dt><dd>${prepValue(f,p.v[f.k])}</dd></div>`).join('')}</dl>`;
+ return `<section class="prep" data-prep-during="${safe(key)}" data-profile="${profile}"><header><h3>Kondisi saat uji</h3><small data-prep-stamp>${p.duringAt?'Dicatat '+prepTime(p.duringAt):'Belum dicatat'}</small></header><div class="templateFieldGrid">${list.map(f=>prepField(f,p.v[f.k],prepDenied(key)?'disabled':'')).join('')}</div><p class="templateError" role="alert" data-prep-error hidden></p></section>`;
+}
+function bindPrep(){
+ main.querySelectorAll('[data-prep-key]').forEach(box=>{
+   const key=box.dataset.prepKey,profile=box.dataset.profile,find=k=>k==='kendala'?box.querySelector('[data-prep-obstacle]'):k==='fasa'?box.querySelector('[data-prep-phase]'):box.querySelector(`[data-prep-k="${k}"]`);
+   const error=text=>{const e=box.querySelector('[data-prep-error]');if(e&&text){e.textContent=text;e.hidden=false}else if(text)toast(text,'bad')};
+   const focus=k=>{const el=find(k);if(!el)return;if(k==='kendala')el.closest('details').open=true;el.focus();el.scrollIntoView({block:'center'})};
+   const done=(problem,message)=>{if(problem)return error(problem);toast(message,'ok');renderAndFocusTemplate(`[data-prep-key="${CSS.escape(key)}"] h3`)};
+   const read=()=>({...Object.fromEntries([...box.querySelectorAll('[data-prep-k]')].map(e=>[e.dataset.prepK,e.type==='checkbox'?e.checked:e.value.trim()])),...(PREP[profile].phases?{fasa:[...box.querySelectorAll('[data-prep-phase]:checked')].map(e=>e.value)}:{})});
+   box.querySelectorAll('[data-prep-k],[data-prep-phase]').forEach(e=>e.onchange=()=>{const problem=prepSave(key,read());if(problem)error(problem)});
+   box.querySelectorAll('[data-prep-go]').forEach(b=>b.onclick=()=>focus((b.dataset.prepGo==='kendala'?null:prepProblem(profile,read())?.k)||b.dataset.prepGo));
+   const on=(sel,fn)=>{const el=box.querySelector(sel);if(el)el.onclick=fn};
+   on('[data-prep-confirm]',()=>{
+     const scope=box.closest('[data-prep-scope]')||main,filled=[...new Set([...scope.querySelectorAll('[data-phase]')].filter(e=>e.value?.trim()).map(e=>e.dataset.phase))];
+     const problem=prepConfirm(key,profile,read(),filled);
+     if(!problem)return done('','Persiapan dikonfirmasi.');
+     error(problem.text);if(problem.k)focus(problem.k);
+   });
+   on('[data-prep-reopen]',()=>done(prepReopen(key),'Persiapan dapat diubah. Hasil yang sudah ada tetap tersimpan.'));
+   on('[data-prep-reviewed]',()=>done(prepReviewed(key),'Evaluasi diperiksa ulang.'));
+   on('[data-prep-stop-save]',()=>{const el=box.querySelector('[data-prep-obstacle]');if(!el.value.trim())el.focus();done(prepObstacle(key,el.value),'Kendala dicatat.')});
+   on('[data-prep-resume]',async()=>{const reason=await ask('Kendala selesai','Alasan');if(reason!=null)done(prepResume(key,reason),'Kendala selesai.')});
+ });
+ main.querySelectorAll('[data-prep-during]').forEach(box=>box.querySelectorAll('[data-prep-k]').forEach(e=>e.onchange=()=>{
+   const f=PREP[box.dataset.profile].during.find(x=>x.k===e.dataset.prepK),text=e.value.trim()?prepCheck(f,e.value):'',out=box.querySelector('[data-prep-error]');
+   const problem=text||prepSet(box.dataset.prepDuring,p=>{p.v[f.k]=e.value.trim();p.duringAt=new Date().toISOString()});
+   out.textContent=problem;out.hidden=!problem;e.toggleAttribute('aria-invalid',!!problem);
+   if(!problem){box.querySelector('[data-prep-stamp]').textContent='Dicatat '+prepTime(prepOf(box.dataset.prepDuring).duringAt);const host=main.querySelector('#runSession');if(host)runStatus(session.runs.find(r=>r.id===routeState().path.split('/')[2]))}
+ }));
+}
+/* Setting relai yang dibaca pada sesi ini, bukan setting dari riwayat. */
+const prepAsset=a=>{const key='aset:'+fleetKey(a),v=rlSec(prepOf(key).v,'iset');return a.code==='OC'&&prepOpen(key)?{...a,latest:{...a.latest,iset:v}}:a};
+/* ---------- M10.3 · Sesi bersama ----------
+   Satu pengajuan = satu ID tetap + salinan versi formulir dan nilai. Review, riwayat aset dan pratinjau laporan
+   membaca catatan yang sama. Pengajuan tidak pernah mengubah status menjadi terverifikasi. */
+session.submits??=[];
+const srOf=id=>session.submits.find(x=>x.id===id);
+const srHref=x=>'#/verifikasi/'+encodeURIComponent(x.id);
+const srLocal=at=>{const d=new Date(at);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+const srAsset=a=>({tid:a.tid,fn:a.fn,jenis:a.jenis,merk:a.merk,tipe:a.tipe,sn:a.sn,ultg:a.ultg,gi:a.gi,bay:a.bay});
+/* Form aset dari WO memakai kunci sendiri sehingga dua WO pada aset yang sama tidak berbagi draf. */
+function fleetWork(a){
+ const id=routeState().params.get('wo');
+ if(!id)return null;
+ const w=waWork(id);
+ return w?.assets.some(x=>x.id===a.id)?w:undefined;
+}
+const fleetKey=a=>{const w=fleetWork(a);return a.id+(w?'@'+w.id:'')};
+const fleetDraft=key=>{try{return JSON.parse(localStorage.getItem('pi-draft-'+key)||'{}')}catch{return {}}};
+const fleetSid=(id,aid)=>'INS-'+id.replace(/^JDW-/,'')+'-'+aid;
+const srNumber=value=>{const text=String(value??'').trim();return text?sdQuantity(text):null};
+const srPrepOf=(x,key)=>x.preps?.[key]||prepOf(key);
+const srTested=(x,phase)=>x.prep.every(([k,p])=>!PREP[p].phases||!['R','S','T'].includes(phase)||(srPrepOf(x,k).v.fasa||[]).includes(phase));
+const srPhases=x=>Object.keys(x.values).filter(k=>k.endsWith('first')).map(k=>k.slice(0,-5));
+const srReady=id=>{const x=srOf(id);return x&&x.status!=='returned'?'Sesi ini sudah diajukan.':''};
+/* Kirim ulang mempertahankan ID dan versi formulir; revisi lama disimpan utuh beserta tandanya. */
+function srPush(record){
+ const old=srOf(record.id),busy=srReady(record.id);
+ if(busy)return busy;
+ const sent=auditEntry(old?'Diajukan ulang':'Diajukan'),next={...record,by:sent.by,byRole:role,at:sent.at,status:'submitted',marks:{},preps:Object.fromEntries(record.prep.map(([k])=>[k,structuredClone(prepOf(k))]))};
+ if(old)Object.assign(next,{form:old.form,rev:old.rev+1,log:[...old.log,{...sent,note:'Revisi '+(old.rev+1)}],revisions:[...old.revisions,{rev:old.rev,values:old.values,preps:old.preps,prep:old.prep,measuredAt:old.measuredAt,by:old.by,at:old.at,marks:old.marks}]});
+ else Object.assign(next,{rev:1,log:[{...sent,note:'Revisi 1'}],revisions:[]});
+ return sdCommit(()=>{session.submits=[...session.submits.filter(x=>x!==old),next]});
+}
+/* ---------- M13.1 · Keputusan verifikator per parameter ----------
+   Kelengkapan data dihitung, keputusan teknis milik verifikator, persetujuan BA milik manajer. Batas peran: asumsi demo. */
+
+session.submits.forEach(x=>{x.rev??=1;x.marks??={};x.revisions??=[];x.log??=[{act:'Diajukan',by:x.by,at:x.at,note:'Revisi 1'}]});
+const srSame=x=>x.byRole===role&&role!=='all'?'Pengaju tidak boleh memverifikasi sesinya sendiri.':'';
+const srDenied=x=>(!DECIDER_ROLES.includes(role)?`Peran ${roleName(role)} tidak berwenang memutuskan review.`:fieldUnitReason(x.asset.ultg))||(x.status!=='submitted'?'Sesi tidak menunggu keputusan verifikator.':srSame(x));
+function srSet(id,denied,change){
+ const x=srOf(id);
+ if(!x)return 'Sesi tidak ditemukan.';
+ const stop=denied(x);
+ if(stop)return stop;
+ const next=structuredClone(x),problem=change(next);
+ return problem||sdCommit(()=>{session.submits=session.submits.map(y=>y===x?next:y);if(next.status==='returned'&&next.src==='formulir')session.runs=session.runs.map(r=>r.id===id?{...r,saved:undefined}:r)});
+}
+const srMark=(id,key,note)=>srSet(id,srDenied,x=>{
+ const row=srRows(x).find(y=>y[4]===key);
+ if(!row)return 'Parameter tidak ada pada sesi ini.';
+ if(note==null){if(!x.marks[key])return 'Parameter belum ditandai.';delete x.marks[key];return}
+ if(note.trim().length<5)return 'Isi catatan minimal 5 karakter.';
+ x.marks[key]={text:note.trim(),label:row[0]+' · '+row[1]};
+});
+const srDecide=(id,act,note='')=>srSet(id,srDenied,x=>{
+ const text=note.trim(),marks=Object.values(x.marks);
+ if(act==='verify'){
+   if(marks.length)return `Masih ada ${marks.length} parameter bertanda. Hapus tanda atau kembalikan sesi.`;
+   x.status='verified';x.verified=auditEntry('Hasil diverifikasi');
+ }else if(act==='return'){
+   if(!marks.length&&text.length<5)return 'Tandai parameter atau isi alasan pengembalian.';
+   x.status='returned';x.returned={...auditEntry('Dikembalikan'),note:text};
+ }else return 'Keputusan tidak dikenal.';
+ x.log.push(auditEntry(act==='verify'?'Hasil diverifikasi':'Dikembalikan',['Revisi '+x.rev,text,...marks.map(m=>m.label+': '+m.text)].filter(Boolean).join('; ')));
+});
+const srBaDenied=x=>x.status!=='verified'?'Verifikasi hasil sebelum membuat BA.':fieldUnitReason(x.asset.ultg);
+const srBa=id=>srSet(id,x=>!DECIDER_ROLES.includes(role)?'Peran ini tidak berwenang membuat BA.':srBaDenied(x),x=>{
+ if(x.ba)return 'BA sudah dibuat.';
+ x.ba={no:'BA-'+x.id+'-DEMO',made:auditEntry('BA dibuat')};x.log.push(auditEntry('BA inspeksi dibuat',x.ba.no));
+});
+const srBaApprove=id=>srSet(id,x=>!['man','all'].includes(role)?'Persetujuan BA dilakukan manajer ULTG.':srBaDenied(x),x=>{
+ if(!x.ba)return 'BA belum dibuat.';
+ if(x.ba.ok)return 'BA sudah disetujui.';
+ x.ba.ok=auditEntry('BA disetujui');x.log.push(auditEntry('BA inspeksi disetujui',x.ba.no));
+});
+function srSession(x){
+ const num=k=>srNumber(x.values[k]),iset=x.prep.map(([k])=>rlSec(srPrepOf(x,k).v,'iset')).find(v=>v>0);
+ const code=TEST_DEFS[x.form.version].code;
+ return {sid:x.id,aid:x.aid,fn:x.aid+'#'+(code==='OC'?'OCR':code),def:x.form.version,status:x.status,date:srLocal(x.measuredAt).slice(0,10),ins:x.id,cond:'Tercatat pada persiapan',ref:'Sesi demo',
+  evidence:safe(x.values.evidence)||'Belum tersedia',verifiedBy:x.verified?.by||null,iset,pv:Object.assign({},...x.prep.map(([k])=>srPrepOf(x,k).v)),values:x.values,live:true,points:srPhases(x).map(phase=>({phase,first:srTested(x,phase)?num(phase+'first'):null,second:srTested(x,phase)?num(phase+'second'):null}))};
+}
+/* Indikasi simulasi dibaca verifikator; tidak menghalangi verifikasi. */
+/* Indikasi satu sesi: ambang simulasi ditambah kriteria yang punya rujukan. Dipakai review dan jejak. */
+function issuesOf(a,s,previous){
+ const rule=fleetIssues({...a,latest:{...a.latest,iset:s.iset??a.latest.iset}},s.points,previous),cols=rsCols(s,a.code);
+ return [...rule,...s.points.flatMap(p=>{const row=rsRow(p,s,a.code);return cols.map(c=>[c,rsDef(a.code).assess(c.k,row,s)]).filter(([,x])=>x&&!['ok','na'].includes(x.cls)).map(([c,x])=>({type:'Kriteria',label:`${p.phase} · ${c.l} ${rsNum(row[c.k],c)}%: ${x.text.toLowerCase()} (Pedoman 520 Trafo Tabel 3-24)`}))})];
+}
+function srIssues(x){
+ if(x.src!=='aset')return null;
+ const s=srSession(x),a=assetRows.find(y=>y.id===x.aid);
+ return issuesOf(a,s,previousComparable(s).s);
+}
+function fleetSubmit(id,aid){
+ const w=waWork(id),a=w?.assets.find(x=>x.id===aid);
+ if(!a?.latest)return 'Aset tidak ada dalam WO ini.';
+ const denied=waDenied(w)||waStop(waCheck(id,aid)),sid=fleetSid(id,aid);
+ const busy=srReady(sid);
+ if(busy)return busy;
+ if(denied)return denied;
+ const key='aset:'+aid+'@'+id,profile=PREP_FLEET[a.code],values=fleetDraft(aid+'@'+id);
+ if(profile&&!prepOpen(key))return 'Konfirmasi persiapan sebelum mengajukan.';
+ const during=profile&&prepDuring(key,profile);
+ if(during)return during.text;
+ for(const {phase} of a.latest.points){
+   if(profile&&!prepPhase(key,profile,phase))continue;
+   for(const [k,n] of [['first',1],['second',4]]){const v=srNumber(values[phase+k]);if(v==null||!(v>0))return `${a.method[n]} fasa ${phase} ${v==null?'belum diisi':'harus lebih dari 0'}.`}
+ }
+ if(a.code==='OC'&&profile){const problem=ocProblem(values,prepOf(key).v);if(problem)return problem}
+ if(prepOf(key).review)return 'Setting berubah setelah pengukuran. Periksa ulang evaluasi sebelum mengajukan.';
+ const def='TD-'+a.code+'-v1',p=prepOf(key);
+ return srPush({id:sid,src:'aset',aid,asset:srAsset(a),wo:w.wo,work:id,form:{name:a.method[0],version:def,method:structuredClone(a.method)},values:structuredClone(values),prep:profile?[[key,profile]]:[],measuredAt:p.duringAt||p.confirmed?.at||new Date().toISOString()});
+}
+function runSubmit(id){
+ const r=session.runs.find(x=>x.id===id),f=session.versions.find(x=>x.v===r?.v),a=assetRows.find(x=>x.id===r?.aid);
+ if(!r||!f||!a)return 'Sesi tidak ditemukan.';
+ const busy=srReady(id);
+ if(busy)return busy;
+ const denied=fieldRoleReason()||fieldUnitReason(a.ultg);
+ if(denied)return denied;
+ if(!r.saved)return 'Simpan hasil sebelum mengajukan.';
+ const prep=f.blocks.map((b,i)=>[`run:${id}:${i}`,prepBlockKey(b)]).filter(([k,x])=>x&&session.preps[k]);
+ if(prep.some(([k])=>prepOf(k).review))return 'Setting berubah setelah pengukuran. Periksa ulang evaluasi sebelum mengajukan.';
+ return srPush({id,src:'formulir',aid:a.id,asset:srAsset(a),wo:r.wo||'',work:r.wo||'',form:{name:f.name,version:templateVersion(f),fid:f.id,blocks:structuredClone(f.blocks)},values:structuredClone(r.values),prep,measuredAt:r.saved});
+}
+/* Baris hasil dari salinan pengajuan: dipakai review dan pratinjau laporan. */
+function srRows(x){
+ const cell=(value,phase)=>phase&&!srTested(x,phase)?'Tidak diuji':String(value??'').trim()?safe(value):'Belum diisi';
+ if(x.src==='aset'){const m=x.form.method;return srPhases(x).flatMap(p=>[['first',1,2],['second',4,5]].map(([k,n,u])=>[p,m[n],cell(x.values[p+k],p),m[u],p+k])).concat(x.form.version.startsWith('TD-OC-')?srOcRows(x):[])}
+ return x.form.blocks.flatMap((b,i)=>b.spec?b.spec.rows.flatMap((r,n)=>b.spec.cols.map((c,m)=>m===b.spec.historyColumn?null:[r,c,cell(x.values[`${i}-${n}_${m}`],['R','S','T'].includes(r)?r:''),cellType(b.spec,n,m),`${i}-${n}_${m}`]).filter(Boolean)):
+  Object.keys(x.values).filter(k=>k.startsWith(i+'-')).map(k=>[k.slice(String(i).length+1).replace(/^(choice|value)$/,'—'),b.label,cell(x.values[k]),b.kind==='choice'||b.unit==='text'?'':b.unit||'',k]));
+}
+const srTable=(x,review=false,doc=false)=>{
+ const last=x.revisions?.at(-1),old=last&&review?Object.fromEntries(srRows({...x,values:last.values,preps:last.preps,prep:last.prep}).map(y=>[y[4],y[2]])):{},can=review&&!srDenied(x);
+ review=can||review&&Object.keys(x.marks).length>0;
+ return `<table class="${doc?'dt':'sdTable'}" aria-label="Hasil ${safe(x.id)}"><thead><tr><th>Titik</th><th>Parameter</th><th>Hasil</th><th>Satuan</th>${review?'<th>Review</th>':''}</tr></thead><tbody>${srRows(x).map(([a,b,c,d,k])=>`<tr data-sr-param="${safe(k)}"><td><b>${safe(a)}</b></td><td data-label="Parameter">${safe(b)}</td><td data-label="Hasil">${c}${old[k]!=null&&old[k]!==c?`<small>Revisi ${last.rev}: ${old[k]}</small>`:''}</td><td data-label="Satuan">${safe(d==='text'?'':d)||'—'}</td>${review?`<td data-label="Review">${x.marks[k]?`<span class="b warn">Perlu dicek</span> ${safe(x.marks[k].text)}`:can?'':'—'}${can?` <button type="button" class="mlink" data-sr-mark="${safe(k)}">${x.marks[k]?'Hapus tanda':'Tandai'}</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table>`;
+};
+const srIdentity=x=>[x.asset.tid,x.asset.merk,x.asset.tipe,'SN '+x.asset.sn].join(' · ');
+const srPrep=x=>x.prep.length?x.prep.map(([k,p])=>prepHtml(k,p,srIdentity(x),{readonly:true,data:srPrepOf(x,k)})).join(''):'<p class="tplHint">Data persiapan tidak tercatat pada sesi ini.</p>';
+const srFacts=x=>kv([['Aset',safe(x.asset.fn)+' · '+safe(x.asset.tid)],['Lokasi',[x.asset.ultg,x.asset.gi,x.asset.bay].map(safe).join(' · ')],['WO',x.wo?`<a href="${safe(waHref(x.work))}">${safe(x.wo)}</a>`:'Tanpa WO'],['Formulir',safe(x.form.name)+' · '+safe(x.form.version)],['Waktu ukur',prepTime(x.measuredAt)],['Diajukan',safe(x.by)+' · '+prepTime(x.at)],['Revisi',x.rev],['Status',stBadge(x.status)]]);
+/* Tiga penilaian yang tidak saling menggantikan. */
+function srDims(x){
+ const rows=srRows(x),empty=rows.filter(y=>y[2]==='Belum diisi').length,skip=rows.filter(y=>y[2]==='Tidak diuji').length;
+ return `<div class="vdim">${[['Kelengkapan data',empty?SBk('warn',empty+' belum diisi'):SBk('ok',rows.length-skip+' terisi'+(skip?' · '+skip+' tidak diuji':''))],['Keputusan teknis',stBadge(x.status)],['Persetujuan BA',x.ba?.ok?SBk('ok','Disetujui'):x.ba?SBk('warn','Menunggu manajer ULTG'):SBk('na','BA belum dibuat')]].map(([l,b])=>`<div><span>${l}</span>${b}</div>`).join('')}</div>`;
+}
+const srMarks=x=>{const list=Object.values(x.marks||{});return `${x.returned?.note?`<p>${safe(x.returned.note)}</p>`:''}${list.length?`<ul>${list.map(m=>`<li><b>${safe(m.label)}</b> · ${safe(m.text)}</li>`).join('')}</ul>`:''}`};
+const srEditHref=x=>x.src==='aset'?`#/aset/${x.aid}/form?wo=${encodeURIComponent(x.work)}`:'#/isian/'+encodeURIComponent(x.id);
+function srDecision(x){
+ const denied=srDenied(x),n=Object.keys(x.marks).length;
+ if(x.status==='returned')return `${srMarks(x)}<div class="deskLinks"><a class="btn p" href="${safe(srEditHref(x))}">${fieldRoleReason()?'Buka formulir':'Perbaiki hasil'}</a></div>`;
+ if(x.status==='verified')return `<p>${safe(x.verified.by)} · ${prepTime(x.verified.at)}</p>${x.ba?`<p>${safe(x.ba.no)} · ${x.ba.ok?'disetujui '+safe(x.ba.ok.by)+' · '+prepTime(x.ba.ok.at):'menunggu persetujuan manajer ULTG'}</p>`:''}<div class="templateActions">${!x.ba&&DECIDER_ROLES.includes(role)&&!srBaDenied(x)?'<button type="button" class="btn p" data-sr-ba>Buat BA inspeksi</button>':''}${x.ba&&!x.ba.ok&&['man','all'].includes(role)&&!srBaDenied(x)?'<button type="button" class="btn p" data-sr-ba-ok>Setujui BA</button>':''}</div>`;
+ if(denied)return `<p class="tplWhy">${safe(denied)}</p>`;
+ return `<label class="srNote">Catatan verifikator<textarea data-sr-note rows="3" maxlength="400"></textarea></label><p class="templateError" role="alert" data-sr-error hidden></p>
+ <div class="templateActions"><button type="button" class="btn p" data-sr-decide="verify" ${n?'disabled':''}>Verifikasi hasil</button><button type="button" class="btn" data-sr-decide="return">Kembalikan ke petugas</button></div>
+ <p class="tplHint">${n?n+' parameter bertanda. Kembalikan sesi atau hapus tandanya.':'Nilai abnormal yang diuji dengan benar tetap dapat diverifikasi.'}</p>`;
+}
+function srPage(x){
+ const issues=srIssues(x);
+ return page('Review sesi · '+x.id,[['Verifikasi','#/verifikasi'],[x.id]],`<a class="btn s backLink" href="#/verifikasi">Kembali ke antrean</a>
+ ${P('Sesi',srDims(x)+srFacts(x)+`<div class="deskLinks"><a class="btn" href="#/laporan/sesi/${encodeURIComponent(x.id)}">Pratinjau laporan</a>${x.src==='aset'&&x.status!=='returned'?`<a class="btn" href="${safe(rsHref(x.aid,x.id))}">Grafik dan matriks</a>`:''}<a class="btn" href="${safe(assetHistoryHref(x.aid))}">Riwayat aset</a></div>`)}
+ ${P('Persiapan',srPrep(x))}${P('Hasil per parameter',srTable(x,true)+(x.values.evidence||x.values.note?kv([['Referensi bukti',safe(x.values.evidence)||'Belum tersedia'],['Catatan',safe(x.values.note)||'—']]):''))}
+ ${issues?P('Indikasi simulasi',issues.length?`<ul>${issues.map(i=>`<li><b>${i.type}</b> · ${safe(i.label)}</li>`).join('')}</ul><p class="tplHint">Ambang simulasi, bukan batas resmi.</p>`:'<p>Tidak ada indikasi.</p>'):''}
+ <div data-sr-decision>${P('Keputusan',srDecision(x))}</div>
+ ${P('Riwayat keputusan',auditTable(x.log,'Riwayat keputusan')+x.revisions.map(v=>`<details class="fold"><summary>Hasil revisi ${v.rev} · ${prepTime(v.at)}</summary>${srTable({...x,...v,id:x.id+' revisi '+v.rev,revisions:[]})}</details>`).join(''))}`);
+}
+function srReport(id){
+ const x=srOf(id);
+ if(!x)return guardPage('session','Laporan sesi tidak ditemukan','Laporan tersedia setelah sesi diajukan.',[['Antrean verifikasi','#/verifikasi']]);
+ return page('Pratinjau laporan · '+x.id,[['Laporan','#/laporan'],[x.id]],`<a class="btn s backLink" href="${safe(srHref(x))}">Kembali ke review</a>
+ <div class="a4" data-sr-report><header class="dh"><div><b>PT PLN (PERSERO)</b><br>${safe(x.asset.ultg)} · ${safe(x.asset.gi)}</div><div class="dmeta"><table><tr><td>Sesi</td><td>${safe(x.id)}</td></tr><tr><td>Status</td><td>${STATUS_LBL[x.status]}</td></tr><tr><td>Klasifikasi</td><td>Data sintetis</td></tr></table></div></header>
+ <h1 class="dtitle">PRATINJAU LAPORAN<br><small>${safe(x.form.name)} · ${safe(x.form.version)}</small></h1>
+ <h3 class="ds"><span>1</span>Identitas</h3>${srFacts(x)}<h3 class="ds"><span>2</span>Persiapan</h3>${srPrep(x)}<h3 class="ds"><span>3</span>Hasil</h3>${srTable(x,false,true)}${x.values.evidence||x.values.note?kv([['Referensi bukti',safe(x.values.evidence)||'Belum tersedia'],['Catatan',safe(x.values.note)||'—']]):''}${x.src==='aset'?rsSections(assetRows.find(y=>y.id===x.aid),srSession(x),4):''}<h3 class="ds"><span>${x.src==='aset'?7+(ocUsed(x.values)?1:0):4}</span>Keputusan</h3>${kv([['Verifikasi teknis',x.verified?safe(x.verified.by)+' · '+prepTime(x.verified.at):STATUS_LBL[x.status]],['BA inspeksi',x.ba?safe(x.ba.no)+(x.ba.ok?' · disetujui '+safe(x.ba.ok.by):' · menunggu persetujuan'):'Belum dibuat']])}
+ <footer class="df">Pratinjau dari sesi ${safe(x.id)} revisi ${x.rev}. ${x.status==='verified'?'Terverifikasi pada simulasi ini.':'Belum diverifikasi.'} Bukan dokumen resmi.</footer></div>`,RS_PRINT);
+}
+const srQueue=()=>session.submits.length?P('Sesi diajukan',`<table class="sdTable" aria-label="Sesi diajukan"><thead><tr><th>Sesi</th><th>Aset</th><th>WO</th><th>Formulir</th><th>Diajukan</th><th>Status</th></tr></thead><tbody>${session.submits.slice().reverse().map(x=>`<tr data-sr-row="${safe(x.id)}"><td><a href="${safe(srHref(x))}">${safe(x.id)}</a></td><td data-label="Aset">${safe(x.asset.fn)}<small>${safe(x.asset.gi)}</small></td><td data-label="WO">${safe(x.wo)||'Tanpa WO'}</td><td data-label="Formulir">${safe(x.form.name)} · ${safe(x.form.version)}</td><td data-label="Diajukan">${prepTime(x.at)}</td><td data-label="Status">${stBadge(x.status)}</td></tr>`).join('')}</tbody></table>`):'';
+/* Pengajuan masuk riwayat aset sebagai "diajukan", tidak pernah sebagai uji terverifikasi. */
+const srHistory=aid=>session.submits.filter(x=>x.aid===aid).map(x=>{
+ const m=x.form.method,first=x.prep[0],ref=first&&srPrepOf(x,first[0]).v.ref;
+ return {sid:x.id,ins:x.id,aid,status:x.status,method:m?x.form.version:x.form.name,methodKey:x.form.version,measuredAt:srLocal(x.measuredAt),recordedAt:srLocal(x.at),submittedAt:srLocal(x.at),
+  condition:null,reference:ref||null,template:x.form.name+' · '+x.form.version,evidence:x.values.evidence||'',params:m?[m[1],m[4]]:[],units:m?[m[2],m[5]]:[],
+  points:m?srPhases(x).map(p=>({phase:p,first:srTested(x,p)?srNumber(x.values[p+'first']):null,second:srTested(x,p)?srNumber(x.values[p+'second']):null,reason:srTested(x,p)?'':'fasa tidak dipilih'})):null,
+  sourceHref:srHref(x),reportHref:'#/laporan/sesi/'+encodeURIComponent(x.id)};
+});
+/* Panel pengajuan pada form aset. */
+function fleetSubmitPanel(a,w){
+ if(!w)return `<p class="tplHint" data-sr-nowo>Draf ini belum terikat WO. Buka form dari daftar aset WO untuk mengajukan hasil.</p>`;
+ const denied=waDenied(w)||waStop(waCheck(w.id,a.id));
+ return `<div class="prepGate"><p>Hasil untuk <a href="${safe(waHref(w.id))}">${safe(w.wo)}</a>. Setelah diajukan, nilai dan persiapan dikunci.</p>${denied?`<p class="tplWhy">${safe(denied)}</p>`:`<p class="templateError" role="alert" data-sr-error hidden></p><button type="button" class="btn p" data-sr-submit="${safe(w.id)}" data-aid="${safe(a.id)}">${srOf(fleetSid(w.id,a.id))?'Ajukan ulang':'Ajukan untuk verifikasi'}</button>`}</div>`;
+}
+function bindSubmit(){
+ main.querySelectorAll('[data-sr-submit],[data-sr-run]').forEach(b=>b.onclick=()=>{
+   const id=b.dataset.srRun||fleetSid(b.dataset.srSubmit,b.dataset.aid),problem=b.dataset.srRun?runSubmit(id):fleetSubmit(b.dataset.srSubmit,b.dataset.aid);
+   if(!problem){toast('Sesi diajukan untuk verifikasi.','ok');return navigateTemplate('#/verifikasi/'+encodeURIComponent(id),'main h1')}
+   const box=main.querySelector('[data-sr-error]');
+   if(box){box.textContent=problem;box.hidden=false}else toast(problem,'bad');
+ });
+ const x=routeState().path.startsWith('#/verifikasi/')?srOf(decodeSafe(routeState().path.split('/')[2])):null;
+ if(!x)return;
+ const done=(problem,message)=>{const box=main.querySelector('[data-sr-error]');if(problem){if(box){box.textContent=problem;box.hidden=false}else toast(problem,'bad');return}toast(message,'ok');renderAndFocusTemplate('[data-sr-decision] h3')};
+ main.querySelectorAll('[data-sr-mark]').forEach(b=>b.onclick=async()=>{
+   const key=b.dataset.srMark,note=main.querySelector('[data-sr-note]')?.value||'';
+   const text=x.marks[key]?null:await ask('Tandai parameter','Yang perlu dicek');
+   if(!x.marks[key]&&text==null)return;
+   const problem=srMark(x.id,key,text);
+   if(problem)return toast(problem,'bad');
+   renderAndFocusTemplate(`[data-sr-mark="${CSS.escape(key)}"]`);
+   const box=main.querySelector('[data-sr-note]');if(box)box.value=note;
+ });
+ main.querySelectorAll('[data-sr-decide]').forEach(b=>b.onclick=()=>done(srDecide(x.id,b.dataset.srDecide,main.querySelector('[data-sr-note]').value),b.dataset.srDecide==='verify'?'Hasil terverifikasi.':'Sesi dikembalikan ke petugas.'));
+ const ba=main.querySelector('[data-sr-ba]'),ok=main.querySelector('[data-sr-ba-ok]');
+ if(ba)ba.onclick=()=>done(srBa(x.id),'BA inspeksi dibuat.');
+ if(ok)ok.onclick=()=>done(srBaApprove(x.id),'BA disetujui.');
+}
+/* ---------- M11 · Hasil uji per aset ----------
+   Satu definisi per kode uji: nilai ukur, turunan dan penilaian. Form, halaman hasil, matriks dan laporan memakai rsRow() yang sama.
+   ΔC1 = (C1 ukur − C1 nameplate) / C1 nameplate × 100. Kategori mengikuti Pedoman 520 Trafo Tabel 3-24. */
+const RS_NA=why=>({cls:'na',text:'Not Assessed',why});
+const RS_DEFAULT={rule:'Nilai acuan untuk uji ini belum tersedia.',derive:()=>[],assess:()=>RS_NA('Nilai acuan belum tersedia')};
+const RS={
+ TRF:{rule:'ΔC1 menurut Pedoman 520 Trafo Tabel 3-24: di bawah 5% baik, 5–10% sedang, di atas 10% buruk. Tan δ dinilai pada 20 °C sesuai jenis isolasi; jenis isolasi dan faktor koreksi belum tersedia.',
+  derive:(p,s)=>{const np=sdQuantity(s.pv?.['c1'+p.phase]||''),ok=np>0;return [
+   {k:'np',l:'C1 nameplate',u:'pF',v:ok?np:null},
+   {k:'dev',l:'ΔC1 terhadap nameplate',u:'%',sign:true,v:ok&&p.second!=null?100*(p.second-np)/np:null,why:ok?'C1 belum diukur':'C1 nameplate belum tercatat'}]},
+  assess:(k,x)=>{
+   if(k==='first')return x.first==null?null:RS_NA('');
+   if(k!=='dev')return null;
+   if(x.dev==null)return x.second==null?null:RS_NA('C1 nameplate belum tercatat');
+   const v=Math.abs(x.dev);
+   return v<5?{cls:'ok',text:'Baik'}:v<=10?{cls:'warn',text:'Sedang'}:{cls:'bad',text:'Buruk'}}},
+ PMS:{...RS_DEFAULT,rule:'Nilai acuan pabrikan untuk tahanan kontak PMS belum tersedia. Hasil sisi line dan sisi bus dibaca terpisah.'}
+};
+const rsDef=code=>RS[code]||RS_DEFAULT;
+/* Kolom satu sesi: dua nilai ukur dari definisi berversi, lalu turunan. */
+function rsCols(s,code){
+ const d=TEST_DEFS[s.def],base=[{k:'first',l:d.params[0],u:d.units[0]},{k:'second',l:d.params[1],u:d.units[1]}];
+ return [...base,...rsDef(code).derive({phase:'R'},s)];
+}
+function rsRow(p,s,code){
+ const x={phase:p.phase,first:p.first??null,second:p.second??null};
+ for(const y of rsDef(code).derive(p,s))x[y.k]=y.v;
+ return x;
+}
+const rsNum=(v,c)=>v==null?'':(c.sign&&v>0?'+':'')+fx(v,c.sign?2:3).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'').replace('.',',');
+const rsGap=(s,phase)=>{const x=s.live&&srOf(s.sid);return x&&!srTested(x,phase)?'Tidak diuji':'Belum diisi'};
+const rsCell=(x,c,s)=>x[c.k]==null?`<span class="dim">${['first','second'].includes(c.k)?rsGap(s,x.phase):'—'}</span>`:rsNum(x[c.k],c);
+/* Tabel satu sesi: nilai, turunan, penilaian. doc=true untuk halaman A4. */
+function rsTable(s,code,{doc=false,name='Evaluasi'}={}){
+ const cols=rsCols(s,code),def=rsDef(code),rows=s.points.map(p=>rsRow(p,s,code));
+ return `<div class="${doc?'rsDoc':''}"><table class="${doc?'dt':'sdTable rsSingle'}" aria-label="${name} ${safe(s.sid)}"><thead><tr><th>Fasa</th>${cols.map(c=>`<th class="n">${c.l} (${c.u})</th>`).join('')}<th>Penilaian</th></tr></thead><tbody>${rows.map(x=>`<tr data-rs-phase="${x.phase}"><td><b>${x.phase}</b></td>${cols.map(c=>`<td class="n" data-label="${c.l} (${c.u})" data-rs-k="${c.k}">${rsCell(x,c,s)}</td>`).join('')}<td data-label="Penilaian" data-rs-k="nilai">${cols.map(c=>[c,def.assess(c.k,x,s)]).filter(([,r])=>r).map(([c,r])=>`<div><span class="b ${r.cls}">${r.text}</span> ${c.l}${r.why?` · ${r.why}`:''}</div>`).join('')||'<span class="dim">Belum ada hasil</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const rsHref=(aid,sid,extra={})=>{const p=new URLSearchParams({...(sid?{sesi:sid}:{}),...extra});return '#/hasil/uji/'+encodeURIComponent(aid)+(p.size?'?'+p:'')};
+const rsReportHref=s=>s.live?'#/laporan/sesi/'+encodeURIComponent(s.sid):`#/laporan/uji/${encodeURIComponent(s.aid)}/${encodeURIComponent(s.sid)}`;
+/* Garis hanya menyambung sesi berurutan dengan definisi dan mode uji yang sama. */
+const rsMethod=s=>s.def+'|'+(s.pv?.mode||'');
+const rsMode=()=>{const v=routeState().params.get('mode')||localStorage.getItem('pi-rs-mode')||'grafik',m=['grafik','matriks','split'].includes(v)?v:'grafik';return m==='split'&&innerWidth<=720?'grafik':m};
+function rsChart(list,c,code,phases,sel){
+ const pts=phases.map(ph=>[ph,list.map(s=>{const p=s.points.find(y=>y.phase===ph);return p?rsRow(p,s,code)[c.k]:null})]);
+ const all=pts.flatMap(([,v])=>v).filter(v=>v!=null);
+ if(!all.length)return '<p class="tplHint">Belum ada nilai untuk digambar.</p>';
+ const h=230,m={l:58,r:20,t:14,b:36},w=Math.max(560,list.length*62+m.l+m.r),lo0=Math.min(...all),hi0=Math.max(...all),pad=(hi0-lo0)*.18||Math.abs(hi0)*.1||1,lo=lo0-pad,hi=hi0+pad;
+ const X=i=>m.l+(i+.5)*(w-m.l-m.r)/list.length,Y=v=>m.t+(1-(v-lo)/(hi-lo))*(h-m.t-m.b),digits=hi-lo<1?3:hi-lo<10?2:0;
+ let s='';
+ for(let i=0;i<=4;i++){const v=lo+i*(hi-lo)/4;s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e7e6e1"/><text x="${m.l-8}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#64748b">${v.toFixed(digits).replace('.',',')}</text>`}
+ list.forEach((x,i)=>{if(x.sid===sel)s+=`<rect data-rs-band x="${X(i)-22}" y="${m.t}" width="44" height="${h-m.t-m.b}" fill="#0f6470" opacity=".09"/>`;s+=`<text x="${X(i)}" y="${h-14}" font-size="10.5" text-anchor="middle" fill="#64748b">${fmtD(x.date)}</text>`});
+ for(const [ph,v] of pts){
+   const col=PC[ph]||PC.N;let d='';
+   v.forEach((y,i)=>{if(y!=null)d+=(i&&v[i-1]!=null&&rsMethod(list[i])===rsMethod(list[i-1])?'L':'M')+X(i)+','+Y(y)});
+   s+=`<path data-rs-line="${ph}" d="${d}" fill="none" stroke="${col}" stroke-width="2"/>`;
+   v.forEach((y,i)=>{if(y!=null)s+=`<circle data-rs-pick="${safe(list[i].sid)}" data-rs-point="${ph}" tabindex="0" role="button" aria-label="${ph} ${fmtD(list[i].date)} ${rsNum(y,c)} ${c.u}" cx="${X(i)}" cy="${Y(y)}" r="${list[i].sid===sel?6:4.5}" fill="${list[i].status==='verified'?col:'#fff'}" stroke="${col}" stroke-width="2"><title>${fmtD(list[i].date)} · ${ph} · ${rsNum(y,c)} ${c.u} · ${STATUS_LBL[list[i].status]}</title></circle>`});
+ }
+ return `<div class="gridScroll" data-rs-scroll><svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:${w}px" role="group" aria-label="Grafik ${c.l}">${s}</svg></div>`;
+}
+function rsMatrix(list,code,cols,phases,sel){
+ return `<div class="rsMatrix" tabindex="0" role="region" aria-label="Matriks hasil"><table><thead><tr><th>Uraian</th>${list.map(s=>`<th${s.sid===sel?' class="on"':''}><button type="button" class="mlink" data-rs-pick="${safe(s.sid)}" title="${safe(s.sid)}">${fmtD(s.date)}</button></th>`).join('')}</tr></thead><tbody>${cols.map(c=>`<tr class="rsGrp"><th colspan="${list.length+1}"><span>${c.l} (${c.u})</span></th></tr>${phases.map(ph=>`<tr><th><i style="background:${PC[ph]||PC.N}"></i>${ph}</th>${list.map(s=>{const p=s.points.find(y=>y.phase===ph),x=p&&rsRow(p,s,code),r=x&&rsDef(code).assess(c.k,x,s);return `<td data-rs-cell="${safe(s.sid)}|${c.k}|${ph}" class="${s.sid===sel?'on ':''}${r&&r.cls!=='na'?'st-'+r.cls:''}">${x?rsCell(x,c,s):'<span class="dim">—</span>'}</td>`}).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
+}
+const rsCond=s=>{const f=s.live?srOf(s.sid):null;return f?srPrep(f):`<p>${safe(s.cond)}</p>`};
+function rsPage(aid){
+ const a=assetRows.find(x=>x.id===aid&&x.latest);
+ if(!a)return guardPage('trace','Hasil uji tidak ditemukan','Pilih aset yang memiliki sesi uji.',[['Register aset','#/ahi']]);
+ const {params}=routeState(),all=sessionsOf(a.id,fnKeyOf(a)).slice().reverse(),wanted=params.get('sesi');
+ const last=latestVerified(a.id,fnKeyOf(a))?.sid,cur=wanted?all.find(s=>s.sid===wanted):all.find(s=>s.sid===last)||all.at(-1);
+ if(!cur)return guardPage('trace','Sesi tidak ditemukan',`Sesi <b>${safe(wanted)}</b> tidak ada pada aset ${safe(a.id)}.`,[['Hasil uji aset',rsHref(a.id)]]);
+ const units=s=>TEST_DEFS[s.def].units.join('/'),same=all.filter(s=>units(s)===units(cur)),other=all.length-same.length;
+ const count=[5,10].includes(+params.get('periode'))?+params.get('periode'):0;
+ let list=count?same.slice(-count):same;
+ const outside=!list.includes(cur);if(outside)list=[cur,...list];
+ const every=[...new Set(same.flatMap(s=>s.points.map(p=>p.phase)))],phase=every.includes(params.get('fasa'))?params.get('fasa'):'',phases=phase?[phase]:every;
+ const cols=rsCols(cur,a.code),mode=rsMode(),prev=previousComparable(cur),breaks=list.some((s,i)=>i&&rsMethod(s)!==rsMethod(list[i-1]));
+ const seg=(label,key,list,value)=>`<div class="segwrap"><span class="seglab">${label}</span><div class="seg" role="group" aria-label="${label}">${list.map(([v,l,c])=>`<button type="button" ${c||''} data-rs-set="${key}" data-rv="${v}" aria-pressed="${String(value)===String(v)}">${l}</button>`).join('')}</div></div>`;
+ const charts=cols.filter(c=>c.k!=='np').map(c=>`<section id="rs-${c.k}" class="rsChart"><h4>${c.l} (${c.u})</h4>${rsChart(list,c,a.code,phases,cur.sid)}</section>`).join('');
+ const matrix=rsMatrix(list,a.code,cols,phases,cur.sid);
+ return page('Hasil uji · '+a.fn,[['Hasil HV apparatus','#/hv'],[a.id,'#/aset/'+a.id+'/hasil'],['Hasil uji']],
+ P('Sesi '+safe(cur.sid),`<div class="rsHead"><span>${fmtD(cur.date)}</span><span>${stBadge(cur.status)}</span><span>${safe(cur.def)}</span></div>
+ ${rsTable(cur,a.code)}<p class="tplHint">${rsDef(a.code).rule}</p>
+ <p class="tplHint">Pembanding setara: ${prev.s?safe(prev.s.sid)+' · '+fmtD(prev.s.date):safe(prev.why)}</p>
+ <details class="fold"><summary>Kondisi uji dan sumber</summary>${rsCond(cur)}${kv([['Referensi bukti',cur.evidence],['Jejak sesi',`<a href="${traceHref(a.id,cur.sid)}">Buka jejak</a>`]])}</details>
+ <div class="deskLinks">${cur.live?`<a class="btn" href="${safe(srHref(srOf(cur.sid)))}">Review sesi</a>`:''}<a class="btn" href="${safe(rsReportHref(cur))}">Laptek sesi</a><a class="btn" href="${safe(assetHistoryHref(a.id))}">Riwayat aset</a></div>`)+
+ (cur.live&&a.code==='OC'&&ocUsed(cur.values)?P('Waktu kerja OCR dan ground',ocResult(cur.values,cur.pv)):'')+
+ P('Antarsesi',`<div class="rsTools">${seg('Tampilan','mode',[['grafik','Grafik'],['matriks','Matriks'],['split','Split','class="rsWide"']],mode)}${seg('Fasa','fasa',[['','Semua'],...every.map(x=>[x,x])],phase)}${seg('Periode','periode',[['0','Semua'],['10','10 sesi'],['5','5 sesi']],count)}</div>
+ ${mode!=='matriks'?`<div class="chips rsJump" aria-label="Lompat ke parameter">${cols.filter(c=>c.k!=='np').map(c=>`<button type="button" data-rs-jump="rs-${c.k}">${c.l}</button>`).join('')}</div><div class="legend">${phases.map(x=>`<span><i style="background:${PC[x]||PC.N}"></i>${x}</span>`).join('')}<span>Titik penuh: terverifikasi</span></div>`:''}
+ ${mode==='split'?`<div class="rsSplit"><div>${charts}</div>${matrix}</div>`:mode==='matriks'?matrix:charts}
+ ${breaks?'<p class="tplHint" data-rs-break>Garis terputus: metode atau mode uji berbeda.</p>':''}${other?`<p class="tplHint" data-rs-other>${other} sesi dengan satuan berbeda tidak digambar.</p>`:''}${outside?'<p class="tplHint">Sesi terpilih di luar periode tetap ditampilkan.</p>':''}`));
+}
+function rsSet(changes){
+ const {params}=routeState();
+ for(const [k,v] of Object.entries(changes))v&&v!=='0'?params.set(k,v):params.delete(k);
+ if(changes.mode){try{localStorage.setItem('pi-rs-mode',changes.mode)}catch{}}
+ const y=scrollY,boxes=[...main.querySelectorAll('[data-rs-scroll],.rsMatrix')].map(e=>e.scrollLeft);
+ history.replaceState(null,'',scopedHref(routeState().path,params));render();
+ scrollTo(0,y);if(changes.sesi)[...main.querySelectorAll('[data-rs-scroll],.rsMatrix')].forEach((e,i)=>e.scrollLeft=boxes[i]||0);
+}
+function bindResult(){
+ main.querySelectorAll('[data-rs-scroll]').forEach(e=>{const b=e.querySelector('[data-rs-band]');if(b)e.scrollLeft=+b.getAttribute('x')-e.clientWidth/2});
+ main.querySelectorAll('.rsMatrix').forEach(e=>{const b=e.querySelector('thead .on');if(b)e.scrollLeft=b.offsetLeft-e.clientWidth/2});
+ main.querySelectorAll('[data-rs-set]').forEach(b=>b.onclick=()=>{rsSet({[b.dataset.rsSet]:b.dataset.rv});main.querySelector(`[data-rs-set="${b.dataset.rsSet}"][data-rv="${b.dataset.rv}"]`)?.focus({preventScroll:true})});
+ main.querySelectorAll('[data-rs-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.rsJump).scrollIntoView({block:'start',behavior:'smooth'}));
+ main.querySelectorAll('[data-rs-pick]').forEach(e=>{const go=()=>rsSet({sesi:e.dataset.rsPick});e.onclick=go;if(e.tagName==='circle')e.onkeydown=k=>{if(['Enter',' '].includes(k.key)){k.preventDefault();go()}}});
+}
+/* ---------- M12 · Setting relai per sesi ----------
+   Setting dibaca di relai untuk sesi ini. Setting sesi lama dan dokumen disetujui hanya pembanding baca. */
+const rlRatio=text=>{const m=String(text??'').trim().match(/^(\d+(?:[.,]\d+)?)\s*[/:]\s*(\d+(?:[.,]\d+)?)$/),n=m&&sdQuantity(m[1])/sdQuantity(m[2]);return n>0&&Number.isFinite(n)?n:null};
+/* Nilai sekunder; null bila basis primer tanpa rasio yang cukup. */
+function rlSec(pv,k){
+ const v=sdQuantity(pv?.[k]||'');
+ if(!(v>0))return null;
+ if(pv.basis!=='Primer')return v;
+ const ct=rlRatio(pv.ct),vt=rlRatio(pv.vt);
+ return k==='z1'?ct&&vt?v*ct/vt:null:ct?v/ct:null;
+}
+const RL_FN={
+ dif:{shared:['Minimum pickup','Slope 1'],pickup:['Minimum pickup'],slope:['Slope 1']},
+ dist:{shared:['Reach zona 1'],z1:['Reach zona 1'],sudut:['Reach zona 1'],vt:['Reach zona 1']},
+ oc:{shared:['Pickup fasa','Waktu kerja fasa','Waktu kerja ground','High set'],iset:['Pickup fasa','Waktu kerja fasa'],kurva:['Waktu kerja fasa'],tms:['Waktu kerja fasa'],isetN:['Waktu kerja ground'],kurvaN:['Waktu kerja ground'],tmsN:['Waktu kerja ground'],hs:['High set'],imax:['Waktu kerja fasa','Waktu kerja ground']},
+ def:{shared:['Pickup DEF'],iset:['Pickup DEF']}
+};
+const RL_SHARED=['grup','basis','ct'];
+function rlReview(profile,before,after){
+ const changes=PREP[profile].before.filter(f=>(RL_SHARED.includes(f.k)||RL_FN[profile][f.k])&&String(before[f.k]??'')!==String(after[f.k]??''));
+ const fns=[...new Set(changes.flatMap(f=>RL_SHARED.includes(f.k)?RL_FN[profile].shared:RL_FN[profile][f.k]))];
+ return changes.length?{at:new Date().toISOString(),fns,changes:changes.map(f=>`${f.l}: ${before[f.k]||'kosong'} → ${after[f.k]||'kosong'}`)}:null;
+}
+const prepReviewed=key=>prepSet(key,p=>{if(!p.review)return 'Tidak ada evaluasi yang perlu diperiksa.';p.log.push(auditEntry('Evaluasi diperiksa ulang',p.review.fns.join(', ')));p.review=null});
+/* Pembanding baca: setting pada sesi terverifikasi terakhir dan dokumen disetujui. */
+function rlCompare(key,profile,pv){
+ const aid=key.startsWith('aset:')?key.slice(5).split('@')[0]:'',a=assetRows.find(x=>x.id===aid),last=a&&latestVerified(a.id,fnKeyOf(a)),old=last?.pv;
+ return `<details class="rlRef"><summary>Pembanding setting</summary><table class="sdTable" aria-label="Pembanding setting"><thead><tr><th>Setting</th><th>Sesi terverifikasi terakhir</th><th>Dokumen disetujui</th></tr></thead><tbody>${PREP[profile].before.filter(f=>RL_SHARED.includes(f.k)||RL_FN[profile][f.k]).map(f=>`<tr><td>${f.l}</td><td data-label="Sesi terakhir">${old?.[f.k]?safe(old[f.k])+(f.u?' '+f.u:''):'<span class="dim">Belum tercatat</span>'}</td><td data-label="Disetujui"><span class="dim">Belum tersedia</span></td></tr>`).join('')}</tbody></table>
+ <p class="tplHint">${last?safe(last.sid)+' · '+fmtD(last.date)+'. ':''}Kesesuaian terhadap dokumen disetujui: Not Assessed.</p></details>`;
+}
+const RL_BASIS=pv=>pv?.basis==='Primer'?'Rasio CT/VT belum lengkap untuk konversi primer':'Setting belum dibaca';
+const rlDerive=(k,l,u)=>(p,s)=>{const set=rlSec(s.pv,k);return [{k:'set',l,u,v:set},{k:'dev',l:'Deviasi terhadap setting',u:'%',sign:true,v:set&&p.first!=null?100*(p.first-set)/set:null}]};
+const rlAssess=(k,x,s)=>k==='dev'&&x.first!=null?RS_NA(x.set==null?RL_BASIS(s?.pv):'Toleransi resmi belum tersedia'):null;
+Object.assign(RS,{
+ DIF:{rule:'Deviasi dihitung terhadap setting yang dibaca pada sesi ini. Titik slope belum diuji pada formulir ini, sehingga karakteristik slope Not Assessed.',derive:rlDerive('pickup','Setting pickup','A sekunder'),assess:rlAssess},
+ DIST:{rule:'Deviasi reach dihitung terhadap setting zona 1 yang dibaca pada sesi ini.',derive:rlDerive('z1','Setting reach Z1','Ω sekunder'),assess:rlAssess},
+ OC:{rule:'Deviasi dihitung terhadap setting yang dibaca pada sesi ini.',derive:rlDerive('iset','Setting Iset','A sekunder'),assess:rlAssess}
+});
+/* ---------- M12.3 · Waktu kerja OCR dan ground ----------
+   Titik kelipatan contoh dapat diubah; batas mengikuti arus maksimum alat yang dicatat. */
+const OC_PRESET=['1,5','2','3','4','5'],OC_REASON=['Arus uji tidak tersedia','Akses terbatas','Tidak termasuk lingkup WO'];
+const ocLoops=pv=>[...['R','S','T'].map(p=>({p,set:rlSec(pv,'iset'),curve:pv?.kurva,tms:sdQuantity(pv?.tms||'')})),...(sdQuantity(pv?.isetN||'')>0?[{p:'N',set:rlSec(pv,'isetN'),curve:pv.kurvaN,tms:sdQuantity(pv.tmsN||'')}]:[])];
+const ocMult=(v,i)=>{const n=sdQuantity(v['oc_m'+i]??OC_PRESET[i]);return n>1?n:null};
+function ocPoints(v,pv){
+ const max=sdQuantity(pv?.imax||'');
+ return ocLoops(pv).flatMap(L=>OC_PRESET.map((_,i)=>{
+   const key=`oc_t_${L.p}_${i}`,m=ocMult(v,i),I=m&&L.set?m*L.set:null,over=I!=null&&max>0&&I>max+1e-9,raw=String(v[key]??'').trim(),a=raw&&!over?sdQuantity(raw):null;
+   const e=m&&CURVES[L.curve]&&L.tms>0?tCurve(L.curve,m,L.tms):null,reason=over?'Di luar kemampuan alat':v[`oc_r_${L.p}_${i}`]||'';
+   return {key,p:L.p,i,m,I,e,a:a>0?a:null,bad:raw&&!over&&!(a>0),over,reason,dev:a>0&&e?100*(a-e)/e:null};
+ }));
+}
+const ocHigh=(v,pv)=>rlSec(pv,'hs')?['R','S','T'].map(p=>{const max=sdQuantity(pv.imax||''),set=rlSec(pv,'hs'),over=max>0&&set>max+1e-9,raw=String(v['oc_hp_'+p]??'').trim(),a=raw&&!over?sdQuantity(raw):null;return {key:'oc_hp_'+p,p,set,over,a:a>0?a:null,bad:raw&&!over&&!(a>0),reason:over?'Di luar kemampuan alat':v['oc_hr_'+p]||'',dev:a>0?100*(a-set)/set:null}}):[];
+const ocUsed=v=>Object.keys(v||{}).some(k=>k.startsWith('oc_'));
+function ocProblem(v,pv){
+ for(let i=0;i<OC_PRESET.length;i++)if(!ocMult(v,i))return `Kelipatan titik ${i+1} harus lebih dari 1.`;
+ for(const x of [...ocPoints(v,pv),...ocHigh(v,pv)]){
+   const name=x.m?`Fasa ${x.p} · ${rsNum(x.m,{})}×Iset`:`High set fasa ${x.p}`;
+   if(x.bad)return name+' harus angka lebih dari 0.';
+   if(x.a==null&&!x.reason)return name+' belum diisi atau diberi alasan.';
+ }
+ return '';
+}
+function ocForm(v,pv){
+ const points=ocPoints(v,pv),high=ocHigh(v,pv),why=(name,x)=>x.over?`<small>${x.reason}</small>`:`<select name="${name}" aria-label="Alasan tidak diuji ${x.p}">${selectOptions([['','Diuji'],...simpleOptions(OC_REASON)],v[name]||'')}</select>`;
+ return `<section class="ocForm" data-oc><h3>Waktu kerja OCR dan ground</h3><p class="tplHint">Kelipatan arus dapat diubah sesuai kebutuhan uji.</p><div class="ocMult">${OC_PRESET.map((m,i)=>`<label>Titik ${i+1} (×Iset)<input name="oc_m${i}" data-oc-mult inputmode="decimal" maxlength="6" value="${safe(v['oc_m'+i]??m)}"></label>`).join('')}</div>
+ ${ocLoops(pv).map(L=>`<fieldset><legend>${L.p==='N'?'Ground (N)':'Fasa '+L.p}</legend><div class="ocPts">${points.filter(x=>x.p===L.p).map(x=>`<div data-oc-point="${x.key}"><label><span data-oc-label>${x.m?rsNum(x.m,{})+'× · '+(x.I==null?'—':rsNum(x.I,{})+' A'):'—'}</span><input name="${x.key}" inputmode="decimal" maxlength="8" placeholder="detik" value="${safe(v[x.key]??'')}" ${x.over?'disabled':''}></label>${why(`oc_r_${x.p}_${x.i}`,x)}</div>`).join('')}</div></fieldset>`).join('')}
+ ${high.length?`<fieldset><legend>High set · pickup (A sekunder)</legend><div class="ocPts">${high.map(x=>`<div><label><span>Fasa ${x.p}</span><input name="${x.key}" inputmode="decimal" maxlength="8" value="${safe(v[x.key]??'')}" ${x.over?'disabled':''}></label>${why('oc_hr_'+x.p,x)}</div>`).join('')}</div></fieldset>`:''}</section>`;
+}
+/* Kurva dari setting sesi ini dan titik ukur; sumbu logaritmik. */
+function ocChart(v,pv){
+ const pts=ocPoints(v,pv).filter(x=>x.a!=null&&x.m),loops=ocLoops(pv).filter(L=>L.set&&L.tms>0&&CURVES[L.curve]);
+ if(!loops.length)return '';
+ const uniq=[...new Map(loops.map(L=>[L.curve+L.tms+(L.p==='N'),L])).values()],w=680,h=300,m={l:52,r:14,t:12,b:36},x1=Math.max(6,...pts.map(p=>p.m))*1.1,xs=Array.from({length:50},(_,i)=>1.2*(x1/1.2)**(i/49));
+ const ys=[...uniq.flatMap(L=>xs.map(x=>tCurve(L.curve,x,L.tms))),...pts.map(p=>p.a)].filter(y=>y>0),lo=Math.min(...ys)*.8,hi=Math.max(...ys)*1.2,lg=Math.log10;
+ const X=x=>m.l+lg(x/1.2)/lg(x1/1.2)*(w-m.l-m.r),Y=y=>m.t+(1-lg(y/lo)/lg(hi/lo))*(h-m.t-m.b),ticks=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100].filter(t=>t>=lo&&t<=hi);
+ return `<div class="gridScroll"><svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:520px;max-width:820px" role="img" aria-label="Kurva waktu kerja">${ticks.map(t=>`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e7e6e1"/><text x="${m.l-8}" y="${Y(t)+4}" font-size="11" text-anchor="end" fill="#64748b">${String(t).replace('.',',')} s</text>`).join('')}${[1.5,2,3,4,5,7,10,15,20].filter(t=>t<=x1).map(t=>`<text x="${X(t)}" y="${h-14}" font-size="11" text-anchor="middle" fill="#64748b">${String(t).replace('.',',')}×</text>`).join('')}
+ ${uniq.map(L=>`<path data-oc-curve="${L.p}" d="${xs.map((x,i)=>(i?'L':'M')+X(x).toFixed(1)+','+Y(tCurve(L.curve,x,L.tms)).toFixed(1)).join('')}" fill="none" stroke="${L.p==='N'?PC.N:'#0f6470'}" stroke-width="2" ${L.p==='N'?'stroke-dasharray="6 4"':''}/>`).join('')}
+ ${pts.map(p=>`<circle cx="${X(p.m)}" cy="${Y(p.a)}" r="4.5" fill="${PC[p.p]||PC.N}"><title>${p.p} · ${rsNum(p.m,{})}× · ${rsNum(p.a,{})} s</title></circle>`).join('')}</svg></div><div class="legend">${uniq.map(L=>`<span><i style="background:${L.p==='N'?PC.N:'#0f6470'}"></i>${L.p==='N'?'Ground':'Fasa'} · ${L.curve} TMS ${rsNum(L.tms,{})}</span>`).join('')}</div>`;
+}
+function ocResult(v,pv,{doc=false,chart=true}={}){
+ const pts=ocPoints(v,pv),high=ocHigh(v,pv),all=[...pts,...high],done=all.filter(x=>x.a!=null).length,skip=all.filter(x=>x.a==null&&x.reason).length,c={sign:true},cls=doc?'dt':'sdTable ocTable';
+ const st=x=>x.a!=null?rsNum(x.a,{}):x.reason?`<span class="dim">Tidak diuji · ${safe(x.reason)}</span>`:'<span class="dim">Belum diisi</span>';
+ return `<div data-oc-result><p><b>${done} dari ${all.length} titik terukur</b>${skip?` · ${skip} tidak diuji dengan alasan`:''}</p>${chart?ocChart(v,pv):''}
+ <table class="${cls}" aria-label="Waktu kerja"><thead><tr><th>Fasa</th><th class="n">Kelipatan</th><th class="n">Arus (A)</th><th class="n">Waktu kurva (s)</th><th class="n">Waktu ukur (s)</th><th class="n">Deviasi (%)</th></tr></thead><tbody>${pts.map(x=>`<tr data-oc-row="${x.key}"><td><b>${x.p}</b></td>${[['Kelipatan',x.m?rsNum(x.m,{})+'×':'—'],['Arus (A)',rsNum(x.I,{})||'—'],['Waktu kurva (s)',rsNum(x.e,{})||'—'],['Waktu ukur (s)',st(x)],['Deviasi (%)',rsNum(x.dev,c)||'—']].map(([l,t])=>`<td class="n" data-label="${l}">${t}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ ${high.length?`<table class="${cls}" aria-label="High set"><thead><tr><th>High set</th><th class="n">Setting (A)</th><th class="n">Pickup ukur (A)</th><th class="n">Deviasi (%)</th></tr></thead><tbody>${high.map(x=>`<tr><td><b>${x.p}</b></td><td class="n" data-label="Setting (A)">${rsNum(x.set,{})}</td><td class="n" data-label="Pickup ukur (A)">${st(x)}</td><td class="n" data-label="Deviasi (%)">${rsNum(x.dev,c)||'—'}</td></tr>`).join('')}</tbody></table>`:''}
+ <p class="tplHint">Penilaian deviasi: Not Assessed. Toleransi resmi belum tersedia.</p></div>`;
+}
+const srOcRows=x=>{const pv=x.prep[0]&&srPrepOf(x,x.prep[0][0]).v;return pv&&ocUsed(x.values)?[...ocPoints(x.values,pv).map(y=>[y.p,`Waktu kerja ${rsNum(y.m,{})}×Iset`,y,'s']),...ocHigh(x.values,pv).map(y=>[y.p,'Pickup high set',y,'A'])].map(([p,l,y,u])=>[p,l,y.a!=null?rsNum(y.a,{}):y.reason?'Tidak diuji · '+safe(y.reason):'Belum diisi',u,y.key]):[]};
+/* ---------- M11.3 · Laporan dari sesi terpilih ---------- */
+function rsSections(a,s,n){
+ const code=a.code,def=rsDef(code),rows=s.points.map(p=>rsRow(p,s,code)),cols=rsCols(s,code),prev=previousComparable(s);
+ const gaps=rows.flatMap(x=>cols.filter(c=>['first','second'].includes(c.k)&&x[c.k]==null).map(c=>`Fasa ${x.phase} · ${c.l}: ${rsGap(s,x.phase).toLowerCase()}`)).concat(s.live&&code==='OC'&&ocUsed(s.values)?[...ocPoints(s.values,s.pv),...ocHigh(s.values,s.pv)].filter(x=>x.a==null).map(x=>`Fasa ${x.p} · ${x.m?rsNum(x.m,{})+'×Iset':'high set'}: ${safe(x.reason||'belum diisi').toLowerCase()}`):[]);
+ const out=rows.flatMap(x=>cols.map(c=>[c,def.assess(c.k,x,s)]).filter(([,r])=>r&&['warn','bad'].includes(r.cls)).map(([c,r])=>`Fasa ${x.phase} · ${c.l} ${rsNum(x[c.k],c)} ${c.u}: ${r.text.toLowerCase()}`));
+ const iss=fleetIssues({...a,latest:{...a.latest,iset:s.iset??a.latest.iset}},s.points,prev.s).map(i=>`${i.type} · ${safe(i.label)} (ambang simulasi)`);
+ const ul=(list,empty)=>list.length?`<ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${empty}</p>`,H=t=>`<h3 class="ds"><span>${n++}</span>${t}</h3>`;
+ return `${H('Evaluasi')}${rsTable(s,code,{doc:true})}<p class="tplHint">${def.rule}</p>${s.live&&code==='OC'&&ocUsed(s.values)?H('Waktu kerja OCR dan ground')+ocResult(s.values,s.pv,{doc:true}):''}${H('Pengecualian')}${ul(gaps,'Seluruh titik terisi.')}${H('Temuan')}${ul([...out,...iss],'Tidak ada temuan dari sesi ini.')}<p class="tplHint">Pembanding: ${prev.s?safe(prev.s.sid):safe(prev.why)}</p>`;
+}
+function rsReport(aid,sid){
+ const a=assetRows.find(x=>x.id===aid&&x.latest),s=a&&sessionsOf(a.id,fnKeyOf(a)).find(x=>x.sid===sid);
+ if(!s)return guardPage('session','Laporan sesi tidak ditemukan','Pilih sesi dari halaman hasil uji aset.',[['Register aset','#/ahi']]);
+ if(s.live)return srReport(s.sid);
+ return page('Laptek · '+s.sid,[['Laporan','#/laporan'],[s.sid]],`<a class="btn s backLink" href="${safe(rsHref(a.id,s.sid))}">Kembali ke hasil uji</a>
+ <div class="a4" data-sr-report><header class="dh"><div><b>PT PLN (PERSERO)</b><br>${safe(a.ultg)} · ${safe(a.gi)}</div><div class="dmeta"><table><tr><td>Sesi</td><td>${safe(s.sid)}</td></tr><tr><td>Status</td><td>${STATUS_LBL[s.status]}</td></tr><tr><td>Klasifikasi</td><td>Data sintetis</td></tr></table></div></header>
+ <h1 class="dtitle">LAPORAN TEKNIS<br><small>${safe(a.method[0])} · ${safe(s.def)}</small></h1>
+ <h3 class="ds"><span>1</span>Identitas dan kondisi</h3>${kv([['Aset',safe(a.fn)+' · '+safe(a.tid)],['Lokasi',[a.ultg,a.gi,a.bay].map(safe).join(' · ')],['Tanggal ukur',fmtD(s.date)],['Kondisi uji',safe(s.cond)],['Referensi bukti',s.evidence]])}
+ ${rsSections(a,s,2)}<footer class="df">Dihasilkan dari sesi ${safe(s.sid)}. Data sintetis, bukan dokumen resmi.</footer></div>`,RS_PRINT);
+}
+const RS_PRINT='<button class="btn p" data-print><i class="ri-printer-line"></i> Cetak / Simpan PDF</button>';
 const versionTabs={isi:['Isi'],perubahan:['Riwayat & perubahan',versionHistory],aktivasi:['Aktivasi',versionActivation],penggunaan:['WO & sesi',versionUsage]};
 function bindVersion(){
  const [,section,kind,id]=routeState().path.slice(2).split('/');
@@ -5420,15 +6368,17 @@ function blockEvalHtml(block,i,ctx){const E=blockEval(block,i,ctx);const C={ok:0
  return `<div class="bev"><b>Evaluator ${E.id}</b> · ${E.ref}<div class="dim">${C.ok} sesuai · ${C.bad} di luar kriteria · ${C.inv} tidak valid · ${C.na} Not Assessed · ${C.nt} kosong (null ≠ 0)${E.calc?' · '+E.calc:''}</div>
  ${shown.length?`<div style="overflow:auto"><table><tr><th>Titik</th><th class="n">Teramati</th><th class="n">Expected</th><th class="n">Deviasi</th><th>Hasil</th></tr>${shown.map(x=>`<tr class="${x.st==='bad'||x.st==='inv'?'exc':''}"><td>${safe(x.r)} · ${safe(x.c)}</td><td class="n">${isNaN(x.a)?'—':x.a}</td><td class="n">${x.e?fx(x.e):'—'}</td><td class="n">${x.dev!=null?(x.dev>=0?'+':'')+fx(x.dev,1)+'%':'—'}</td><td>${st(x)}</td></tr>`).join('')}</table></div>`:''}
  <table style="margin-top:6px"><tr><th>Keluaran blok</th><th>Nilai</th></tr><tr><td>Pemetaan ke parameter kondisi</td><td>${E.map} → <b>${verdict}</b></td></tr><tr><td>Evidence untuk AHI</td><td>${ctx.run?'Not Assessed':E.ahi}</td></tr></table></div>`}
+const prepRunIdentity=ctx=>{const a=assetRows.find(x=>x.id===ctx.aid);return a?[a.tid,a.merk,a.tipe,'SN '+a.sn].join(' · '):ctx.aid};
 function blockPreview(block,i,ctx){
  const attr=ctx.run?'data-run-field':'data-preview';
  const field=(key,unit=block.unit)=>`<input class="in" type="${unit==='text'?'text':'number'}" step="any" aria-label="${safe(block.label)} ${key}" ${attr}="${i}-${key}" value="${safe(ctx.values[i+'-'+key])}"> ${unit==='text'?'':safe(unit)}`;
  if(block.spec){
-   const b=block.spec;
-   return `<p>${safe(b.apply)} · ${safe(b.eval)} · ${safe(b.viz)} (spesifikasi saja)</p>
-   <div class="flt">${b.cond.map((label,n)=>`<label>${safe(label)} <input class="in" ${attr}="${i}-meta${n}" value="${safe(ctx.values[i+'-meta'+n])}"></label>`).join('')}</div>
+   const b=block.spec,profile=ctx.rid?prepBlockKey(block):'',key=`run:${ctx.rid}:${i}`,run=profile&&prepRunIdentity(ctx),meta=!profile||b.cond.some((_,n)=>ctx.values[i+'-meta'+n]);
+   const rowOff=r=>profile&&prepOpen(key)&&!prepPhase(key,profile,r);
+   return `<div data-prep-scope>${profile?ctx.saved?prepHtml(key,profile,run,{readonly:true}):prepHtml(key,profile,run)+prepDuringHtml(key,profile):''}<fieldset class="prepSet" ${profile&&!prepOpen(key)?'disabled':''}><p>${safe(b.apply)} · ${safe(b.eval)} · ${safe(b.viz)} (spesifikasi saja)</p>
+   <div class="flt" ${meta?'':'hidden'}>${b.cond.map((label,n)=>`<label>${safe(label)} <input class="in" ${attr}="${i}-meta${n}" value="${safe(ctx.values[i+'-meta'+n])}"></label>`).join('')}</div>
    <div style="overflow:auto"><table><tr><th>Titik uji</th>${b.cols.map(c=>`<th>${safe(c)}</th>`).join('')}</tr>
-   ${b.rows.map((r,n)=>`<tr><th>${safe(r)}${b.eval.startsWith('ocr')?`<br><select class="in" ${attr}="${i}-curve${n}" aria-label="Kurva ${safe(r)}">${Object.keys(CURVES).map(k=>`<option ${(ctx.values[i+'-curve'+n]||'SI')===k?'selected':''}>${k}</option>`).join('')}</select>`:''}</th>${b.cols.map((c,m)=>`<td>${m===b.historyColumn?'Belum tersedia':field(n+'_'+m,cellType(b,n,m))}</td>`).join('')}</tr>`).join('')}</table></div><div id="bev${i}">${blockEvalHtml(block,i,ctx)}</div>`;
+   ${b.rows.map((r,n)=>`<tr><th>${safe(r)}${b.eval.startsWith('ocr')?`<br><select class="in" ${attr}="${i}-curve${n}" aria-label="Kurva ${safe(r)}">${Object.keys(CURVES).map(k=>`<option ${(ctx.values[i+'-curve'+n]||'SI')===k?'selected':''}>${k}</option>`).join('')}</select>`:''}</th>${b.cols.map((c,m)=>`<td>${m===b.historyColumn?'Belum tersedia':rowOff(r)?'<span class="dim">Tidak diuji</span>':field(n+'_'+m,cellType(b,n,m)).replace('<input ',profile?`<input data-phase="${safe(r)}" `:'<input ')}</td>`).join('')}</tr>`).join('')}</table></div><div id="bev${i}">${blockEvalHtml(block,i,ctx)}</div></fieldset></div>`;
  }
  switch(block.kind){
  case 'choice':return `<select class="in" ${attr}="${i}-choice"><option value="">Pilih hasil</option>${['Sesuai','Tidak sesuai'].map(v=>`<option ${ctx.values[i+'-choice']===v?'selected':''}>${v}</option>`).join('')}</select>`;
@@ -5576,6 +6526,11 @@ function bindReview(key,sub){
  bindApplicability();
  bindSD();
  bindPlan();
+ bindActual();
+ bindWork();
+ bindPrep();
+ bindSubmit();
+ bindResult();
  shell();
  const add=main.querySelector('[data-add-note]');
  if(add)add.onclick=async()=>{
