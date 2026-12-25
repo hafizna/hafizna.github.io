@@ -312,7 +312,6 @@ main .banner a{color:#0d535d}
 .plannerKpis .eng-k b{font-size:22px;line-height:1.1}
 .plannerKpis .eng-k small{white-space:normal;overflow:visible}
 .plannerKpis a:focus-visible,.scheduleChart :is(a,summary,[tabindex]):focus-visible{outline:2px solid #0e5f6a;outline-offset:2px}
-.plannerActionTitle{margin:16px 0 8px;font-size:16px}
 .scheduleChart{margin:0}
 .scheduleChart figcaption b{font-size:15px}
 .scheduleChart figcaption p,.chartAxisCaption{margin:4px 0 10px;color:#42566d;font-size:13px}
@@ -639,7 +638,6 @@ main .seg a:not([aria-current]){color:var(--mut)}
 .eng-sum .eng-k.bad b{color:#c0342b}.eng-sum .eng-k.warn b{color:#a85d05}
 .eng-sum .eng-k.bad{border-top:3px solid #dc5b50;padding-top:12px}.eng-sum .eng-k.warn{border-top:3px solid #eaa43a;padding-top:12px}
 .plannerKpis,.eng-sum:has(>:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}
-.plannerActionTitle{font-size:15px;margin:4px 0 10px}
 .seg,.desk .deskSwitch,.deskSwitch{background:#e9eef5;border-radius:8px}
 .seg button,.seg a,.desk .deskSwitch button{font-weight:500;font-size:13px;color:var(--mut)}
 main .seg button[aria-pressed=true],main .seg a[aria-current],.desk .deskSwitch button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px #0f284622}
@@ -763,6 +761,10 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cb
 @media(max-width:720px){.panel .rsSingle [data-rs-k=nilai],.sdTable td.evWide{grid-column:1/-1}.ocForm .ocPts,.ocForm .ocMult{grid-template-columns:1fr 1fr!important}.rsWide{display:none!important}.rsTools .segwrap{width:100%}}[data-trace-session]{max-width:100%}.ocForm{margin-top:16px}.ocForm h3{margin:0 0 4px;font-size:15px}.ocForm fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0 0;min-width:0}.ocForm legend{font-weight:600}.ocForm .ocPts,.ocForm .ocMult{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.ocForm label{display:block;font-size:13px}.ocForm :is(input,select){width:100%;min-width:0;margin-top:4px;min-height:38px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit}.ocForm :is(input,select):disabled{background:#f3f2ee}.ocForm select{color:var(--mut);font-size:12.5px}.rlRef{margin:8px 0}.srNote{display:block}.srNote textarea{display:block;width:100%;margin-top:4px}[data-sr-param] .mlink{display:inline;min-height:0;border:0;background:none;padding:4px 0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}@media(max-width:720px){[data-sr-param] td[data-label=Review]{grid-column:1/-1}[data-sr-row] td{white-space:normal!important;overflow-wrap:anywhere}[data-sr-row] td[data-label=Status]{grid-column:span 2}}.prepGate .mlink{display:inline;min-height:0;border:0;background:none;padding:4px 0;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}.prepSet .flt[hidden]{display:none}.prepSet{border:0;padding:0;margin:0;min-width:0}.prepSet:disabled{opacity:.55}
 @media(max-width:720px){.prep :is(.btn,input:not([type=checkbox]),select){min-height:44px}.prepPhase label,.prepCheck{min-height:44px}}
 /* M10.1 dari WO ke aset */
+:is([data-wf-reply],[data-rl-change]) label[hidden]{display:none}[data-rl-list]{margin:6px 0;padding-left:18px}.dashScope .dflt{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 4px}.dashScope .dflt label{font-size:0;flex:0 1 auto;min-width:0}.dashScope .dflt select{font-size:13px;margin:0;width:auto;max-width:210px;min-height:36px}.dashScope .kdef{background:none;border:0;padding:0;margin:0 0 14px;font-size:12.5px;color:var(--mut)}@media(max-width:720px){.dashScope .dflt{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.dashScope .dflt>label,.dashScope .dflt>.btn{flex:0 0 auto;width:auto;height:36px}}.healthrow span,.healthrow b{color:var(--ink)}a.healthrow{text-decoration:none}a.healthrow:hover span{text-decoration:underline}
+.dashList{list-style:none;margin:0;padding:0}.dashList li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.dashList li:first-child{border-top:0;padding-top:0}.dashList li>div{min-width:0}.dashList b,.dashList small{overflow-wrap:anywhere}.dashList small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.dashList .btn{flex:none}.dashWhy{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.dashTop{border-left:4px solid var(--blue)}.dashEyebrow{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mut)}.dashMore{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 16px;font-size:13px}.dashMore a{color:var(--mut);text-decoration:none}.dashMore a:hover{text-decoration:underline}.dashMore b{color:var(--ink)}.dashMore small{margin-left:5px}.dashBy{margin-bottom:12px}.waCrews{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.waCrews a{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 14px;color:var(--ink);text-decoration:none;min-height:44px}.waCrews a[aria-current]{border-color:var(--blue);box-shadow:inset 0 -3px var(--blue)}.waCrews small{display:block;color:var(--mut);font-size:12.5px}.waCrewHead{font-size:16px;margin:18px 0 10px}@media(min-width:901px){.jdTable :is(th,td){padding-left:6px;padding-right:6px}.jdTable [data-wf-cell] .b{white-space:normal}.jdTable td:last-child .btn{display:flex;width:max-content;margin:2px 0}}.wfFlow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.wfFlow li{display:flex;gap:10px;color:var(--mut)}.wfFlow b,.wfFlow small{display:block}.wfFlow small{font-size:12.5px;margin-top:2px}.wfDot{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:700}.wfFlow .done .wfDot{background:#dcfce7;color:#166534}.wfFlow :is(.done,.cur) b{color:var(--ink,#1f2937)}.wfFlow .cur .wfDot{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:900px){.wfFlow{grid-template-columns:1fr}}@media(max-width:720px){:is([data-wf-submit],[data-wf-decide],[data-wf-move],[data-wf-reply]) :is(select,input,.btn){min-height:44px}}
 .waHead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.waHead small,.waCard small{display:block;color:var(--mut);font-size:12.5px}.waLevel{background:var(--blue);color:#fff;font-weight:700;border-radius:8px;padding:8px 12px;font-size:18px}.waLevel.s{font-size:12px;padding:2px 7px;border-radius:6px}
 .waCount{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 14px;font-size:13.5px}.waCount span{color:var(--mut)}
 .waCard header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.waCard h2{font-size:16px;margin:0}.waFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:0 0 14px}.waFacts dt{color:var(--mut);font-size:12.5px}.waFacts dd{margin:2px 0 0;font-size:13.5px;overflow-wrap:anywhere}
@@ -921,7 +923,7 @@ function sparkHist(ph=focusPh()){ // bukan tren kontinu: perbandingan sesi diskr
 
 /* ======================= SHELL & ROUTER ======================= */
 const NAV=[['#/','ri-bar-chart-box-line','Dashboard'],['#/master','ri-database-2-line','Master Data & Parameter Inspeksi'],['#/jadwal','ri-calendar-line','Perencanaan & Jadwal Inspeksi'],['#/pelaksanaan','ri-scan-2-line','Pelaksanaan Inspeksi'],['#/il12','ri-eye-line','Inspeksi IL1/IL2 GI'],['#/mobile','ri-smartphone-line','Mockup Mobile'],['#/verifikasi','ri-checkbox-circle-line','Verifikasi'],['#/eam','ri-node-tree','EAM Drill-down Portofolio'],['#/eng','ri-flask-line','Engineering · Fungsi Setara'],['#/ahi','ri-heart-pulse-line','Monitoring AHI & Kualitas Data'],['#/peta','ri-map-2-line','Konteks bay & aset'],['#/hasil','ri-line-chart-line','Detail Hasil Inspeksi (Engineering)'],['#/penghantar','ri-git-commit-line','Hasil IL3 Bay Penghantar'],['#/hv','ri-flashlight-fill','Hasil IL3 HV Apparatus'],['#/temuan','ri-flag-line','Temuan & Tindak Lanjut'],['#/gangguan','ri-flashlight-line','Event Gangguan & Pre-energize'],['#/laporan','ri-file-list-3-line','Monitoring & Laporan'],['#/ffe','ri-lightbulb-flash-line','FFE — Knowledge Gangguan & Temuan'],['#/skenario','ri-route-line','End-to-End Scenario'],['#/arsitektur','ri-share-line','Peta Halaman & Integrasi']];
-const ROLES={lap:['Petugas lapangan',['#/','#/jadwal','#/pelaksanaan','#/il12','#/mobile','#/temuan','#/gangguan','#/skenario']],eng:['Verifikator / Engineer',['#/','#/eng','#/eam','#/verifikasi','#/il12','#/ahi','#/hasil','#/penghantar','#/hv','#/temuan','#/gangguan','#/ffe','#/peta','#/laporan','#/skenario']],eam:['Enterprise Asset Management',['#/','#/eam','#/eng','#/ahi','#/jadwal','#/verifikasi','#/hv','#/penghantar','#/hasil','#/temuan','#/laporan','#/ffe','#/peta']],man:['Manajer',['#/','#/ahi','#/temuan','#/laporan','#/ffe','#/skenario']],pln:['Perencana inspeksi',['#/','#/jadwal','#/ahi','#/gangguan','#/master','#/laporan','#/skenario']],all:['Semua menu',null]};
+const ROLES={lap:['Petugas lapangan',['#/','#/jadwal','#/pelaksanaan','#/il12','#/mobile','#/temuan','#/gangguan','#/skenario']],eng:['Verifikator / Engineer',['#/','#/eng','#/eam','#/verifikasi','#/il12','#/ahi','#/hasil','#/penghantar','#/hv','#/temuan','#/gangguan','#/ffe','#/peta','#/laporan','#/skenario']],eam:['Enterprise Asset Management',['#/','#/eam','#/eng','#/ahi','#/jadwal','#/verifikasi','#/hv','#/penghantar','#/hasil','#/temuan','#/laporan','#/ffe','#/peta']],man:['Manajer',['#/','#/jadwal','#/ahi','#/temuan','#/laporan','#/ffe','#/skenario']],pln:['Perencana inspeksi',['#/','#/jadwal','#/ahi','#/gangguan','#/master','#/laporan','#/skenario']],all:['Semua menu',null]};
 let role=localStorage.getItem('pi-role')||'eng';if(localStorage.getItem('pi-notes')==='1')document.body.classList.add('notes');
 
 /* ===== M8.1 · grup menu, perspektif, unit simulasi, resolusi identitas dan guard lokal ===== */
@@ -961,7 +963,7 @@ const workUnit=work=>SCHED.find(x=>x.wo===work.wo&&x.gi===work.gi)?.unit;
 const fieldRoleReason=()=>SUBMIT_ROLES.includes(role)?'':`Peran ${roleName(role)} tidak berwenang mengubah hasil lapangan.`;
 const fieldUnitReason=unit=>userUnit===unit?'':'Pekerjaan ini di luar unit pengguna simulasi.';
 const ocrFieldReason=()=>submitReasons()[0]||(locked()?'Hasil sudah terverifikasi.':session.missing?'Aset tidak ada.':'');
-const mobileBlockReason=()=>fieldRoleReason()||fieldUnitReason(workUnit(MWO.find(w=>w.blk===mBlk)));
+const mobileBlockReason=()=>fieldRoleReason()||fieldUnitReason(workUnit(MWO.find(w=>w.blk===mBlk)))||wfHold(SCHED.find(x=>x.wo===MWO.find(w=>w.blk===mBlk)?.wo));
 const baWriteReason=()=>!DECIDER_ROLES.includes(role)?'Peran ini tidak berwenang mengubah BA.':fieldUnitReason(REVIEW_FIX['INS-DEMO-0142'].unit)||(locked()?'':'Verifikasi hasil sebelum mengubah BA.');
 const READ_ONLY_GROUPS=[
  ['[data-in],[data-high],[data-skip],[data-mi],[data-mnt],[data-mv],[data-field-note],[data-function],[data-obstacle],#tol,#uploadPhoto,#saveMismatch,[data-msync]',ocrFieldReason],
@@ -1133,10 +1135,6 @@ function dashFilter(){
  ${sel('bay','Bay',bays.map(id=>[id,id===noBay?'Bay belum tercatat':id]),'Semua bay')}
  <button type="button" class="btn s" data-df-reset>Reset cakupan</button></div>
  <p class="kdef" data-schedule-scope>Unit hitung: jadwal · acuan: ${TODAY} · ${scheduleRows(scope).length} jadwal dalam cakupan. Periode mengikuti tanggal rencana.</p>`;
-}
-function scheduleTotals(showOverdue=true){
- return `<div class="eng-sum" aria-label="Status realisasi">${ktile('plan')}${ktile('real','Realisasi s.d. acuan: '+realRate())}${showOverdue?ktile('over','',kc('over')?'bad':''):''}${ktile('pending')}</div>
- <p class="kdef">Konflik dan kondisional adalah atribut yang dapat muncul pada jadwal yang sama.</p>`;
 }
 function realRate(rows=scheduleRows()){
  const due=rows.filter(x=>x.due<=TODAY);
@@ -1513,8 +1511,8 @@ function bindDesk(){
      const focus=main.querySelector('.picked button')?.dataset.focusAsset;
      if(focus)deskState.focus=focus;
      deskState.filter='all';saveDesk();
-     if(location.hash.startsWith('#/dashboard/'))location.hash='/dashboard/'+data.view;
-     else{setPersp(data.view);render()}
+     setPersp(data.view);if(location.hash.startsWith('#/dashboard/'))location.hash='/dashboard/'+data.view;
+     else render()
      return;
    }
    if(data.metric)deskChange(['registered','unmapped'].includes(data.metric)
@@ -1547,34 +1545,93 @@ function bindDesk(){
  };
 }
 
-R['/']=()=>{const ex=exc().length;const L=ROLES[role][0];const c=coverage();
- const MAN=`<div class="eng-sum">${ktile('soon','',kc('soon')?'warn':'')}<a class="eng-k" href="#/ahi"><span>Aset terdaftar</span><b>${register.length}</b><small>${register.filter(a=>a.ahi).length} dengan AHI · ${register.filter(a=>!a.ahi).length} Not Assessed</small></a><a class="eng-k" href="#/ahi"><span>Kualitas data rata-rata</span><b>${Math.round(register.reduce((s,a)=>s+a.dq,0)/register.length)}%</b><small>Completeness · validity · timeliness</small></a><a class="eng-k ${ex?'bad':''}" href="#/temuan"><span>Temuan terbuka</span><b>${(ex?1:0)+1}</b><small>Deviasi OCR HV: ${ex}</small></a>${ktile('verif')}</div>
- ${P('Perencanaan vs realisasi',scheduleChart())}${P('Beban kerja per unit',workload())}${population()}`;
- const PLN=`<h2 class="plannerActionTitle">Prioritas tindak lanjut</h2>
- <div class="eng-sum plannerKpis" aria-label="Prioritas tindak lanjut">
- ${ktile('over','Tentukan jadwal ulang atau tindak lanjut.',kc('over')?'bad':'')}
- ${ktile('conflict','Tinjau bentrok jadwal dan sumber daya.',kc('conflict')?'bad':'')}
- ${ktile('resched','Periksa kebutuhan jadwal ulang.',kc('resched')?'warn':'')}
- ${ktile('soon','Siapkan pekerjaan 30 hari ke depan.',kc('soon')?'warn':'')}
- ${ktile('unissued','Periksa kesiapan penerbitan WO.',kc('unissued')?'warn':'')}
- ${ktile('outage','Koordinasikan kebutuhan padam.')}
- ${ktile('verif','Telusuri hasil yang menunggu review.')}
- ${ktile('cond','Tinjau pekerjaan dari event atau kondisi.')}</div>
- ${scheduleTotals(false)}${P('Perencanaan vs realisasi',scheduleChart())}
- <div class="g g73">${P('Kebutuhan 60 hari ke depan',listRows(scheduleRows().filter(x=>scheduleOutcome(x)==='pending'&&x.due<=addD(TODAY,60)).sort((a,b)=>a.due<b.due?-1:1)))}${P('Perlu tindakan perencana',`<ul class="todo">${scheduleRows().filter(x=>x.conflict).map(x=>`<li><span class="b bad">Konflik</span> ${x.id} · ${x.asset} · ${x.gi} — bentrok jendela padam JALUR</li>`).join('')}${scheduleRows().filter(x=>x.resched).slice(0,4).map(x=>`<li><span class="b warn">Jadwal ulang</span> ${x.id} · ${x.asset} · rencana ${x.due}</li>`).join('')}</ul><a class="btn s" href="${safe(scheduleHref('#/jadwal'))}">Buka jadwal</a>`)}</div>`;
- const ENG=inspectionMonitoring();
- const LAP=`<div class="eng-sum"><a class="eng-k warn" href="#/mobile"><span>Tugas hari ini</span><b>2</b><small>WO-PI-DEMO-0142 · WO-PI-DEMO-0157</small></a>${ktile('soon','Penugasan mendatang')}<a class="eng-k ${session.status==='Draf'?'warn':''}" href="#/pelaksanaan"><span>Draf inspeksi</span><b>${session.status==='Draf'?1:0}</b><small>Tersimpan lokal</small></a><a class="eng-k ${session.status==='Dikembalikan'?'bad':''}" href="#/pelaksanaan"><span>Dikembalikan</span><b>${session.status==='Dikembalikan'?1:0}</b><small>Perlu koreksi</small></a><a class="eng-k ${mSyncSt==='fail'?'bad':''}" href="#/mobile"><span>Menunggu sinkron</span><b>${mSyncSt==='ok'?0:1}</b><small>Status: ${mSyncSt}</small></a><a class="eng-k ${session.photos.length?'':'warn'}" href="#/mobile"><span>Bukti belum lengkap</span><b>${session.photos.length?0:1}</b><small>${session.photos.length} foto pada sesi</small></a><a class="eng-k" href="#/hasil"><span>Kendala inspeksi</span><b>${session.obstacle?1:0}</b><small>${safe(session.obstacle)||'Tidak ada'}</small></a></div>
- ${P('Penugasan',listRows(scheduleRows().filter(x=>x.unit==='ULTG CAKRAWALA'&&scheduleOutcome(x)!=='real'&&x.due>=addD(TODAY,-30)).sort((a,b)=>a.due<b.due?-1:1).slice(0,8)))}`;
- if(role==='eng'||role==='eam')return analysisDashboard(ENG);
- const body={man:MAN,pln:PLN,eng:ENG,lap:LAP}[role]||MAN+ENG;
- return page('Dashboard',[['Transmisi'],[L]],dashFilter()+(role==='pln'?'':scheduleTotals())+(['lap','all'].includes(role)?statusLine('dashboard'):'')+body,'<a class="btn" href="#/skenario">End-to-End Scenario →</a>')};
-function inspectionMonitoring(){return `<div class="eng-sum">${ktile('verif')}${ktile('soon')}</div>
- ${P('Hasil inspeksi terbaru',listRows(scheduleRows().filter(x=>scheduleOutcome(x)==='real').sort((a,b)=>a.due<b.due?1:-1).slice(0,6),['id','wo','unit','asset','level','due','verif']))}
- <div class="deskLinks"><a class="btn" href="#/verifikasi">Verifikasi</a><a class="btn" href="#/temuan">Temuan</a><a class="btn" href="#/gangguan">Event Gangguan</a><a class="btn" href="#/ffe">FFE</a><a class="btn" href="#/ahi">Monitoring AHI</a></div>`;}
-function analysisDashboard(schedule=inspectionMonitoring()){
+/* Dashboard per peran: pekerjaan utama lebih dulu, paling banyak empat angka, sisanya ringkas di bawah. */
+const dashTile=(label,count,sub,href,cls='')=>`<a class="eng-k ${count&&cls?cls:''}" href="${safe(href)}"><span>${label}</span><b>${count}</b><small>${sub}</small></a>`;
+const dashMore=keys=>`<div class="dashMore" aria-label="Angka lain">${keys.map(k=>`<a data-kpi="${k}" href="${safe(scheduleHref('#/populasi/'+k))}" title="${KPI[k][1]}"><span>${KPI[k][0]}</span> <b>${kc(k)}</b>${k==='real'?`<small>${realRate()}</small>`:''}</a>`).join('')}</div>`;
+const dashList=(rows,empty,limit=8,more='')=>rows.length?`<ul class="dashList">${rows.slice(0,limit).join('')}</ul>${rows.length>limit?`<p class="tplHint">${limit} dari ${rows.length} ditampilkan. ${more}</p>`:''}`:`<p class="empty">${empty}</p>`;
+const dashRow=(badge,title,sub,href,label,extra='')=>`<li ${extra}><div>${badge?`<span class="dashWhy">${badge}</span>`:''}<b>${title}</b><small>${sub}</small></div><a class="btn s" href="${safe(href)}">${label}</a></li>`;
+const dashBadge=([c,t])=>`<span class="b ${c}">${t}</span>`;
+const dashPlace=x=>`${safe(x.unit)} · ${safe(x.gi)}${x.bay?' · '+safe(x.bay):''}`;
+
+/* Petugas lapangan: WO milik unitnya, yang terlambat dan terdekat lebih dulu. */
+function dashField(){
+ const mine=SCHED.filter(x=>x.unit===userUnit&&wfActive(x)).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));
+ const back=session.submits.filter(x=>x.status==='returned'&&x.asset.ultg===userUnit),own=userUnit===ORG.ultg&&session.status==='Dikembalikan';
+ const ready=mine.filter(x=>!wfHold(x)),held=mine.filter(x=>wfHold(x)),late=ready.filter(x=>x.due<TODAY);
+ const top=ready[0],rest=ready.filter(x=>x!==top);
+ const when=x=>x.due<TODAY?dashBadge(['bad','Terlambat']):x.due===TODAY?dashBadge(['warn','Hari ini']):'';
+ const part=x=>{const w=waWork(x.id);return w.assets.length?waCrews(w).map(g=>`<a href="${safe(waCrewHref(x.id,'',waCrews(w).length>1?g.key:''))}"><b>${g.label}</b><small>${waProgress(w,g.assets)}</small></a>`).join(''):''};
+ const started=x=>{const w=waWork(x.id);return w.assets.some(a=>waSeen(w,a))};
+ const fix=[...(own?[dashRow(dashBadge(['bad','Dikembalikan']),'INS-DEMO-0142','OCR/GFR HV · '+safe(ORG.bay),'#/pelaksanaan','Perbaiki')]:[]),...back.map(x=>dashRow(dashBadge(['bad','Dikembalikan']),safe(x.asset.fn),safe(x.id)+' · '+safe(x.returned?.note||'Lihat catatan verifikator'),srHref(x),'Perbaiki'))];
+ return `${fix.length?P('Perlu diperbaiki',dashList(fix,'')):''}
+ ${top?`<section class="panel dashTop" data-dash-top="${top.id}"><div class="pb"><p class="dashEyebrow">Kerjakan berikutnya ${when(top)}</p><div class="waHead"><span class="waLevel">${top.level}</span><div><b>${safe(top.asset)}</b><small>${safe(top.wo)} · ${safe(top.gi)}${top.bay?' · '+safe(top.bay):''} · ${fmtD(top.due)}</small></div></div>${part(top)?`<div class="waCrews">${part(top)}</div>`:''}<a class="btn p" href="${safe(waHref(top.id))}">${started(top)?'Lanjutkan WO':'Buka WO'}</a></div></section>`:P('Kerjakan berikutnya',`<p class="empty">Tidak ada WO siap dikerjakan untuk ${safe(userUnit)}.</p>`)}
+ <div class="eng-sum">${dashTile('Siap dikerjakan',ready.length,'WO '+safe(userUnit),scheduleHref('#/jadwal'))}${dashTile('Terlambat',late.length,'Melewati tanggal rencana',scheduleHref('#/populasi/over',{unit:userUnit}),'bad')}${dashTile('Dikembalikan',fix.length,'Perlu diperbaiki','#/verifikasi','bad')}${dashTile('Menunggu sinkron',mSyncSt==='ok'?0:1,'Tersimpan di perangkat','#/mobile',mSyncSt==='fail'?'bad':'')}</div>
+ ${P('WO berikutnya',dashList(rest.map(x=>dashRow(when(x),`${x.level} · ${safe(x.asset)}`,`${safe(x.wo)} · ${safe(x.gi)} · ${fmtD(x.due)}`,waHref(x.id),started(x)?'Lanjutkan':'Buka WO',`data-dash-wo="${x.id}"`)),'Tidak ada WO lain.'))}
+ ${held.length?P('Belum dapat dikerjakan',dashList(held.map(x=>dashRow(wfBadge(x),`${x.level} · ${safe(x.asset)}`,`${safe(x.wo)} · ${fmtD(x.due)}`,wfHref(x.id),'Lihat status',`data-dash-held="${x.id}"`)),'')):''}`;
+}
+/* Perencana: satu baris per jadwal dengan alasan tertahan yang paling mendesak. */
+function dashHeld(){
+ const rows=scheduleRows().map(x=>{
+   if(x.st==='Terealisasi')return null;
+   const step=wfActive(x)?wfRec(x).step:'',why=[];
+   if(x.conflict)why.push([0,['bad','Konflik padam']]);
+   if(step==='geser')why.push([1,WF_STEP.geser]);
+   if(scheduleOutcome(x)==='over')why.push([2,['bad','Terlambat']]);
+   if(step==='jalur'||step==='wo'||step==='susun')why.push([{jalur:3,wo:4,susun:5}[step],WF_STEP[step]]);
+   if(!wfActive(x)&&x.due<=addD(TODAY,60))why.push([6,['na','WO belum terbit']]);
+   return why.length?{x,why:why.sort((a,b)=>a[0]-b[0])}:null;
+ }).filter(Boolean).sort((a,b)=>a.why[0][0]-b.why[0][0]||a.x.due.localeCompare(b.x.due)||a.x.id.localeCompare(b.x.id));
+ return rows.map(({x,why})=>dashRow(why.map(w=>dashBadge(w[1])).join(' '),`${x.level} · ${safe(x.asset)}`,`${safe(x.wo==='—'?x.id:x.wo)} · ${dashPlace(x)} · ${fmtD(x.due)}`,!wfActive(x)?rpHref(x.id):wfHold(x)||x.conflict?wfHref(x.id):waHref(x.id),!wfActive(x)?'Susun WO':wfHold(x)||x.conflict?'Buka persetujuan':'Buka WO',`data-dash-held="${x.id}"`));
+}
+const dashPlan=()=>`<div class="eng-sum plannerKpis" aria-label="Prioritas tindak lanjut">${ktile('over','Tentukan jadwal ulang.',kc('over')?'bad':'')}${ktile('conflict','Bentrok jadwal padam.',kc('conflict')?'bad':'')}${ktile('unissued','WO perlu diterbitkan.',kc('unissued')?'warn':'')}${ktile('soon','Siapkan pekerjaan.')}</div>
+ ${P('WO yang tertahan',dashList(dashHeld(),'Tidak ada WO yang tertahan pada cakupan ini.',10,`<a href="${safe(scheduleHref('#/jadwal'))}">Buka semua jadwal</a>`))}
+ ${dashMore(['plan','real','pending','outage','resched','cond','verif'])}${P('Perencanaan vs realisasi',scheduleChart())}`;
+/* Engineer: hasil menunggu verifikasi, indikasi terbanyak lebih dulu. null = belum dapat dinilai, bukan nol. */
+function dashReview(){
+ const list=session.submits.filter(x=>x.status==='submitted').map(x=>({id:x.id,name:x.asset.fn,place:x.asset.gi,date:x.at.slice(0,10),issues:srIssues(x),href:srHref(x)}));
+ if(session.status.startsWith('Menunggu')){const n=exc();list.push({id:'INS-DEMO-0142',name:'OCR/GFR HV · '+ORG.bay,place:ORG.gi,date:'2026-04-20',issues:n.map(()=>({label:ocrEvidence()})),href:'#/verifikasi'})}
+ for(const x of SCHED)if(String(x.verif).startsWith('Menunggu')&&x.id!=='JDW-0142')list.push({id:x.wo,name:x.asset,place:x.gi,date:x.due,issues:null,href:workHistoryHref(x)});
+ return list.sort((a,b)=>(b.issues?.length??-1)-(a.issues?.length??-1)||a.date.localeCompare(b.date));
+}
+function dashEngineer(){
+ const list=dashReview(),assets=deskRows().filter(x=>x.source==='registered'),tech=assets.map(a=>({a,n:a.issues.filter(i=>!isDataIssue(i))})).filter(x=>x.n.length);
+ const rank={'HV Apparatus':0,'Main Protection':1};
+ tech.sort((x,y)=>(rank[x.a.group]??2)-(rank[y.a.group]??2)||y.n.length-x.n.length||x.a.id.localeCompare(y.a.id));
+ const reply=assets.filter(x=>x.last?.to==='Engineering').length,back=session.submits.filter(x=>x.status==='returned').length+(session.status==='Dikembalikan'?1:0);
+ return `<div class="eng-sum">${dashTile('Menunggu verifikasi',list.length,'Sesi yang diajukan','#/verifikasi','warn')}${dashTile('Aset dengan indikasi',tech.length,'Dari '+assets.length+' aset terdaftar','#/dashboard/eng')}${dashTile('Perlu respons',reply,'Catatan dari EAM','#/dashboard/eng','warn')}${dashTile('Dikembalikan',back,'Menunggu perbaikan petugas','#/verifikasi')}</div>
+ ${P('Menunggu verifikasi',dashList(list.map(x=>dashRow(dashBadge(x.issues==null?['na','Data uji belum tersedia']:x.issues.length?['warn',x.issues.length+' indikasi']:['ok','Tidak ada indikasi']),safe(x.name),`${safe(x.id)} · ${safe(x.place)} · ${fmtD(x.date)}${x.issues?.length?' · '+safe(x.issues[0].label):''}`,x.href,x.issues==null?'Riwayat':'Periksa',`data-dash-review="${safe(x.id)}"`)),'Tidak ada sesi yang menunggu verifikasi.',5,'<a href="#/verifikasi">Buka antrean verifikasi</a>')+'<p class="tplHint">Diurutkan dari jumlah indikasi. Indikasi adalah ambang simulasi, bukan keputusan teknis.</p>')}
+ ${P('Aset dengan indikasi teknis',dashList(tech.map(({a,n})=>dashRow('',safe(a.fn),`${safe(a.gi)} · ${n.length} indikasi · ${safe(n[0].label)}`,a.url,'Hasil uji')),'Tidak ada indikasi teknis.',5,'<a href="#/dashboard/eng">Lihat semua hasil uji</a>'))}`;
+}
+/* Manajer: yang menunggu persetujuannya, lalu ringkasan unit. */
+function dashManager(){
+ const wo=wfWait('wo').map(x=>dashRow(dashBadge(['warn','WO '+x.level]),safe(x.asset),`${safe(x.wo)} · ${dashPlace(x)} · ${fmtD(x.due)} · ${safe(wfApprover(x))}`,wfHref(x.id),'Tinjau WO',`data-dash-approve="${x.id}"`));
+ const ba=session.submits.filter(x=>x.ba&&!x.ba.ok).map(x=>dashRow(dashBadge(['warn','BA inspeksi']),safe(x.asset.fn),`${safe(x.ba.no)} · ${safe(x.asset.ultg)} · ${safe(x.asset.gi)}`,srHref(x),'Tinjau BA',`data-dash-approve="${safe(x.id)}"`));
+ const ex=exc().length;
+ return `<div class="eng-sum">${dashTile('Menunggu persetujuan',wo.length+ba.length,`${wo.length} WO · ${ba.length} BA`,scheduleHref('#/jadwal'),'warn')}${ktile('over','',kc('over')?'bad':'')}${dashTile('Temuan terbuka',(ex?1:0)+1,'Deviasi OCR HV: '+ex,'#/temuan')}${ktile('verif','Hasil belum diverifikasi.')}</div>
+ ${P('Menunggu persetujuan',dashList([...wo,...ba],'Tidak ada WO atau BA yang menunggu persetujuan pada cakupan ini.'))}
+ ${P('Ringkasan unit',workload())}${dashMore(['plan','real','pending','soon'])}${population()}${P('Perencanaan vs realisasi',scheduleChart())}`;
+}
+/* EAM: sebaran AHI dan unit dengan AHI 4–5 terbanyak. */
+const DASH_BY=[['upt','UPT'],['ultg','ULTG'],['gi','GI']];
+function dashEam(){
+ const rows=deskRows().filter(r=>r.source==='registered'),st=eamStats(rows),want=routeState().params.get('oleh'),lv=Math.max(0,DASH_BY.findIndex(x=>x[0]===want)),keys=EAM_LV.slice(0,lv+1).map(x=>x[2]);
+ const groups=[...Map.groupBy(rows,r=>keys.map(k=>k(r)).join('\n')).entries()].map(([k,g])=>({path:k.split('\n'),st:eamStats(g)})).sort((a,b)=>b.st.poor-a.st.poor||b.st.dist[4]-a.st.dist[4]||a.path.join().localeCompare(b.path.join(),'id',{numeric:true}));
+ const bad=rows.filter(r=>r.ahi>=4).sort((a,b)=>b.ahi-a.ahi||a.id.localeCompare(b.id));
+ return `<div class="eng-sum">${dashTile('Aset terdaftar',st.n,'ID aset unik','#/eam')}${dashTile('Poor dan Critical',st.poor,`${st.dist[3]} Poor · ${st.dist[4]} Critical`,'#/ahi','bad')}${dashTile('Belum dinilai',st.dist[5],'Not Assessed, bukan nol','#/ahi/na')}${dashTile('Kualitas data',Math.round(st.dq)+'%','Rata-rata '+st.dqN+' aset','#/ahi')}</div>
+ ${population()}
+ ${P('Poor dan Critical per unit',`<nav class="chips dashBy" aria-label="Kelompokkan">${DASH_BY.map(([k,l],i)=>`<a class="btn s ${i===lv?'p':''}" href="#/?oleh=${k}"${i===lv?' aria-current="true"':''}>${l}</a>`).join('')}</nav>
+ <table class="sdTable" data-dash-units aria-label="Poor dan Critical per ${DASH_BY[lv][1]}"><thead><tr><th>${DASH_BY[lv][1]}</th><th class="n">Aset</th><th class="n">Poor</th><th class="n">Critical</th><th class="n">Belum dinilai</th></tr></thead><tbody>${groups.map(g=>`<tr><td><a href="${safe('#/eam/nama/'+g.path.map(encodeURIComponent).join('/'))}">${safe(g.path.at(-1))}</a>${lv?`<small>${safe(g.path.slice(0,-1).join(' · '))}</small>`:''}</td><td class="n" data-label="Aset">${g.st.n}</td><td class="n" data-label="Poor">${g.st.dist[3]}</td><td class="n" data-label="Critical">${g.st.dist[4]}</td><td class="n" data-label="Belum dinilai">${g.st.dist[5]}</td></tr>`).join('')}</tbody></table>`)}
+ ${P('Aset Poor dan Critical',dashList(bad.map(a=>dashRow(dashBadge([a.ahi===5?'bad':'warn',AHI_LBL[a.ahi]]),safe(a.fn),`${safe(a.ultg)} · ${safe(a.gi)} · ${safe(a.bay)}`,'#/aset/'+a.id,'Buka aset')),'Tidak ada aset Poor atau Critical.',8,'<a href="#/ahi">Lihat semua di Monitoring AHI</a>'))}`;
+}
+R['/']=()=>{
+ const label=ROLES[role][0],scoped=['man','pln','all'].includes(role);
+ const body={lap:()=>dashField()+statusLine(),pln:dashPlan,eng:dashEngineer,eam:dashEam,man:dashManager}[role]||(()=>dashManager()+dashEngineer());
+ const acts={eng:'<a class="btn" href="#/dashboard/eng">Semua hasil uji</a> <a class="btn p" href="#/verifikasi">Verifikasi</a>',eam:'<a class="btn" href="#/dashboard/eam">Portofolio aset</a> <a class="btn p" href="#/eam">Telusuri per unit</a>',pln:`<a class="btn p" href="${safe(scheduleHref('#/jadwal'))}">Jadwal inspeksi</a>`,lap:'<a class="btn" href="#/mobile">Tampilan mobile</a>'}[role]||'<a class="btn" href="#/skenario">Skenario demo</a>';
+ return page('Dashboard',[['Transmisi'],[label]],(scoped?`<div class="dashScope">${dashFilter()}</div>`:'')+body(),acts)};
+function analysisDashboard(){
  const eam=persp==='eam';
  return page(eam?'Asset Management':'Engineering',[['Transmisi'],[eam?'Asset Management':'Engineering']],
-   portfolio(eam)+(eam?'':fieldDrafts())+(schedule?'<h2>Monitoring jadwal</h2>'+dashFilter()+scheduleTotals()+schedule:''),
+   portfolio(eam)+(eam?'':fieldDrafts()),
    `<a class="btn" href="#/ahi">Monitoring AHI</a> <a class="btn p" href="${eam?'#/laporan/ats':'#/verifikasi'}">${eam?'Laporan aset':'Verifikasi'} →</a>`);
 }
 R['/dashboard']=()=>analysisDashboard();
@@ -1711,7 +1768,7 @@ const STATUS_CLS={verified:'ok',submitted:'warn',returned:'bad',draft:'na',snaps
 function mkSession(a,t,status,extra={}){
  return {sid:'SES-'+t.ins,aid:a.id,fn:fnKeyOf(a),def:extra.def||'TD-'+a.code+'-v1',status,date:t.date,ins:t.ins,
   cond:extra.cond||a.method[7]+' · tercatat di sesi',ref:extra.ref||'Sesi demo',evidence:extra.evidence||'EVD-'+t.ins,
-  verifiedBy:status==='verified'?'Verifikator demo':null,points:t.points.map(p=>({...p})),seed:!!extra.seed};
+  verifiedBy:status==='verified'?'Verifikator demo':null,points:t.points.map(p=>({...p})),seed:!!extra.seed,...(extra.pv?{pv:extra.pv}:{})};
 }
 // Snapshot hasil bangkitan M1.1 tetap ditampilkan, tetapi tidak dianggap terverifikasi.
 const FLEET_SESSIONS=demoFleet.flatMap(a=>[a.previous&&mkSession(a,a.previous,'snapshot'),mkSession(a,a.latest,'snapshot')].filter(Boolean));
@@ -1723,7 +1780,7 @@ const FLEET_SESSIONS=demoFleet.flatMap(a=>[a.previous&&mkSession(a,a.previous,'s
  const pmt=at('F-001'),ct=at('F-002'),dif=at('F-007'),dist=at('F-016');
  set(pmt,[[scale(pmt.latest,.93,'2022-04-12','INS-F2022-001'),'verified'],[pmt.previous,'verified'],[pmt.latest,'submitted'],[scale(pmt.latest,1.02,'2026-11-20','INS-F2026B-001'),'draft']]);
  set(ct,[[ct.latest,'submitted']]);
- set(dif,[[dif.previous,'verified'],[dif.latest,'submitted'],[scale(dif.latest,1.05,'2026-11-28','INS-F2026B-007'),'draft']]);
+ set(dif,[[dif.previous,'verified',{pv:{basis:'Sekunder',grup:'1',pickup:'0,3',slope:'30'}}],[dif.latest,'submitted'],[scale(dif.latest,1.05,'2026-11-28','INS-F2026B-007'),'draft']]);
  // Dua sesi terverifikasi bertanggal sama: tie-break ID sesi menurun. Sesi v2 berbeda satuan → tidak setara.
  set(dist,[[scale(dist.previous,.98,'2024-04-12','INS-F2024-016A'),'verified'],[dist.previous,'verified'],[dist.latest,'verified'],[scale(dist.latest,4,'2026-06-02','INS-F2026B-016'),'verified',{def:'TD-DIST-v2'}],[scale(dist.latest,1.01,'2026-09-10','INS-F2026C-016'),'submitted']]);
 })();
@@ -2517,6 +2574,7 @@ R['/temuan']=()=>page('Temuan & Tindak Lanjut',[['Temuan & Tindak Lanjut']],`${e
 R['/jadwal']=(sub,id)=>{
  if(sub==='kebutuhan')return rpPage(decodeSafe(id));
  if(sub==='pekerjaan')return waPage(decodeSafe(id));
+ if(sub==='persetujuan')return wfPage(decodeSafe(id));
  if(sub==='sumberdaya')return rwPage(decodeSafe(id));
  if(sub==='ringkasan')return page('Rencana dan aktual sumber daya',[['Jadwal','#/jadwal'],['Rencana dan aktual']],`<a class="btn s backLink" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a>`+P('Ringkasan per periode',rwReport()));
  const {params}=routeState();
@@ -2528,12 +2586,12 @@ R['/jadwal']=(sub,id)=>{
  <div class="segwrap"><span class="seglab" id="jdStLab">Status jadwal</span><div class="seg" role="group" aria-labelledby="jdStLab">${['','Belum terbit','Terbit','Terealisasi','Terlambat'].map(v=>`<button type="button" data-jd-seg="st" data-v="${v}" aria-pressed="${jdF.st===v}">${v||'Semua'}</button>`).join('')}</div></div>
  <button type="button" class="sw" role="switch" data-jd-conf aria-checked="${jdF.conflict}"><span class="swt" aria-hidden="true"></span>Hanya jadwal konflik padam</button>
  <button class="btn s" data-jdreset><i class="ri-restart-line"></i> Reset</button><span class="note" role="status">${rows.length} dari ${scoped.length} jadwal dalam cakupan${jdF.conflict?' · hanya konflik':''}</span></div>
- ${P('Jadwal',`<div class="gridScroll"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Tanggal rencana</th><th>Status</th><th>Padam</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td>${x.outage==null?'Belum dikonfirmasi':x.outage?'JALUR':'—'}</td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:x.st==='Belum terbit'?'<span class="b na" title="Penerbitan WO belum disimulasikan">Belum terbit</span>':''}${x.st==='Terealisasi'&&!session.resPlans[x.id]?'':` <a class="btn s" href="${safe(session.woPlans[x.id]?rwHref(x.id):rpHref(x.id))}" aria-label="${session.woPlans[x.id]?'Aktual':'Kebutuhan'} ${x.id}"><i class="ri-list-check-2"></i> ${session.woPlans[x.id]?'Aktual':'Kebutuhan'}</a>`}</td></tr>`).join('')}</table></div>`)}`,`<a class="btn" href="#/jadwal/ringkasan"><i class="ri-scales-3-line" aria-hidden="true"></i> Rencana dan aktual</a>`)};
+ ${P('Jadwal',`<div class="gridScroll jdTable"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Tanggal rencana</th><th>Status</th><th>Persetujuan</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td data-wf-cell>${wfActive(x)?`<a href="${safe(wfHref(x.id))}" aria-label="Persetujuan ${x.id}">${wfBadge(x)}</a><br>`:''}<small class="dim">${wfOutage(x)}</small></td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:''}${x.st==='Terealisasi'&&!session.resPlans[x.id]?'':` <a class="btn s" href="${safe(session.woPlans[x.id]?rwHref(x.id):rpHref(x.id))}" aria-label="${session.woPlans[x.id]?'Aktual':'Kebutuhan'} ${x.id}"><i class="ri-list-check-2"></i> ${session.woPlans[x.id]?'Aktual':'Kebutuhan'}</a>`}</td></tr>`).join('')}</table></div>`)}`,`<a class="btn" href="#/jadwal/ringkasan"><i class="ri-scales-3-line" aria-hidden="true"></i> Rencana dan aktual</a>`)};
 const PREP_FLOW=['Jadwal','Persiapan','Identifikasi aset','Pelaksanaan','Review','Submit'];
 window.openPrep=(id='JDW-0157')=>{const x=SCHED.find(y=>y.id===id);if(!x)return;const task=MWO.find(w=>w.wo===x.wo&&w.gi===x.gi);const ocr=x.ins===ASSETS[0].ins;const d=document.getElementById('drawer');
  d.innerHTML=`<div class="hd"><h3>Persiapan · ${x.id}</h3><button class="btn s" aria-label="Tutup panel" onclick="drawer.classList.remove('on')">✕</button></div>
  <ol class="pflow">${PREP_FLOW.map((t,i)=>`<li class="${i<1?'done':i===1?'cur':''}">${t}</li>`).join('')}</ol>
- ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],...(x.assetId&&assetRows.some(a=>a.id===x.assetId)?[['Pemilihan formulir',`<a href="#/master/form/pilih?objek=${x.assetId}&tanggal=${x.due}&il=${x.level}" onclick="drawer.classList.remove('on')">Periksa formulir yang berlaku</a>`]]:[]),['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit'],['Kebutuhan sumber daya',`<a href="${safe(session.woPlans[x.id]?rwHref(x.id):rpHref(x.id))}" onclick="drawer.classList.remove('on')">${session.woPlans[x.id]?'Rencana dan aktual':session.resPlans[x.id]?'Buka rencana draf':'Susun rencana'}</a>`]])}
+ ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],...(x.assetId&&assetRows.some(a=>a.id===x.assetId)?[['Pemilihan formulir',`<a href="#/master/form/pilih?objek=${x.assetId}&tanggal=${x.due}&il=${x.level}" onclick="drawer.classList.remove('on')">Periksa formulir yang berlaku</a>`]]:[]),['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Persetujuan',`${wfBadge(x)} <a href="${safe(wfHref(x.id))}" onclick="drawer.classList.remove('on')">Buka persetujuan</a>`],['Kebutuhan padam',wfOutage(x)],['PTW','Belum terhubung · referensi diisi saat PTW terbit'],['Kebutuhan sumber daya',`<a href="${safe(session.woPlans[x.id]?rwHref(x.id):rpHref(x.id))}" onclick="drawer.classList.remove('on')">${session.woPlans[x.id]?'Rencana dan aktual':session.resPlans[x.id]?'Buka rencana draf':'Susun rencana'}</a>`]])}
  <h4>Riwayat inspeksi</h4><p>${x.wo==='—'?'WO belum terbit':`<a href="${safe(workHistoryHref(x))}">Riwayat teknis · ${safe(x.wo)}</a>`}</p>
  <h4>Temuan & tindak lanjut terbuka</h4>${ocr&&exc().length?`<div class="exc-box">TL-DEMO-0031 · ${ocrEvidence()}</div>`:'<p>Tidak ada</p>'}
  <h4>Setting</h4>${kv([['Terpasang',ocr?'v3 (2026-04-20)':'—'],['Disetujui','Belum tersedia']])}
@@ -2810,7 +2868,7 @@ function ba(){return page('Berita Acara Inspeksi',[['Laporan','#/laporan'],['BA'
 
 R['/arsitektur']=()=>page('Peta Halaman & Integrasi',[['Peta']],`${P('Satu sesi → banyak keluaran',`<svg viewBox="0 0 900 220" width="100%"><g font-size="12">${[['Jadwal/WO',20],['Persiapan',140],['Entri / Impor',260],['Dataset sesi uji',400]].map(([t,x])=>`<rect x="${x}" y="90" width="110" height="40" rx="6" fill="${t.startsWith('Dataset')?'#1f6fe0':'#e8f0fd'}"/><text x="${x+55}" y="114" text-anchor="middle" fill="${t.startsWith('Dataset')?'#fff':'#0f6470'}">${t}</text>`).join('')}
  ${['Evaluasi engineering','Laptek','BA + temuan','Evidence AHI','Persiapan berikutnya'].map((t,i)=>`<line x1="510" y1="110" x2="640" y2="${20+i*44}" stroke="#98a2b3"/><rect x="640" y="${4+i*44}" width="200" height="32" rx="6" fill="#fff" stroke="#a9c6f5"/><text x="740" y="${24+i*44}" text-anchor="middle">${t}</text>`).join('')}</g></svg>`)}
- ${P('Batas sistem (dari pemilik, belum diverifikasi)',`<table><tr><th>Objek</th><th>Sumber otoritatif (usulan)</th><th>Mode demo</th></tr><tr><td>Aset & hierarki (NIA)</td><td>New PST</td><td>Lokal</td></tr><tr><td>PJI, WO, penutupan WO</td><td>Power Inspect (Maximo hanya collector 1:1 dengan PST, via intermediate layer/Kafka)</td><td>Lokal</td></tr><tr><td>Jendela padam</td><td>JALUR</td><td>Lokal</td></tr><tr><td>Failure reporting</td><td>Di luar PI; memicu WO inspeksi otomatis di PI</td><td>Lokal</td></tr><tr><td>AHI</td><td>Power Inspect (untuk saat ini)</td><td>Sintetis</td></tr><tr><td>Setting disetujui</td><td>Dokumen setting · pemilik belum dikonfirmasi</td><td>Tidak tersedia</td></tr><tr><td>Dataset uji detail</td><td>Power Inspect</td><td>Sintetis</td></tr><tr><td>Konektivitas jaringan</td><td>NMM</td><td>—</td></tr></table>`)}`);
+ ${P('Batas sistem (dari pemilik, belum diverifikasi)',`<table><tr><th>Objek</th><th>Sumber otoritatif (usulan)</th><th>Mode demo</th></tr><tr><td>Aset & hierarki (NIA)</td><td>New PST</td><td>Lokal</td></tr><tr><td>PJI, WO, penutupan WO</td><td>Power Inspect (Maximo hanya collector 1:1 dengan PST, via intermediate layer/Kafka)</td><td>Lokal</td></tr><tr><td>Jendela padam</td><td>JALUR (jadwal dikirim PI melalui MAS, balasannya kembali ke PI)</td><td>Lokal</td></tr><tr><td>Failure reporting</td><td>Di luar PI; memicu WO inspeksi otomatis di PI</td><td>Lokal</td></tr><tr><td>AHI</td><td>Power Inspect (untuk saat ini)</td><td>Sintetis</td></tr><tr><td>Setting disetujui</td><td>Dokumen setting · pemilik belum dikonfirmasi</td><td>Tidak tersedia</td></tr><tr><td>Dataset uji detail</td><td>Power Inspect</td><td>Sintetis</td></tr><tr><td>Konektivitas jaringan</td><td>NMM</td><td>—</td></tr></table>`)}`);
 
 /* ======================= KATALOG PARAMETER TRAFO (sintetis) =======================
    Prinsip: tiap parameter punya level & periode sendiri, sumbu waktu = tanggal sesi sebenarnya,
@@ -3228,7 +3286,7 @@ const MWO=[
  {wo:'WO-PI-DEMO-0302',aset:'Bay Trafo 1 · 2 aset',gi:ORG.gi,lvl:'IL3',form:'Per aset',due:'2027-01-20',st:'Mulai',src:'Lokal'}];
 // Field tasks with an actual form share their WO and location with planning.
 for(const w of MWO.filter(w=>w.blk)){
- if(!SCHED.some(x=>x.wo===w.wo))SCHED.push({id:'JDW-'+w.wo.split('-').at(-1),wo:w.wo,unit:'ULTG DEMO-B',gi:w.gi,asset:w.aset,level:w.lvl,kind:'Periodik',due:w.due,st:'Terbit',verif:'—',outage:null});
+ if(!SCHED.some(x=>x.wo===w.wo))SCHED.push({id:'JDW-'+w.wo.split('-').at(-1),wo:w.wo,unit:'ULTG DEMO-B',gi:w.gi,asset:w.aset,level:w.lvl,kind:'Periodik',due:w.due,st:'Terbit',verif:'—',outage:w.blk!=='lalcm'});
 }
 let mBlk='pmsrk';const mBV=cached?.blockValues||{},mBNT=cached?.blockSkipped||{},blockMeta=cached?.blockMeta||{};
 function mTaskContext(work,subtitle,status){
@@ -4688,7 +4746,7 @@ function sdProblem(x){
  return same?`Kode ${same.code} sudah dipakai “${same.name}” di ${SD_SOURCES[x.src][0]}.`:'';
 }
 function sdCommit(change){
- const keys=['sdItems','resPlans','resTemplates','woPlans','woAssets','preps','submits','runs'],before=structuredClone(keys.map(k=>session[k]));
+ const keys=['sdItems','resPlans','resTemplates','woPlans','woAssets','preps','submits','runs','woFlow'],before=structuredClone(keys.map(k=>session[k]));
  change();
  if(persist())return '';
  keys.forEach((k,i)=>session[k]=before[i]);
@@ -5208,6 +5266,132 @@ function bindActual(){
  if(add)add.onsubmit=event=>{event.preventDefault();done(rwAdd(id,Object.fromEntries(new FormData(add)),read()),'Pemakaian ditambahkan.',add)};
  if(reopen)reopen.onsubmit=event=>{event.preventDefault();done(rpResult(rwReopen(id,reopen.elements.reason.value)),'Pencatatan dibuka untuk koreksi.',reopen)};
 }
+/* ---------- Persetujuan WO dan jadwal padam ----------
+   Urutan mengikuti BPR UIT 10.2.2.2 dan 10.2.2.8 (2025) serta MoM MAS Transmisi 23–24 November 2026:
+   IL1/IL2 disetujui Manager ULTG, IL3 disetujui Asman Perencanaan dan Evaluasi UPT.
+   Perlu padam: WO menunggu persetujuan JALUR. Tanpa padam: JALUR hanya menerima informasi.
+   Balasan JALUR disimulasikan di browser ini. Status di bawah adalah data sintetis. */
+session.woFlow??={};
+const WF_STEP={susun:['na','Belum diajukan'],wo:['warn','Menunggu persetujuan WO'],jalur:['warn','Menunggu JALUR'],geser:['bad','JALUR minta jadwal lain'],siap:['ok','Siap dilaksanakan']};
+const WF_SEED={'JDW-0216':'siap','JDW-0220':'siap','JDW-0224':'siap','JDW-0237':'siap','JDW-0234':'wo','JDW-0235':'jalur','JDW-0157':'siap','JDW-0302':'siap','JDW-0303':'siap','JDW-0304':'siap','JDW-0421':'siap','JDW-0422':'siap','JDW-0423':'siap','JDW-UJI-B-03':'siap','JDW-UJI-B-04':'jalur','JDW-UJI-B-05':'jalur','JDW-UJI-B-07':'wo'};
+const WF_PLAN=['pln','all'],WF_APPROVE=['man','all'];
+const wfHref=id=>scheduleHref('#/jadwal/persetujuan/'+encodeURIComponent(id));
+const wfFind=id=>SCHED.find(x=>x.id===id);
+const wfRec=x=>session.woFlow[x.id]||{step:WF_SEED[x.id]||'susun',outage:x.outage??null,due:x.due,ask:null,log:[]};
+const wfApprover=x=>x.level==='IL3'?'Asman Perencanaan dan Evaluasi (UPT)':'Manager ULTG';
+const wfActive=x=>x.st!=='Terealisasi'&&x.wo!=='—';
+const wfState=x=>x.st==='Terealisasi'?['na','Persetujuan tidak tercatat']:x.wo==='—'?['na','WO belum terbit']:WF_STEP[wfRec(x).step];
+const wfBadge=x=>{const [c,t]=wfState(x);return `<span class="b ${c}">${t}</span>`};
+const wfOutage=x=>{const o=wfRec(x).outage;return o==null?'Padam belum ditentukan':o?'Perlu padam':'Tanpa padam'};
+/* Alasan pekerjaan belum boleh dijalankan; kosong bila siap. */
+const wfHold=x=>!x||!wfActive(x)||wfRec(x).step==='siap'?'':{susun:'WO belum diajukan untuk persetujuan.',wo:`WO menunggu persetujuan ${wfApprover(x)}.`,jalur:'WO menunggu persetujuan JALUR karena perlu padam.',geser:'JALUR meminta jadwal lain. Tunggu jadwal baru dari perencana.'}[wfRec(x).step];
+/* Tanggal dan kebutuhan padam terbaru dipakai semua halaman jadwal. */
+function wfSync(){
+ for(const x of SCHED){
+   const rec=session.woFlow[x.id];
+   if(!rec&&!x.flowBase)continue;
+   x.flowBase??={due:x.due,outage:x.outage,conflict:x.conflict};
+   Object.assign(x,rec?{due:rec.due,outage:rec.outage,conflict:x.flowBase.conflict&&rec.due===x.flowBase.due}:x.flowBase);
+ }
+}
+wfSync();
+/* IL1 dan IL2 dikerjakan saat peralatan beroperasi. Baterai dikecualikan menurut keputusan pemilik; MoM menyebut IL2 dapat memerlukan padam. */
+const wfNoOutage=x=>x?.level!=='IL3'&&!/baterai/i.test(x?.asset||'');
+const wfDenied=(x,roles,who)=>!roles.includes(role)?`Peran ${roleName(role)} hanya dapat membaca. Tahap ini milik ${who}.`:'';
+function wfMove(id,from,roles,who,act,note,change){
+ const x=wfFind(id);
+ if(!x||!wfActive(x))return 'Jadwal ini belum punya WO yang dapat diproses.';
+ const denied=wfDenied(x,roles,who);
+ if(denied)return denied;
+ const rec=structuredClone(wfRec(x));
+ if(rec.step!==from)return 'Status sudah berubah. Muat ulang halaman.';
+ const problem=change(rec,x);
+ if(problem)return problem;
+ rec.log.push(auditEntry(act,note));
+ const bad=sdCommit(()=>{
+   session.woFlow[id]=rec;
+   const plan=session.woPlans[id];
+   if(plan&&plan.date!==rec.due){const p=session.woPlans[id]=structuredClone(plan);p.date=rec.due;p.log.push(auditEntry('Tanggal rencana disesuaikan',fmtD(rec.due)))}
+ });
+ if(!bad)wfSync();
+ return bad;
+}
+const wfSubmit=(id,outage)=>!['0','1'].includes(outage)?'Tentukan kebutuhan padam.':outage==='1'&&wfNoOutage(wfFind(id))?`${wfFind(id)?.level} dikerjakan tanpa padam.`:wfMove(id,'susun',WF_PLAN,'perencana','WO diajukan',outage==='1'?'Perlu padam':'Tanpa padam',rec=>{rec.outage=outage==='1';rec.ask=null;rec.step='wo'});
+const wfApprove=id=>{
+ const x=wfFind(id);
+ if(!x)return 'Jadwal tidak ditemukan.';
+ const padam=wfRec(x).outage;
+ return wfMove(id,'wo',WF_APPROVE,wfApprover(x),'WO disetujui · '+wfApprover(x),padam?'Jadwal dikirim ke JALUR untuk persetujuan padam':'Informasi jadwal dikirim ke JALUR',(rec,x)=>{
+   if(rec.outage==null)return 'Kebutuhan padam belum ditentukan.';
+   if(role!=='all'&&x.level!=='IL3'&&x.unit!==userUnit)return `WO ini milik ${x.unit}. Unit pengguna simulasi ${userUnit}.`;
+   rec.step=rec.outage?'jalur':'siap';
+ });
+};
+const wfReturn=(id,reason)=>!reason?.trim()?'Isi alasan.':wfMove(id,'wo',WF_APPROVE,wfApprover(wfFind(id)||{}),'WO dikembalikan ke perencana',reason.trim(),(rec,x)=>{
+ if(role!=='all'&&x.level!=='IL3'&&x.unit!==userUnit)return `WO ini milik ${x.unit}. Unit pengguna simulasi ${userUnit}.`;
+ rec.step='susun';
+});
+const wfDate=v=>!/^\d{4}-\d{2}-\d{2}$/.test(v||'')||Number.isNaN(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v?'Isi tanggal yang benar.':v<TODAY?'Tanggal tidak boleh sebelum '+fmtD(TODAY)+'.':'';
+function wfReply(id,data){
+ const note=(data.note||'').trim(),date=data.date||'';
+ if(!['setuju','geser','batal'].includes(data.reply))return 'Pilih balasan JALUR.';
+ if(data.reply==='geser'){const bad=wfDate(date);if(bad)return bad;if(date===wfFind(id)?.due)return 'Tanggal usulan sama dengan jadwal sekarang.'}
+ if(data.reply!=='setuju'&&!note)return 'Isi alasan dari JALUR.';
+ const act={setuju:'JALUR menyetujui padam',geser:'JALUR meminta jadwal lain · '+(date&&fmtD(date)),batal:'JALUR membatalkan padam'}[data.reply];
+ return wfMove(id,'jalur',WF_PLAN,'perencana sebagai simulasi balasan JALUR',act,note,rec=>{
+   rec.step={setuju:'siap',geser:'geser',batal:'susun'}[data.reply];
+   rec.ask=data.reply==='geser'?{date,note}:null;
+ });
+}
+/* Jadwal baru kembali ke persetujuan WO; BPR 10.2.2.8 mengulang alur bila jadwal belum sesuai. */
+const wfReschedule=(id,date)=>wfDate(date)||wfMove(id,'geser',WF_PLAN,'perencana','Jadwal diubah',`${fmtD(wfFind(id)?.due)} → ${fmtD(date)}`,rec=>{
+ if(date===rec.due)return 'Pilih tanggal yang berbeda dari jadwal sekarang.';
+ rec.due=date;rec.ask=null;rec.step='wo';
+});
+const wfWait=step=>scheduleRows().filter(x=>wfActive(x)&&wfRec(x).step===step);
+/* Tahap yang tampil bergantung pada kebutuhan padam. */
+function wfFlow(x){
+ const rec=wfRec(x),o=rec.outage,at={susun:0,wo:1,jalur:2,geser:2,siap:3}[rec.step];
+ const steps=[['WO disusun','TL Perencanaan dan Pengusahaan (UPT) atau TL Jaringan dan Gardu Induk (ULTG)'],['Persetujuan WO',wfApprover(x)],
+  o===false?['Informasi ke JALUR','Dikirim otomatis, tidak menahan WO']:['Persetujuan padam',o==null?'Hanya bila perlu padam':'JALUR, dikoordinasikan dengan UP2B'],['Siap dilaksanakan',x.unit]];
+ return `<ol class="wfFlow" aria-label="Tahap persetujuan">${steps.map(([t,who],i)=>{const done=rec.step==='siap'||i<at,cur=!done&&i===at;return `<li class="${done?'done':cur?'cur':''}"${cur?' aria-current="step"':''}><span class="wfDot" aria-hidden="true">${done?'✓':i+1}</span><div><b>${t}</b><small>${safe(who)}</small></div></li>`}).join('')}</ol>`;
+}
+function wfAction(x){
+ const rec=wfRec(x),form=(name,body)=>`<form class="templateFieldGrid" data-wf-${name} novalidate>${body}${formError}</form>`;
+ const deny=(roles,who)=>{const d=wfDenied(x,roles,who);return d?`<p class="guard tplGuard" role="status" data-wf-guard><strong>Mode baca.</strong> ${safe(d)}</p>`:''};
+ if(rec.step==='siap')return `<p>${rec.outage?'WO dan padam sudah disetujui.':rec.outage===false?'WO sudah disetujui. JALUR hanya menerima informasi jadwal.':'WO sudah disetujui.'}</p><div class="templateActions"><a class="btn p" href="${safe(waHref(x.id))}">Buka daftar aset</a></div>`;
+ if(rec.step==='susun')return deny(WF_PLAN,'perencana')||form('submit',`${wfNoOutage(x)?`<input type="hidden" name="outage" value="0"><p class="tplHint" data-wf-nooutage>${safe(x.level)} dikerjakan saat peralatan beroperasi, tanpa padam.</p>`:`<label>Kebutuhan padam<select name="outage">${selectOptions([['','Pilih'],['1','Perlu padam'],['0','Tanpa padam']],rec.outage==null?'':rec.outage?'1':'0')}</select></label>`}<div class="templateActions"><button class="btn p">Ajukan WO</button></div>`);
+ if(rec.step==='wo')return deny(WF_APPROVE,wfApprover(x))||(role!=='all'&&x.level!=='IL3'&&x.unit!==userUnit?`<p class="guard tplGuard" role="status" data-wf-guard><strong>Mode baca.</strong> WO ini milik ${safe(x.unit)}. Unit pengguna simulasi ${safe(userUnit)}.</p>`:'')||
+  `<p class="tplHint">${rec.outage?'Setelah disetujui, jadwal dikirim ke JALUR dan WO menunggu persetujuan padam.':'Setelah disetujui, WO dapat dijalankan. JALUR menerima informasi jadwal.'}</p>`+form('decide',`<div class="templateActions"><button class="btn p">Setujui WO</button><button type="button" class="btn" data-wf-return>Kembalikan</button></div>`);
+ if(rec.step==='geser')return `<div class="waMsg"><b>Usulan JALUR ${fmtD(rec.ask.date)}</b> · ${safe(rec.ask.note)}</div>`+(deny(WF_PLAN,'perencana')||form('move',`<label>Tanggal rencana baru<input type="date" name="date" min="${TODAY}" value="${safe(rec.ask.date)}"></label><p class="tplHint">Jadwal baru kembali ke ${safe(wfApprover(x))} untuk disetujui.</p><div class="templateActions"><button class="btn p">Ubah jadwal</button></div>`));
+ return deny(WF_PLAN,'perencana sebagai simulasi balasan JALUR')||'<p class="tplHint">JALUR belum terhubung. Balasannya disimulasikan di sini.</p>'+form('reply',`<label>Balasan JALUR<select name="reply">${selectOptions([['','Pilih balasan'],['setuju','Disetujui'],['geser','Minta jadwal lain'],['batal','Dibatalkan']],'')}</select></label><label hidden>Tanggal usulan<input type="date" name="date" min="${TODAY}"></label><label hidden>Alasan<input name="note" maxlength="160"></label><div class="templateActions"><button class="btn p">Catat balasan</button></div>`);
+}
+function wfPage(id){
+ const x=wfFind(id);
+ if(!x)return guardPage('schedule','Jadwal tidak ditemukan','Periksa nomor jadwal.',[['Jadwal inspeksi','#/jadwal']]);
+ const rec=wfRec(x),ask=text=>`${text} <span class="b warn">Menunggu konfirmasi</span>`,back=`<a class="btn s backLink" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a>`;
+ const facts=P('Pekerjaan',`<div class="waHead"><span class="waLevel">${safe(x.level)}</span><div><b>${safe(x.asset)}</b><small>${safe(x.unit)} · ${safe(x.gi)} · ${safe(x.bay)||'Bay belum tercatat'}</small></div></div>${kv([['WO',x.wo==='—'?'Belum terbit':safe(x.wo)],['Asal WO',x.kind==='Periodik'?'Terbit otomatis dari jadwal periodik':'Dibuat dari kebutuhan kondisional'],['Tanggal rencana',fmtD(x.due)],['Kebutuhan padam',x.level!=='IL3'&&!wfNoOutage(x)?ask(wfOutage(x)+' · pengecualian baterai'):wfOutage(x)],['Status',wfBadge(x)]])}`);
+ if(!wfActive(x))return page('Persetujuan · '+x.id,[['Jadwal','#/jadwal'],['Persetujuan']],`${back}${facts}${P('Persetujuan',x.wo==='—'?`<p class="empty">WO belum terbit. Persetujuan dimulai setelah WO dibuat.</p><div class="templateActions"><a class="btn" href="${safe(rpHref(id))}">Susun kebutuhan dan terbitkan WO</a></div>`:'<p class="empty">Pekerjaan sudah terealisasi. Riwayat persetujuannya tidak tercatat pada data demo.</p>')}`);
+ return page('Persetujuan · '+x.wo,[['Jadwal','#/jadwal'],['Persetujuan']],`${back}${facts}${P('Tahap persetujuan',wfFlow(x))}${P(WF_STEP[rec.step][1],wfAction(x))}
+ ${P('Riwayat persetujuan',rec.log.length?auditTable(rec.log,'Riwayat persetujuan'):'<p class="empty">Status awal data demo. Belum ada kejadian di browser ini.</p>')}
+ <p class="tplHint">Urutan mengacu pada BPR UIT 10.2.2.2 dan 10.2.2.8 serta notulen MAS Transmisi 23–24 November 2026.${x.kind==='Kondisional'&&rec.outage?' Kondisi darurat diteruskan otomatis ke dispatcher; rinciannya masih dibahas dengan P2B.':''}</p>`);
+}
+function bindFlow(){
+ const id=decodeSafe(routeState().path.slice(2).split('/')[2]);
+ const done=(problem,message,form)=>{
+   if(!problem){toast(message,'ok');return renderAndFocusTemplate('main h1')}
+   const box=form?.querySelector('[data-form-error]');
+   if(!box)return toast(problem,'bad');
+   box.textContent=problem;box.hidden=false;
+ };
+ const on=(name,run,message)=>{const form=main.querySelector(`[data-wf-${name}]`);if(form)form.onsubmit=event=>{event.preventDefault();done(run(Object.fromEntries(new FormData(form))),message,form)};return form};
+ on('submit',d=>wfSubmit(id,d.outage),'WO diajukan.');
+ on('move',d=>wfReschedule(id,d.date),'Jadwal diubah.');
+ const reply=on('reply',d=>wfReply(id,d),'Balasan JALUR dicatat.');
+ if(reply)reply.elements.reply.onchange=event=>{const v=event.target.value;reply.elements.date.closest('label').hidden=v!=='geser';reply.elements.note.closest('label').hidden=!['geser','batal'].includes(v)};
+ const decide=on('decide',()=>wfApprove(id),'WO disetujui.'),back=main.querySelector('[data-wf-return]');
+ if(back)back.onclick=async()=>{const reason=await ask('Kembalikan WO','Alasan');if(reason!=null)done(wfReturn(id,reason),'WO dikembalikan.',decide)};
+}
 /* ---------- M10.1 · Dari WO ke aset ----------
    Pemeriksaan, laporan dan kendala dicatat per WO dan per aset di session.woAssets.
    Tidak menyentuh register, jadwal atau hasil ukur. Hasil kosong tetap kosong. */
@@ -5223,7 +5407,7 @@ function waWork(id){
  return a?{id,wo:w.id,unit:w.ultg,gi:a.gi,bay:a.bay,name:a.fn,level:w.scope?.level||'IL3',kind:'Dari formulir',date:w.date,st:w.status,assets:[a],form:woForm(w),run:session.runs.find(r=>r.wo===w.id)}:null;
 }
 const waCheck=(id,aid)=>session.woAssets[id]?.[aid]||{log:[]};
-const waDenied=w=>w.st==='Terealisasi'?'WO sudah terealisasi. Pemeriksaan aset tidak dapat diubah.':w.st==='Draf'?'WO masih draf.':fieldRoleReason()||(userUnit===w.unit?'':`Pekerjaan ini milik ${w.unit}. Unit pengguna simulasi ${userUnit}.`);
+const waDenied=w=>w.st==='Terealisasi'?'WO sudah terealisasi. Pemeriksaan aset tidak dapat diubah.':w.st==='Draf'?'WO masih draf.':fieldRoleReason()||(w.plan?wfHold(wfFind(w.id)):'')||(userUnit===w.unit?'':`Pekerjaan ini milik ${w.unit}. Unit pengguna simulasi ${userUnit}.`);
 function waState(c){
  if(c.report?.type==='tidakada')return ['bad','Aset tidak ada'];
  if(c.obstacle?.stop)return ['warn','Terkendala'];
@@ -5263,6 +5447,12 @@ function waClear(id,aid,key,reason){
  return waUpdate(id,aid,key==='report'?'Laporan ditarik':'Kendala selesai',reason.trim(),c=>{if(!c[key])return 'Tidak ada catatan aktif.';c[key]=null});
 }
 const waFamily=a=>scopeFamily(assetType(a));
+/* Satu WO per bay; aset dibagi per bidang dengan progres sendiri. */
+const waCrews=w=>[...Object.entries(WA_CREW),['lain','Bidang belum ditetapkan']].map(([key,label])=>({key,label,assets:w.assets.filter(a=>(WA_CREW[waFamily(a)]?waFamily(a):'lain')===key)})).filter(g=>g.assets.length);
+const waSent=(w,a)=>session.submits.some(x=>x.work===w.id&&x.aid===a.id&&x.status!=='returned');
+const waSeen=(w,a)=>waState(waCheck(w.id,a.id))[1]!=='Belum diperiksa';
+const waProgress=(w,list)=>`${list.filter(a=>waSeen(w,a)).length}/${list.length} diperiksa · ${list.filter(a=>waSent(w,a)).length}/${list.length} diajukan`;
+const waCrewHref=(id,from,key)=>{const h=waHref(id,from);return key?h+(h.includes('?')?'&':'?')+'bidang='+key:h};
 /* Formulir pengisian yang memang ada hari ini; selain itu dinyatakan belum tersedia. */
 const waEntry=(w,a)=>w.run?'#/isian/'+w.run.id:demoFleet.some(f=>f.id===a.id)?`#/aset/${a.id}/form?wo=${encodeURIComponent(w.id)}`:'';
 function waTemplate(w,a){
@@ -5287,11 +5477,12 @@ function waCard(w,a,denied){
   ['Laporan',last?.reportHref?`<a href="${safe(last.reportHref)}">Buka Laptek</a>`:waNone('Belum tersedia')],
   ['Indikasi dari hasil terakhir',!mapped?waNone('Belum dipetakan'):signals.length?waNote(`<a href="#/aset/${a.id}/hasil">${signals.length} indikasi</a>`,safe(signals[0].label)):'Tidak ada'],
   ['Bukti uji terakhir',last?.evidence?safe(last.evidence):waNone('Belum tersedia')]];
+ const more=['Fungsi','Lingkup','Petugas','Laporan','Indikasi dari hasil terakhir','Bukti uji terakhir'],row=([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
  const form2=(kind,title,body)=>`<details class="waForm"><summary>${title}</summary><form class="templateFieldGrid" data-wa-${kind} novalidate>${body}${formError}<div class="templateActions"><button class="btn">Simpan</button></div></form></details>`;
  return `<section class="panel waCard" data-wa-asset="${safe(a.id)}" aria-label="${safe(a.fn)}"><div class="pb"><header><div><h2>${safe(a.fn)}</h2><small>${safe(a.jenis)}</small></div><span class="b ${cls}" data-wa-state>${label}</span></header>
  ${c.report?`<div class="waMsg"><b>${WA_REPORT[c.report.type]}</b> · ${safe(c.report.text)}<small>${c.report.evidence?'Bukti: '+safe(c.report.evidence):'Bukti belum dilampirkan'} · menunggu tinjauan pengelola data aset</small>${denied?'':'<button type="button" class="btn s" data-wa-clear="report">Tarik laporan</button>'}</div>`:''}
  ${c.obstacle?`<div class="waMsg"><b>Kendala</b> · ${safe(c.obstacle.text)}<small>${c.obstacle.stop?'Tidak dapat dikerjakan sekarang':'Masih dapat dikerjakan'}</small>${denied?'':'<button type="button" class="btn s" data-wa-clear="obstacle">Kendala selesai</button>'}</div>`:''}
- <dl class="waFacts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+ <dl class="waFacts">${facts.filter(f=>!more.includes(f[0])).map(row).join('')}</dl><details class="waForm"><summary>Detail aset</summary><dl class="waFacts">${facts.filter(f=>more.includes(f[0])).map(row).join('')}</dl></details>
  ${stop?`<p class="tplWhy" data-wa-stop>${stop}</p>`:''}
  ${denied?'':`<div class="templateActions">${c.confirmed||c.report?'':'<button type="button" class="btn p" data-wa-confirm>Identitas sesuai</button>'}${stop?'':sent&&sent.status!=='returned'?`<a class="btn" href="${safe(srHref(sent))}">Buka hasil</a>`:entry?`<a class="btn${c.confirmed?' p':''}" href="${entry}" data-wa-entry>Buka form inspeksi</a>`:'<span class="dim" data-wa-noentry>Form pengisian untuk aset ini belum tersedia.</span>'}</div>
  ${form2('report',c.report?'Perbarui laporan ketidaksesuaian':'Laporkan ketidaksesuaian',`<label>Jenis<select name="type">${selectOptions([['','Pilih jenis'],...Object.entries(WA_REPORT)],c.report?.type||'')}</select></label><label>Yang ditemukan di lapangan<input name="text" maxlength="200"></label><label>Nomor foto atau dokumen (opsional)<input name="evidence" maxlength="80"></label>`)}
@@ -5303,13 +5494,14 @@ function waPage(id){
  if(!w)return guardPage('schedule','WO tidak ditemukan','Periksa nomor jadwal atau WO. Jadwal yang belum terbit belum punya daftar pekerjaan.',[['Jadwal inspeksi','#/jadwal']]);
  const denied=waDenied(w),mobile=routeState().params.get('dari')==='mobile',done=w.assets.filter(a=>waState(waCheck(id,a.id))[1]!=='Belum diperiksa').length;
  const plan=session.woPlans[id],draft=session.resPlans[id],tools=(plan?plan.lines:(draft?.lines||[]).filter(l=>l.on)).filter(l=>l.type==='TOOL');
- const ask=text=>`${text} <span class="b warn">Menunggu konfirmasi</span>`;
+ const crews=waCrews(w),want=routeState().params.get('bidang'),crew=crews.length>1&&crews.some(g=>g.key===want)?want:'',from=mobile?'mobile':'';
+ const tab=(key,label,list)=>`<a href="${safe(waCrewHref(id,from,key))}" data-wa-crew="${key}"${key===crew?' aria-current="true"':''}><b>${label}</b><small>${waProgress(w,list)}</small></a>`;
  return page('Aset pada '+w.wo,[['Jadwal','#/jadwal'],['Aset pada WO']],`<a class="btn s backLink" href="${mobile?'#/mobile':safe(scheduleHref('#/jadwal'))}">${mobile?'Kembali ke pekerjaan mobile':'Kembali ke jadwal'}</a>
  ${denied?`<p class="guard tplGuard" role="status" data-wa-guard><strong>Mode baca.</strong> ${safe(denied)}</p>`:''}
  ${P('Pekerjaan',`<div class="waHead"><span class="waLevel">${safe(w.level)}</span><div><b>${safe(w.name)}</b><small>${safe(w.unit)} · ${safe(w.gi)} · ${safe(w.bay)||'Bay belum tercatat'}</small></div></div>
- ${kv([['Status WO',safe(w.st)+' · '+safe(w.kind)],['Tanggal rencana',fmtD(w.date)],...(w.plan?[['Pengusul jadwal',ask('REN UPT, melalui JALUR')],['Penerbit WO',ask('ULTG')]]:[]),['Versi formulir pada WO',w.form?templateVersion(w.form):'Belum terikat'],
+ ${kv([['Status WO',safe(w.st)+' · '+safe(w.kind)],['Tanggal rencana',fmtD(w.date)],...(w.plan?[['Persetujuan',`${wfBadge(wfFind(id))} <a href="${safe(wfHref(id))}">Buka persetujuan</a>`],['Kebutuhan padam',wfOutage(wfFind(id))],...(crews.length>1?[['Pembagian WO','Satu WO per bay, dikerjakan per bidang']]:[])]:[]),['Versi formulir pada WO',w.form?templateVersion(w.form):'Belum terikat'],
   ...(w.plan?[['Kebutuhan alat',tools.length?tools.map(l=>`${safe(l.name)} · ${rpNum(plan?l.plan:rpTotal(l,draft.assets))} ${safe(l.unit)}`).join('<br>')+(plan?'':'<br><small>Dari rencana draf</small>'):`${plan||draft?.lines.length?'Tidak ada alat dalam rencana':'Belum disusun'} · <a href="${safe(plan?rwHref(id):rpHref(id))}">Buka kebutuhan</a>`]]:[])])}`)}
- ${w.assets.length?`<div class="waCount" role="status"><b>${done} dari ${w.assets.length} aset diperiksa</b><span>Setiap aset dicatat terpisah. Laporan pada satu aset tidak menghentikan aset lain.</span></div>${w.assets.map(a=>waCard(w,a,denied)).join('')}`:
+ ${w.assets.length?`<div class="waCount" role="status"><b>${done} dari ${w.assets.length} aset diperiksa</b><span>Setiap aset dicatat terpisah. Laporan pada satu aset tidak menghentikan aset lain.</span></div>${crews.length>1?`<nav class="waCrews" aria-label="Bidang">${tab('','Semua bidang',w.assets)}${crews.map(g=>tab(g.key,g.label,g.assets)).join('')}</nav>`:''}${crews.filter(g=>!crew||g.key===crew).map(g=>`${crews.length>1?`<h2 class="waCrewHead">${g.label}</h2>`:''}${g.assets.map(a=>waCard(w,a,denied)).join('')}`).join('')}`:
   P('Aset',`<p class="empty" data-wa-empty>Daftar aset belum tercatat pada WO ini. ${w.locationId?`WO ini merujuk posisi ${safe(w.locationId)}, bukan aset tertentu.`:`Jadwal hanya menyebut "${safe(w.name)}".`}</p><div class="deskLinks">${w.plan?`<a class="btn" href="${safe(scheduleHref('#/riwayat/wo/'+encodeURIComponent(id)))}">Riwayat teknis WO</a>`:''}${w.task?.blk&&!denied?`<a class="btn" href="${safe(scheduleHref('#/mobile/work/'+w.task.blk))}">Buka formulir</a>`:''}</div>`)}
  <p class="tplHint">Laporan dari halaman ini tidak mengubah register aset, jadwal atau hasil uji.</p>`);
 }
@@ -5394,10 +5586,10 @@ function prepSet(key,change){
 const prepSave=(key,values)=>prepSet(key,p=>{if(p.confirmed)return 'Persiapan sudah dikonfirmasi.';Object.assign(p.v,values)});
 /* filled: fasa yang sudah punya hasil dan tidak boleh dilepas. */
 const prepConfirm=(key,profile,values,filled=[])=>{
- const problem=prepProblem(profile,values),lost=PREP[profile].phases?filled.filter(x=>!values.fasa?.includes(x)):[];
+ const problem=prepProblem(profile,values)||rlWhyProblem(key,profile,values),lost=PREP[profile].phases?filled.filter(x=>!values.fasa?.includes(x)):[];
  if(problem)return problem;
  if(lost.length)return {k:'fasa',text:`Fasa ${lost.join(', ')} sudah punya hasil. Kosongkan hasilnya sebelum melepas fasa.`};
- const text=prepSet(key,p=>{const change=PREP[profile].relay&&p.prev&&filled.length?rlReview(profile,p.prev,values):null;if(change)p.review={...change,fns:[...new Set([...(p.review?.fns||[]),...change.fns])],changes:[...(p.review?.changes||[]),...change.changes]};Object.assign(p.v,values);p.confirmed=auditEntry('Persiapan dikonfirmasi');p.log.push(auditEntry('Persiapan dikonfirmasi',PREP[profile].before.filter(f=>p.v[f.k]).map(f=>f.l+': '+p.v[f.k]).join('; ')))});
+ const text=prepSet(key,p=>{const change=PREP[profile].relay&&p.prev&&filled.length?rlReview(profile,p.prev,values):null;if(change)p.review={...change,fns:[...new Set([...(p.review?.fns||[]),...change.fns])],changes:[...(p.review?.changes||[]),...change.changes]};Object.assign(p.v,values);p.setting=rlRecord(key,profile,p.v);p.confirmed=auditEntry('Persiapan dikonfirmasi');p.log.push(auditEntry('Persiapan dikonfirmasi',PREP[profile].before.filter(f=>p.v[f.k]).map(f=>f.l+': '+p.v[f.k]).join('; ')))});
  return text?{text}:null;
 };
 const prepReopen=key=>prepSet(key,p=>{if(!p.confirmed)return 'Persiapan belum dikonfirmasi.';p.prev={...p.v};p.confirmed=null;p.log.push(auditEntry('Persiapan dibuka lagi'))});
@@ -5411,10 +5603,10 @@ function prepField(f,v,off){
 }
 /* readonly: sesi tersimpan. Komponen ini dipakai form aset, sesi formulir dan blok mobile. */
 function prepHtml(key,profile,identity,{readonly=false,data}={}){
- const x=PREP[profile],p=data||prepOf(key),denied=prepDenied(key),off=denied?'disabled':'',gap=prepProblem(profile,p.v);
+ const x=PREP[profile],p=data||prepOf(key),denied=prepDenied(key),off=denied?'disabled':'',gap=prepProblem(profile,p.v)||rlWhyProblem(key,profile,p.v);
  const wrap=(state,body)=>`<section class="prep" data-prep-key="${safe(key)}" data-profile="${profile}" aria-label="Persiapan ${x.name}"><header><h3>Persiapan · ${x.name}</h3>${state}</header>${body}</section>`;
  const log=p.log.length?`<details><summary>Riwayat persiapan (${p.log.length})</summary>${auditTable(p.log,'Riwayat persiapan')}</details>`:'';
- const facts=()=>`<dl class="waFacts">${[['Identitas',safe(identity)],...(x.phases?[['Fasa yang diuji',safe((p.v.fasa||[]).join(', '))]]:[]),...x.before.map(f=>[f.l,prepValue(f,p.v[f.k])])].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${p.v.ref==='Belum tersedia'?'<p class="tplHint">Tanpa nilai referensi, hasil dicatat sebagai Not Assessed.</p>':''}`;
+ const facts=()=>`<dl class="waFacts">${[['Identitas',safe(identity)],...(x.phases?[['Fasa yang diuji',safe((p.v.fasa||[]).join(', '))]]:[]),...x.before.map(f=>[f.l,prepValue(f,p.v[f.k])])].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${p.v.ref==='Belum tersedia'?'<p class="tplHint">Tanpa nilai referensi, hasil dicatat sebagai Not Assessed.</p>':''}${rlNote(p.setting)}`;
  if(readonly)return p.confirmed?wrap('<span class="b ok">Dikonfirmasi</span>',`${facts()}${prepDuringHtml(key,profile,true,p)}<p class="tplHint">${safe(p.confirmed.by)} · ${prepTime(p.confirmed.at)}</p>`):'<p class="tplHint" data-prep-legacy>Sesi ini dibuat sebelum data persiapan dicatat.</p>';
  if(p.obstacle)return wrap('<span class="b warn">Terkendala</span>',`<div class="waMsg"><b>Kendala</b> · ${safe(p.obstacle.text)}<small>${safe(p.obstacle.by)} · ${prepTime(p.obstacle.at)}. Hasil ukur tetap kosong atau seperti terakhir disimpan.</small>${denied?'':'<button type="button" class="btn s" data-prep-resume>Kendala selesai</button>'}</div>${log}`);
  const obstacle=denied?'':`<details data-prep-stop><summary>Catat kendala</summary><div class="templateFieldGrid"><label>Uraian kendala<input data-prep-obstacle maxlength="200"></label></div><div class="templateActions"><button type="button" class="btn" data-prep-stop-save>Simpan kendala</button></div></details>`;
@@ -5423,7 +5615,7 @@ function prepHtml(key,profile,identity,{readonly=false,data}={}){
  <label class="prepCheck"><input type="checkbox" data-prep-k="sesuai" ${p.v.sesuai?'checked':''} ${off}><span>Identitas di lapangan sesuai: <b>${safe(identity)}</b></span></label>
  ${x.phases?`<fieldset class="prepPhase"><legend>Fasa yang diuji</legend>${['R','S','T'].map(f=>`<label><input type="checkbox" data-prep-phase value="${f}" ${p.v.fasa?.includes(f)?'checked':''} ${off}> ${f}</label>`).join('')}</fieldset>`:''}
  <div class="templateFieldGrid">${x.before.map(f=>prepField(f,p.v[f.k],off)).join('')}</div>
- ${x.relay?'<p class="tplHint">Isi setting yang terbaca pada relai saat ini. Riwayat tidak diisikan otomatis.</p>'+rlCompare(key,profile,p.v):''}
+ ${x.relay?'<p class="tplHint">Isi setting yang terbaca pada relai saat ini. Riwayat tidak diisikan otomatis.</p>'+rlWhy(key,profile,p.v,off)+rlCompare(key,profile,p.v):''}
  <p class="templateError" role="alert" data-prep-error hidden></p>
  ${denied?'':'<div class="templateActions"><button type="button" class="btn p" data-prep-confirm>Konfirmasi persiapan</button></div>'}${obstacle}${log}
  <p class="prepGate" data-prep-gate>Input hasil terbuka setelah persiapan dikonfirmasi.${denied?'':`${gap?` <button type="button" class="mlink" data-prep-go="${gap.k}">Lengkapi: ${gap.l}</button> atau`:' Bila belum bisa diuji,'} <button type="button" class="mlink" data-prep-go="kendala">catat kendala</button>`}</p>`);
@@ -5442,8 +5634,15 @@ function bindPrep(){
    const focus=k=>{const el=find(k);if(!el)return;if(k==='kendala')el.closest('details').open=true;el.focus();el.scrollIntoView({block:'center'})};
    const done=(problem,message)=>{if(problem)return error(problem);toast(message,'ok');renderAndFocusTemplate(`[data-prep-key="${CSS.escape(key)}"] h3`)};
    const read=()=>({...Object.fromEntries([...box.querySelectorAll('[data-prep-k]')].map(e=>[e.dataset.prepK,e.type==='checkbox'?e.checked:e.value.trim()])),...(PREP[profile].phases?{fasa:[...box.querySelectorAll('[data-prep-phase]:checked')].map(e=>e.value)}:{})});
-   box.querySelectorAll('[data-prep-k],[data-prep-phase]').forEach(e=>e.onchange=()=>{const problem=prepSave(key,read());if(problem)error(problem)});
-   box.querySelectorAll('[data-prep-go]').forEach(b=>b.onclick=()=>focus((b.dataset.prepGo==='kendala'?null:prepProblem(profile,read())?.k)||b.dataset.prepGo));
+   box.querySelectorAll('[data-prep-k],[data-prep-phase]').forEach(e=>e.onchange=()=>{
+     const v=read(),problem=prepSave(key,v),why=box.querySelector('[data-rl-change]');
+     if(problem)error(problem);
+     if(!why)return;
+     const list=rlChanges(key,profile,v);
+     why.hidden=!list.length;why.querySelector('[data-rl-list]').innerHTML=list.map(x=>`<li>${safe(x)}</li>`).join('');
+     why.querySelector('[data-prep-k=ubahNo]').closest('label').hidden=v.ubah!=='laptek';
+   });
+   box.querySelectorAll('[data-prep-go]').forEach(b=>b.onclick=()=>focus((b.dataset.prepGo==='kendala'?null:(prepProblem(profile,read())||rlWhyProblem(key,profile,read()))?.k)||b.dataset.prepGo));
    const on=(sel,fn)=>{const el=box.querySelector(sel);if(el)el.onclick=fn};
    on('[data-prep-confirm]',()=>{
      const scope=box.closest('[data-prep-scope]')||main,filled=[...new Set([...scope.querySelectorAll('[data-phase]')].filter(e=>e.value?.trim()).map(e=>e.dataset.phase))];
@@ -5554,7 +5753,7 @@ function issuesOf(a,s,previous){
 function srIssues(x){
  if(x.src!=='aset')return null;
  const s=srSession(x),a=assetRows.find(y=>y.id===x.aid);
- return issuesOf(a,s,previousComparable(s).s);
+ return [...x.prep.map(([k])=>srPrepOf(x,k).setting).filter(y=>y?.state==='tanpa').map(y=>({type:'Setting',label:'Perubahan setting belum terjelaskan · '+y.changes.join('; ')})),...issuesOf(a,s,previousComparable(s).s)];
 }
 function fleetSubmit(id,aid){
  const w=waWork(id),a=w?.assets.find(x=>x.id===aid);
@@ -5805,9 +6004,47 @@ function rlReview(profile,before,after){
  return changes.length?{at:new Date().toISOString(),fns,changes:changes.map(f=>`${f.l}: ${before[f.k]||'kosong'} → ${after[f.k]||'kosong'}`)}:null;
 }
 const prepReviewed=key=>prepSet(key,p=>{if(!p.review)return 'Tidak ada evaluasi yang perlu diperiksa.';p.log.push(auditEntry('Evaluasi diperiksa ulang',p.review.fns.join(', ')));p.review=null});
+/* Setting yang terbaca dibandingkan dengan inspeksi terverifikasi terakhir. Perbedaan perlu Laptek penggantian atau perbaikan;
+   tanpa Laptek, perubahan ditandai belum terjelaskan. Ini bukan bukti bahwa setting disetujui. */
+const RL_AMP=['pickup','z1','iset','isetN','hs'],RL_SKIP=['basis','imax'];
+const RL_WHY={laptek:'Ada Laptek penggantian atau perbaikan',tanpa:'Laptek tidak ditemukan'};
+function rlPrev(key){
+ const run=key.startsWith('run:')&&session.runs.find(x=>x.id===key.split(':')[1]),aid=key.startsWith('aset:')?key.slice(5).split('@')[0]:run?run.aid:'',a=assetRows.find(x=>x.id===aid);
+ const last=a&&latestVerified(a.id,fnKeyOf(a));
+ return last?.pv?last:null;
+}
+function rlDiff(profile,old,now){
+ return PREP[profile].before.filter(f=>!RL_SKIP.includes(f.k)&&(RL_SHARED.includes(f.k)||RL_FN[profile][f.k])).map(f=>{
+   const val=v=>{const text=String(v[f.k]??'').trim();if(!text)return null;return f.t==='ratio'?rlRatio(text):f.t!=='num'?text:RL_AMP.includes(f.k)?rlSec(v,f.k):sdQuantity(text)},a=val(old),b=val(now);
+   if(a==null||b==null||(typeof a==='number'?Math.abs(a-b)<=1e-6*Math.abs(a):a===b))return null;
+   const show=v=>RL_AMP.includes(f.k)?rsNum(rlSec(v,f.k),{})+' '+f.u+(v.basis==='Primer'?' sekunder':''):v[f.k]+(f.u?' '+f.u:'');
+   return `${f.l}: ${show(old)} → ${show(now)}`;
+ }).filter(Boolean);
+}
+const rlChanges=(key,profile,v)=>{const last=PREP[profile].relay&&rlPrev(key);return last?rlDiff(profile,last.pv,v):[]};
+function rlWhyProblem(key,profile,v){
+ if(!rlChanges(key,profile,v).length)return null;
+ if(!RL_WHY[v.ubah])return {k:'ubah',text:'Setting berbeda dari inspeksi sebelumnya. Pilih penjelasannya.',l:'Penjelasan perubahan'};
+ if(v.ubah==='laptek'&&!v.ubahNo?.trim())return {k:'ubahNo',text:'Isi nomor Laptek penggantian atau perbaikan.',l:'Nomor Laptek'};
+ return null;
+}
+/* Disimpan saat konfirmasi agar verifikator melihat pembanding yang sama. */
+function rlRecord(key,profile,v){
+ const last=PREP[profile].relay&&rlPrev(key);
+ if(!PREP[profile].relay)return null;
+ if(!last)return {state:'awal'};
+ const changes=rlDiff(profile,last.pv,v),base={sid:last.sid,date:last.date};
+ return changes.length?{...base,state:v.ubah,changes,no:v.ubah==='laptek'?v.ubahNo.trim():''}:{...base,state:'sama'};
+}
+const RL_STATE={awal:['na','Belum ada pembanding'],sama:['ok','Sama dengan inspeksi sebelumnya'],laptek:['ok','Berubah, ada Laptek'],tanpa:['warn','Perubahan setting belum terjelaskan']};
+const rlNote=s=>s?`<div class="waMsg" data-rl-state="${s.state}"><span class="b ${RL_STATE[s.state][0]}">${RL_STATE[s.state][1]}</span>${s.no?` ${safe(s.no)}`:''}<small>${s.sid?`Pembanding ${safe(s.sid)} · ${fmtD(s.date)}. `:'Inspeksi terverifikasi sebelumnya tidak mencatat setting. '}${(s.changes||[]).map(safe).join('; ')}${s.changes?'. ':''}Setting disetujui: belum tersedia.</small></div>`:'';
+const rlWhy=(key,profile,v,off)=>{
+ const list=rlChanges(key,profile,v);
+ return `<div class="waMsg" data-rl-change ${list.length?'':'hidden'}><b>Setting berbeda dari inspeksi sebelumnya</b><ul data-rl-list>${list.map(x=>`<li>${safe(x)}</li>`).join('')}</ul><div class="templateFieldGrid"><label>Penjelasan perubahan<select data-prep-k="ubah" ${off}>${selectOptions([['','Pilih'],...Object.entries(RL_WHY)],v.ubah||'')}</select></label><label ${v.ubah==='laptek'?'':'hidden'}>Nomor Laptek<input data-prep-k="ubahNo" maxlength="80" value="${safe(v.ubahNo||'')}" ${off}></label></div></div>`;
+};
 /* Pembanding baca: setting pada sesi terverifikasi terakhir dan dokumen disetujui. */
 function rlCompare(key,profile,pv){
- const aid=key.startsWith('aset:')?key.slice(5).split('@')[0]:'',a=assetRows.find(x=>x.id===aid),last=a&&latestVerified(a.id,fnKeyOf(a)),old=last?.pv;
+ const last=rlPrev(key),old=last?.pv;
  return `<details class="rlRef"><summary>Pembanding setting</summary><table class="sdTable" aria-label="Pembanding setting"><thead><tr><th>Setting</th><th>Sesi terverifikasi terakhir</th><th>Dokumen disetujui</th></tr></thead><tbody>${PREP[profile].before.filter(f=>RL_SHARED.includes(f.k)||RL_FN[profile][f.k]).map(f=>`<tr><td>${f.l}</td><td data-label="Sesi terakhir">${old?.[f.k]?safe(old[f.k])+(f.u?' '+f.u:''):'<span class="dim">Belum tercatat</span>'}</td><td data-label="Disetujui"><span class="dim">Belum tersedia</span></td></tr>`).join('')}</tbody></table>
  <p class="tplHint">${last?safe(last.sid)+' · '+fmtD(last.date)+'. ':''}Kesesuaian terhadap dokumen disetujui: Not Assessed.</p></details>`;
 }
@@ -6528,6 +6765,7 @@ function bindReview(key,sub){
  bindPlan();
  bindActual();
  bindWork();
+ bindFlow();
  bindPrep();
  bindSubmit();
  bindResult();
@@ -6761,7 +6999,7 @@ function render(){
    if(location.hash===target)render();else location.hash=target;
  };document.getElementById('rail').innerHTML=`<div class="logo"><b></b>PLN</div>`+navRailHtml(key)+roleSimHtml();document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{const focus=main.querySelector('.picked button')?.dataset.focusAsset;
  if(role!==b.dataset.role){if(focus)deskState.focus=focus;deskState.filter='all';saveDesk()}
- role=b.dataset.role;localStorage.setItem('pi-role',role);render()});document.querySelector('[data-unit-sim]').onchange=e=>{userUnit=e.target.value;localStorage.setItem('pi-unit',userUnit);render()};document.querySelector('[data-notes]').onclick=()=>{const on=document.body.classList.toggle('notes');localStorage.setItem('pi-notes',on?'1':'0');render()};
+ role=b.dataset.role;localStorage.setItem('pi-role',role);if(['eng','eam'].includes(role))setPersp(role);render()});document.querySelector('[data-unit-sim]').onchange=e=>{userUnit=e.target.value;localStorage.setItem('pi-unit',userUnit);render()};document.querySelector('[data-notes]').onclick=()=>{const on=document.body.classList.toggle('notes');localStorage.setItem('pi-notes',on?'1':'0');render()};
  document.body.classList.toggle('home',!blocked&&key==='/');
  /* ID dan tanggal pendek tidak dipatahkan di tanda hubung. */
  main.querySelectorAll('td,td a').forEach(e=>{const t=e.textContent.trim();if(!e.closest('.a4')&&t.length<21&&/^[\w./]+(-[\w./]+)+$/.test(t))e.classList.add('nw')});
