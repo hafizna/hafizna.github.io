@@ -753,6 +753,16 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cb
 @media(max-width:720px){.sdFilters{grid-template-columns:1fr 1fr}.sdFilters label:first-child{grid-column:1/-1}.sdFilters :is(input,select),.sdDate input,.sdTable .btn,.sdNew :is(input,select,.btn),#sd-plan :is(input,.btn),#sd-status :is(input,.btn){min-height:44px}
  .sdTable,.sdTable tbody{display:block}.sdTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sdTable tr:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
  .panel table.sdTable:not(.strip) td{display:block;border:0;padding:0;min-width:0;height:auto;font-size:13px;text-align:left;overflow-wrap:anywhere}.sdTable td:first-child{grid-column:1/-1}.sdTable td:first-child small{display:inline;margin-left:8px}[aria-label="Katalog sumber daya"] :is([data-label=Tipe] small,[data-label="Dipakai WO"],[data-label=Satuan]){display:none!important}[aria-label="Pemetaan yang menunggu RTM"] [data-label="Belum jelas"]{grid-column:1/-1}[aria-label="Rencana draf"] td:last-child{align-self:center;justify-self:end}.sdTable td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--mut)}}
+/* M9.2 rencana kebutuhan */
+.backLink{margin-bottom:14px}.rpTpl select{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font:inherit}.kv+.sdTable{margin-top:14px}#rt-form .templateFieldGrid{margin-top:16px}.rpUse input{flex:none}.sdTable .rpUse small{display:block!important;margin-left:0!important}
+.rpHead{display:grid;grid-template-columns:1fr 1fr;gap:24px}.rpTpl{display:grid;gap:8px;align-content:start;justify-items:start}.rpTpl label{display:grid;gap:5px;font-weight:600;width:100%}.rpTpl select{width:100%;min-width:0;min-height:38px}
+#rp-form>.sdDate{margin-right:10px}#rp-form>.sdDate input{width:64px}
+.rpTable :is(input:not([type=checkbox]),select){border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;font:inherit;background:#fff;min-width:0;min-height:36px}.rpTable [aria-invalid]{border-color:#c0392b!important;outline:2px solid #f5c6c0}.rpTable :disabled{background:#f6f6f3;color:var(--mut)}
+.rpQty{display:inline-flex;gap:8px;align-items:center}.rpQty label{display:inline-flex;gap:6px;align-items:center}.rpQty input{width:58px;text-align:right}.rpQty i{font-style:normal;color:var(--mut)}.rpTable [name=reason]{width:100%}
+.rpUse{display:inline-flex;gap:10px;align-items:flex-start;margin-right:8px}.rpUse input{margin-top:3px}.rpUse b{font-weight:600}.rpOff :is(.rpUse b,[data-rp-total]){color:var(--mut);font-weight:400}.rpOff :is(.rpQty,select){opacity:.5}
+.rpSum{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:16px 0;padding-top:14px;border-top:1px solid var(--line)}.rpSum:empty{display:none}.rpSum h3{font-size:13px;margin:0 0 4px;color:var(--mut)}.rpSum ul,.rtVers{list-style:none;margin:0;padding:0}.rpSum li,.rtVers li{padding:3px 0;font-size:13.5px}.rpSum small{color:var(--mut)}
+#rp-form [data-rp-dirty]{color:#7a4b06;font-size:13px}#rp-add [hidden]{display:none}
+@media(max-width:720px){.rpHead{grid-template-columns:minmax(0,1fr)}.rpSum{grid-template-columns:1fr 1fr}.panel table.rpTable:not(.strip) tr{grid-template-columns:1fr 1fr}.rpTable :is([data-label=Kebutuhan],[data-label=Alasan]){grid-column:1/-1}.rpTable :is(input:not([type=checkbox]),select),.rpTpl :is(select,.btn),#rp-form :is(.btn,.in),#rp-add :is(input,select,.btn),#rt-form :is(input:not([type=checkbox]),.btn){min-height:44px}.rpUse{min-height:44px}.rpUse input,.rpTable [name=opt]{width:20px;height:20px}}
 /* M8.6 applicability */
 .ruleRow{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;padding:8px 0;border-top:1px solid var(--line)}.ruleRow small{font-weight:400;color:var(--mut)}.ruleRow>div{display:flex;flex-wrap:wrap;gap:4px 18px}
 .chkOpt{display:inline-flex;gap:6px;align-items:center;min-height:32px;font-size:13.5px}
@@ -1019,6 +1029,7 @@ const SCHED=(()=>{const cats=[['Relai OCR/GFR','IL3'],['Trafo Tenaga','IL2'],['P
  out.push({id:'JDW-0142',wo:'WO-PI-DEMO-0142',unit:'ULTG CAKRAWALA',gi:ORG.gi,asset:'Relai OCR/GFR',level:'IL3',kind:'Periodik',due:'2026-04-20',st:'Terealisasi',outage:true,conflict:false,get verif(){return session.status},resched:false,ins:'INS-DEMO-0142',assetId:'A-OCR-HV',bay:ORG.bay});
  out.push({id:'JDW-0157',wo:'WO-PI-DEMO-0157',unit:'ULTG CAKRAWALA',gi:ORG.gi,asset:'Kapasitor',level:'IL3',kind:'Kondisional',due:'2026-12-14',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
  out.push({id:'JDW-0161',wo:'—',unit:'ULTG DEMO-A',gi:'GI DEMO-A',asset:'PMT 150 kV',level:'IL3',kind:'Kondisional',due:'2026-12-28',st:'Belum terbit',outage:true,conflict:true,verif:'—',resched:false});
+ out.push({id:'JDW-0301',wo:'—',unit:'ULTG DEMO-B',gi:'GI DEMO-B 150 kV',asset:'Trafo Tenaga · IBT',level:'IL3',kind:'Periodik',due:'2027-03-09',st:'Belum terbit',outage:true,conflict:false,verif:'—',resched:false});
  // Fixture penerimaan. Enam jadwal berbagi cakupan Uji B pada Desember.
  const checks=[
   ['01','2026-12-02','Terealisasi'],['02','2026-12-11','Terealisasi'],
@@ -2408,7 +2419,8 @@ function findingsTable(){return P('Temuan & Tindak Lanjut',`<table><tr><th>No</t
  <div class="prov">Sesuai batas proses PLN: formulir inspeksi menyimpan satu himpunan hasil. Penggantian/perbaikan adalah proses terpisah dengan BA penggantian sendiri; hasil uji setelahnya adalah sesi baru yang ditautkan, bukan menimpa hasil inspeksi.</div>`);}
 R['/temuan']=()=>page('Temuan & Tindak Lanjut',[['Temuan & Tindak Lanjut']],`${exc().length?statusLine():''}<div class="g">${findingsTable()}${exc().length?P('TL-DEMO-0031 — jejak',`<ol style="padding-left:18px;line-height:1.8"><li>Data uji: <a href="#/hasil">INS-DEMO-0142 · OCR HV · ${ocrEvidence()}</a></li><li>Verifikasi · ${badge()}</li><li><a href="#/ffe/FFE-DEMO-006">${locked()?'Tiket FFE':'Pratinjau FFE'}</a></li><li>Belum ada WO tindak lanjut tertaut. Penggantian diproses terpisah.</li></ol>`):P('Evaluasi OCR',ocrEvidence())}</div>`);
 
-R['/jadwal']=()=>{
+R['/jadwal']=(sub,id)=>{
+ if(sub==='kebutuhan')return rpPage(decodeSafe(id));
  const {params}=routeState();
  const jdF={level:params.get('level')||'',kind:params.get('kind')||'',st:(params.get('st')||'').replace('Kedaluwarsa','Terlambat'),conflict:params.get('conflict')==='1'};
  const scoped=scheduleRows();
@@ -2418,12 +2430,12 @@ R['/jadwal']=()=>{
  <div class="segwrap"><span class="seglab" id="jdStLab">Status jadwal</span><div class="seg" role="group" aria-labelledby="jdStLab">${['','Belum terbit','Terbit','Terealisasi','Terlambat'].map(v=>`<button type="button" data-jd-seg="st" data-v="${v}" aria-pressed="${jdF.st===v}">${v||'Semua'}</button>`).join('')}</div></div>
  <button type="button" class="sw" role="switch" data-jd-conf aria-checked="${jdF.conflict}"><span class="swt" aria-hidden="true"></span>Hanya jadwal konflik padam</button>
  <button class="btn s" data-jdreset><i class="ri-restart-line"></i> Reset</button><span class="note" role="status">${rows.length} dari ${scoped.length} jadwal dalam cakupan${jdF.conflict?' · hanya konflik':''}</span></div>
- ${P('Jadwal',`<div class="gridScroll"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Tanggal rencana</th><th>Status</th><th>Padam</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td>${x.outage==null?'Belum dikonfirmasi':x.outage?'JALUR':'—'}</td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:x.st==='Belum terbit'?'<span class="b na" title="Penerbitan WO belum disimulasikan">Belum terbit</span>':''}</td></tr>`).join('')}</table></div>`)}`)};
+ ${P('Jadwal',`<div class="gridScroll"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Tanggal rencana</th><th>Status</th><th>Padam</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td>${x.outage==null?'Belum dikonfirmasi':x.outage?'JALUR':'—'}</td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:x.st==='Belum terbit'?'<span class="b na" title="Penerbitan WO belum disimulasikan">Belum terbit</span>':''}${x.st==='Terealisasi'&&!session.resPlans[x.id]?'':` <a class="btn s" href="${safe(rpHref(x.id))}" aria-label="Kebutuhan ${x.id}"><i class="ri-list-check-2"></i> Kebutuhan</a>`}</td></tr>`).join('')}</table></div>`)}`)};
 const PREP_FLOW=['Jadwal','Persiapan','Identifikasi aset','Pelaksanaan','Review','Submit'];
 window.openPrep=(id='JDW-0157')=>{const x=SCHED.find(y=>y.id===id);if(!x)return;const task=MWO.find(w=>w.wo===x.wo&&w.gi===x.gi);const ocr=x.ins===ASSETS[0].ins;const d=document.getElementById('drawer');
  d.innerHTML=`<div class="hd"><h3>Persiapan · ${x.id}</h3><button class="btn s" aria-label="Tutup panel" onclick="drawer.classList.remove('on')">✕</button></div>
  <ol class="pflow">${PREP_FLOW.map((t,i)=>`<li class="${i<1?'done':i===1?'cur':''}">${t}</li>`).join('')}</ol>
- ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],...(x.assetId&&assetRows.some(a=>a.id===x.assetId)?[['Pemilihan formulir',`<a href="#/master/form/pilih?objek=${x.assetId}&tanggal=${x.due}&il=${x.level}" onclick="drawer.classList.remove('on')">Periksa formulir yang berlaku</a>`]]:[]),['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit']])}
+ ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],...(x.assetId&&assetRows.some(a=>a.id===x.assetId)?[['Pemilihan formulir',`<a href="#/master/form/pilih?objek=${x.assetId}&tanggal=${x.due}&il=${x.level}" onclick="drawer.classList.remove('on')">Periksa formulir yang berlaku</a>`]]:[]),['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit'],['Kebutuhan sumber daya',`<a href="${safe(rpHref(x.id))}" onclick="drawer.classList.remove('on')">${session.resPlans[x.id]?'Buka rencana draf':'Susun rencana'}</a>`]])}
  <h4>Riwayat inspeksi</h4><p>${x.wo==='—'?'WO belum terbit':`<a href="${safe(workHistoryHref(x))}">Riwayat teknis · ${safe(x.wo)}</a>`}</p>
  <h4>Temuan & tindak lanjut terbuka</h4>${ocr&&exc().length?`<div class="exc-box">TL-DEMO-0031 · ${ocrEvidence()}</div>`:'<p>Tidak ada</p>'}
  <h4>Setting</h4>${kv([['Terpasang',ocr?'v3 (2026-04-20)':'—'],['Disetujui','Belum tersedia']])}
@@ -2432,7 +2444,7 @@ window.openPrep=(id='JDW-0157')=>{const x=SCHED.find(y=>y.id===id);if(!x)return;
 
 R['/master']=(sub,mode,id)=>{
  const G=[['form','Katalog formulir'],['periode','Katalog periode'],['sd','Sumber daya'],['cgi','Critical GI']];
- const M={periode:()=>`${P('Katalog periode item uji (Kepdir 520)',periodCatalog()+'<p class="note">Periode melekat pada item uji. Validasi formulir memakai katalog ini; IL3 bisa 3 bulanan s.d. 6 tahunan tergantung item, bukan satu periode per level. Kriteria diringkas dari buku pedoman di Drive pengguna dan dirujuk per tabel; dokumen asli tidak disalin.</p>')}`,sd:()=>`${P('Katalog sumber daya WO',masterSD())}`,cgi:()=>`${P('Master Critical GI (sintetis)',critGI())}`};
+ const M={periode:()=>`${P('Katalog periode item uji (Kepdir 520)',periodCatalog()+'<p class="note">Periode melekat pada item uji. Validasi formulir memakai katalog ini; IL3 bisa 3 bulanan s.d. 6 tahunan tergantung item, bukan satu periode per level. Kriteria diringkas dari buku pedoman di Drive pengguna dan dirujuk per tabel; dokumen asli tidak disalin.</p>')}`,sd:()=>P('Katalog sumber daya WO',masterSD())+P('Template kebutuhan',rtTable())+P('Rencana kebutuhan',rpTable(rpPlans())),cgi:()=>`${P('Master Critical GI (sintetis)',critGI())}`};
  if(sub==='sd'&&mode)return sdRoute(mode,id);
  if(Object.hasOwn(M,sub))return page('Master inspeksi',[['Master'],[G.find(row=>row[0]===sub)[1]]],STABS('#/master',G,sub)+M[sub]());
  const back=`<a class="btn s" href="${safe(catalogHref())}">Kembali ke katalog</a>`;
@@ -4531,17 +4543,17 @@ const SD_SEED=[
  {src:'sapmm',code:'DEMO-MAT-002',type:'ITEM',name:'Minyak isolasi',unit:'liter',turunan:'GI / retur',from:'2025-01-01'},
  {src:'sapmm',code:'DEMO-MAT-003',type:'ITEM',name:'Botol sampel minyak',unit:'botol',turunan:'GI',from:''},
  {src:'sapmm',code:'DEMO-JSA-001',type:'SERVICE',name:'Jasa uji DGA laboratorium',unit:'paket',turunan:'SES',from:'2026-01-01',to:'2027-12-31'},
- {src:'sapmm',code:'DEMO-JSA-002',type:'SERVICE',name:'Jasa borongan pemeliharaan IBT (KHS)',unit:'paket',turunan:'SES',from:'2027-01-01',note:'Hanya untuk pekerjaan berat. Rincian KHS menunggu konfirmasi.'},
- {src:'hr',code:'DEMO-TNG-001',type:'LABOR',name:'Teknisi pemeliharaan proteksi · organik',unit:'orang-jam',from:''},
- {src:'hr',code:'DEMO-TNG-002',type:'LABOR',name:'Teknisi pemeliharaan GI · organik',unit:'orang-jam',from:''},
- {src:'lokal',code:'DEMO-TAD-001',type:'LABOR',name:'Pelaksana pemeliharaan · TAD',unit:'orang-jam',from:'2026-01-01',note:'Tenaga alih daya dihitung orang-jam. Jangan dicatat lagi sebagai Jasa.'},
+ {src:'sapmm',code:'DEMO-JSA-002',type:'SERVICE',name:'Jasa borongan pemeliharaan IBT (KHS)',tenagaVendor:true,unit:'paket',turunan:'SES',from:'2027-01-01',note:'Hanya untuk pekerjaan berat. Rincian KHS menunggu konfirmasi.'},
+ {src:'hr',code:'DEMO-TNG-001',type:'LABOR',name:'Teknisi pemeliharaan proteksi · organik',tenaga:'Organik',unit:'orang-jam',from:''},
+ {src:'hr',code:'DEMO-TNG-002',type:'LABOR',name:'Teknisi pemeliharaan GI · organik',tenaga:'Organik',unit:'orang-jam',from:''},
+ {src:'lokal',code:'DEMO-TAD-001',type:'LABOR',name:'Pelaksana pemeliharaan · TAD',tenaga:'TAD',unit:'orang-jam',from:'2026-01-01',note:'Tenaga alih daya dihitung orang-jam. Jangan dicatat lagi sebagai Jasa.'},
  {src:'alat',code:'DEMO-ALT-001',type:'TOOL',name:'Test set relai sekunder',unit:'unit',turunan:'Kalibrasi wajib',from:'2026-07-01'},
  {src:'alat',code:'DEMO-ALT-002',type:'TOOL',name:'Alat ukur kapasitansi',unit:'unit',turunan:'Kalibrasi wajib',from:'2025-01-01'},
  {src:'alat',code:'DEMO-ALT-003',type:'TOOL',name:'Crane kecil',unit:'unit',from:''},
+ {src:'alat',code:'DEMO-ALT-004',type:'TOOL',name:'Perangkat sampling minyak',unit:'unit',from:'2025-01-01'},
  {src:'alat',code:'DEMO-ALT-000',type:'TOOL',name:'Test set relai sekunder · model lama',unit:'unit',turunan:'Kalibrasi wajib',from:'2020-01-01',to:'2026-06-30',inactive:true,note:'Digantikan DEMO-ALT-001.'}
 ];
 session.sdItems??=[];
-session.sdPlan??={date:TODAY,lines:[]};
 const sdKey=x=>x.src+':'+x.code;
 const sdExternal=x=>SD_SOURCES[x.src][1]==='eksternal';
 const sdAll=()=>[...SD_SEED.map(x=>({...x,...session.sdItems.find(y=>y.seed&&sdKey(y)===sdKey(x))})),...session.sdItems.filter(x=>!x.seed)];
@@ -4559,7 +4571,7 @@ function sdWorkOrders(){
 const sdUsage=key=>sdWorkOrders().flatMap(w=>w.lines.filter(l=>l.key===key).map(l=>({...l,wo:w.wo,date:w.date,st:w.st})));
 const sdQty=l=>l.qty==null?'<span class="b na">Jumlah belum tercatat</span>':l.qty.toLocaleString('id-ID')+' '+safe(l.unit);
 const SD_ROLES=['pln','all'];
-const sdDenied=()=>SD_ROLES.includes(role)?'':`Peran ${roleName(role)} hanya dapat membaca katalog. Item lokal dan rencana dikelola Perencana inspeksi (Asumsi demo).`;
+const sdDenied=()=>SD_ROLES.includes(role)?'':`Peran ${roleName(role)} hanya dapat membaca katalog. Item lokal, template dan rencana dikelola Perencana inspeksi (Asumsi demo).`;
 function sdProblem(x){
  if(!SD_TYPES[x.type])return 'Pilih tipe sumber daya.';
  if(!x.code?.trim())return 'Isi kode item.';
@@ -4571,10 +4583,10 @@ function sdProblem(x){
  return same?`Kode ${same.code} sudah dipakai “${same.name}” di ${SD_SOURCES[x.src][0]}.`:'';
 }
 function sdCommit(change){
- const before=structuredClone([session.sdItems,session.sdPlan]);
+ const keys=['sdItems','resPlans','resTemplates'],before=structuredClone(keys.map(k=>session[k]));
  change();
  if(persist())return '';
- [session.sdItems,session.sdPlan]=before;
+ keys.forEach((k,i)=>session[k]=before[i]);
  return 'Penyimpanan gagal. Data tidak berubah.';
 }
 function sdAdd(data){
@@ -4601,21 +4613,6 @@ function sdSetActive(key,active,reason){
  });
 }
 const sdQuantity=text=>{const s=String(text??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
-function sdPlanAdd(key,quantity,unit){
- const denied=sdDenied(),x=sdFind(key),date=session.sdPlan.date;
- if(denied)return denied;
- if(!x)return 'Item tidak ditemukan.';
- const state=sdState(x,date);
- if(state!=='Aktif')return `${x.code} ${state==='Nonaktif'?'nonaktif':'belum berlaku'} pada tanggal rencana ${fmtD(date)} dan tidak dapat ditambahkan.`;
- if(unit!==undefined&&unit!==x.unit)return `Satuan ${unit||'kosong'} tidak sesuai. ${x.code} memakai ${x.unit}.`;
- const qty=sdQuantity(quantity);
- if(!(qty>0))return 'Isi jumlah lebih dari 0.';
- if(['unit','botol','set','paket','sampel'].includes(x.unit)&&!Number.isInteger(qty))return `Jumlah dalam ${x.unit} harus bilangan bulat.`;
- if(session.sdPlan.lines.some(l=>l.key===key))return `${x.code} sudah ada di rencana draf. Hapus baris lama untuk mengganti jumlahnya.`;
- return sdCommit(()=>session.sdPlan.lines.push({key,code:x.code,name:x.name,unit:x.unit,type:x.type,qty}));
-}
-function sdPlanRemove(key){const denied=sdDenied();return denied||sdCommit(()=>{session.sdPlan.lines=session.sdPlan.lines.filter(l=>l.key!==key)})}
-function sdPlanDate(date){const denied=sdDenied();return denied||(!validDate(date)||date<TODAY?`Tanggal rencana mulai ${fmtD(TODAY)}.`:sdCommit(()=>{session.sdPlan.date=date}))}
 const SD_MAPPING=[
  ['Kode dan satuan material','SAP MM','Kode, satuan dasar dan konversi (liter, drum, botol) belum dipetakan','ITEM'],
  ['Kode jasa dan kontrak','SAP MM','Nomor layanan, KHS dan aturan paket belum tersedia','SERVICE'],
@@ -4636,7 +4633,7 @@ const sdSourceTag=x=>`${safe(SD_SOURCES[x.src][0])}<small>${sdExternal(x)?'<i cl
 const sdNotice=()=>{const r=sdDenied();return r?`<p class="guard tplGuard" role="status" data-sd-guard><strong>Mode baca.</strong> ${safe(r)}</p>`:''};
 const sdUnits=type=>simpleOptions(SD_TYPES[type][1]);
 function masterSD(){
- const {params}=routeState(),p=k=>params.get(k)||'',plan=session.sdPlan,denied=sdDenied(),rows=sdAll();
+ const {params}=routeState(),p=k=>params.get(k)||'',denied=sdDenied(),rows=sdAll();
  const select=(key,label,empty,entries)=>`<label>${label}<select data-sd-filter="${key}">${selectOptions([['',empty],...entries],p(key))}</select></label>`;
  return `${sdNotice()}<p class="kdef">Semua kode adalah contoh sintetis. Sumber eksternal belum terhubung; statusnya snapshot demo. PI tidak menampilkan stok.</p>
  <div class="sdFilters" role="search"><label>Cari<input type="search" data-sd-filter="q" value="${safe(p('q'))}" placeholder="Kode atau nama" maxlength="60"></label>
@@ -4645,9 +4642,6 @@ function masterSD(){
  <table class="sdTable" aria-label="Katalog sumber daya"><thead><tr><th>Item</th><th>Tipe</th><th>Satuan</th><th>Sumber kode</th><th>Status · masa berlaku</th><th>Dipakai WO</th></tr></thead><tbody>
  ${rows.map(x=>`<tr data-sd-row="${safe(sdKey(x))}"><td><a href="${safe(sdItemHref(x))}">${safe(x.name)}</a><small><code>${safe(x.code)}</code></small></td><td data-label="Tipe">${SD_TYPES[x.type][0]}<small>${x.type}</small></td><td data-label="Satuan">${safe(x.unit)}</td><td data-label="Sumber">${sdSourceTag(x)}</td><td data-label="Status">${sdBadge(x)}<small>${sdRange(x)}</small></td><td data-label="Dipakai WO" class="n">${new Set(sdUsage(sdKey(x)).map(u=>u.wo)).size}</td></tr>`).join('')}</tbody></table>
  <p class="empty" data-sd-empty hidden>Tidak ada item yang cocok. Ubah pencarian atau filter.</p>
- <h3>Rencana draf · ${plan.lines.length} item</h3><p class="tplHint">Untuk mencoba pemilihan item. Template kebutuhan per pekerjaan menyusul di M9.2.</p>
- <label class="sdDate">Tanggal rencana <input type="date" class="in" data-sd-date min="${TODAY}" value="${plan.date}" ${denied?'disabled':''}></label>
- ${plan.lines.length?`<table class="sdTable" aria-label="Rencana draf"><thead><tr><th>Item</th><th>Jumlah</th><th>Status pada tanggal rencana</th><th><span class="sr">Aksi</span></th></tr></thead><tbody>${plan.lines.map(l=>{const x=sdFind(l.key);return `<tr data-sd-line="${safe(l.key)}"><td>${safe(l.name)}<small><code>${safe(l.code)}</code></small></td><td data-label="Jumlah">${sdQty(l)}</td><td data-label="Status">${sdBadge(x,plan.date)}${sdState(x,plan.date)==='Aktif'?'':'<small>Ganti item sebelum rencana dipakai</small>'}</td><td>${denied?'':`<button type="button" class="btn s" data-sd-remove="${safe(l.key)}" aria-label="Hapus ${safe(l.name)} dari rencana">Hapus</button>`}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Belum ada item. Buka item lalu tambahkan ke rencana.</p>'}
  ${denied?'':`<details class="sdNew"><summary>Tambah item lokal</summary><form id="sd-new" class="templateFieldGrid" novalidate>
  <label>Sumber<select name="src">${selectOptions(Object.entries(SD_SOURCES).filter(([,v])=>v[1]==='lokal').map(([k,[l]])=>[k,l]),'lokal')}</select></label>
  <label>Tipe<select name="type" data-sd-type>${selectOptions(Object.entries(SD_TYPES).map(([k,[l]])=>[k,l+' · '+k]),'ITEM')}</select></label>
@@ -4657,20 +4651,22 @@ function masterSD(){
  <details class="sdNew"><summary>Pemetaan yang menunggu RTM (${SD_MAPPING.length})</summary><table class="sdTable" aria-label="Pemetaan yang menunggu RTM"><thead><tr><th>Data</th><th>Tipe</th><th>Calon sumber</th><th>Yang belum jelas</th></tr></thead><tbody>${SD_MAPPING.map(r=>`<tr data-sd-mapping><td>${r[0]}</td><td data-label="Tipe">${r[3]}</td><td data-label="Calon sumber">${r[1]}</td><td data-label="Belum jelas">${r[2]}</td></tr>`).join('')}</tbody></table></details>`;
 }
 function sdItemPage(x){
- const denied=sdDenied(),usage=sdUsage(sdKey(x)),date=session.sdPlan.date,state=sdState(x,date),own=!sdExternal(x);
+ const denied=sdDenied(),usage=sdUsage(sdKey(x)),plans=rpPlans().filter(p=>p.lines.some(l=>l.on&&l.key===sdKey(x))),state=sdState(x),own=!sdExternal(x);
  return sdNotice()+P(safe(x.name),`${kv([['Kode',`<code>${safe(x.code)}</code>`],['Tipe',SD_TYPES[x.type][0]+' · '+x.type],['Satuan',safe(x.unit)],['Sumber',safe(SD_SOURCES[x.src][0])+(own?' · lokal':' · eksternal, hanya baca')],['Status hari demo',sdBadge(x)],['Masa berlaku',sdRange(x)],['Transaksi turunan / syarat',safe(x.turunan)||'Belum tercatat'],...(x.note?[['Catatan',safe(x.note)]]:[])])}`)+
- P('Tambah ke rencana draf',state!=='Aktif'?`<p class="tplWhy" data-sd-blocked>Item ${state==='Nonaktif'?'nonaktif':'belum berlaku'} pada tanggal rencana ${fmtD(date)}. Tidak dapat ditambahkan ke rencana baru; catatan WO lama tetap terbaca.</p>`:denied?whyOff(denied):`<form id="sd-plan" class="templateFieldGrid" novalidate><label>Jumlah (${safe(x.unit)})<input name="qty" inputmode="decimal" required maxlength="10"></label>${formError}<div class="templateActions"><button class="btn p">Tambah ke rencana ${fmtD(date)}</button></div></form>`)+
+ P('Rencana kebutuhan',(state==='Nonaktif'?`<p class="tplWhy" data-sd-blocked>Item nonaktif. Tidak dapat ditambahkan ke rencana baru; catatan WO lama tetap terbaca.</p>`:state==='Aktif'?'':`<p class="tplHint">Dapat direncanakan untuk jadwal mulai ${fmtD(x.from)}.</p>`)+rpTable(plans))+
  P('Pemakaian pada WO',usage.length?`<table class="sdTable" aria-label="Pemakaian pada WO"><thead><tr><th>WO</th><th>Tanggal</th><th>Status WO</th><th>Jumlah tercatat</th></tr></thead><tbody>${usage.map(u=>`<tr><td><a href="${safe(sdHref('#/master/sd/wo/'+u.wo))}">${u.wo}</a></td><td data-label="Tanggal">${fmtD(u.date)}</td><td data-label="Status WO">${u.st}</td><td data-label="Jumlah">${sdQty(u)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Belum ada pemakaian tercatat.</p>')+
  (own&&!denied?P('Status item lokal',`<form id="sd-status" class="templateFieldGrid" data-active="${x.inactive?1:0}" novalidate><label>Alasan<input name="reason" required maxlength="160"></label>${formError}<div class="templateActions"><button class="btn">${x.inactive?'Aktifkan':'Nonaktifkan'} item</button></div></form>${x.log?.length?auditTable(x.log,'Jejak item'):''}`):'');
 }
 const sdWoPage=w=>P('Sumber daya · '+w.wo,`${kv([['Tanggal',fmtD(w.date)],['Status WO',w.st]])}<table class="sdTable" aria-label="Baris sumber daya WO"><thead><tr><th>Item saat dicatat</th><th>Tipe</th><th>Jumlah</th><th>Status item kini</th></tr></thead><tbody>${w.lines.map(l=>`<tr><td><a href="${safe(sdHref('#/master/sd/item/'+encodeURIComponent(l.key)))}">${safe(l.name)}</a><small><code>${safe(l.code)}</code></small></td><td data-label="Tipe">${SD_TYPES[l.type][0]}</td><td data-label="Jumlah">${sdQty(l)}</td><td data-label="Status kini">${sdBadge(sdFind(l.key))}</td></tr>`).join('')}</tbody></table><p class="tplHint">Data sintetis. Pemetaan nama pada WO ke item katalog adalah contoh.</p>`);
 function sdRoute(mode,id){
  if(!mode)return null;
- const key=decodeSafe(id),back=`<a class="btn s" href="${safe(sdHref())}">Kembali ke katalog sumber daya</a>`;
+ const key=decodeSafe(id),back=`<a class="btn s backLink" href="${safe(sdHref())}">Kembali ke katalog sumber daya</a>`;
+ const t=mode==='template'&&rtAll().find(y=>`${y.id}.v${y.v}`===key);
+ if(t)return page('Template kebutuhan',[['Master'],['Sumber daya']],back+rtPage(t));
  const x=mode==='item'&&sdFind(key),w=mode==='wo'&&sdWorkOrders().find(y=>y.wo===key);
  if(x)return page('Detail sumber daya',[['Master'],['Sumber daya']],back+sdItemPage(x));
  if(w)return page('Sumber daya WO',[['Master'],['Sumber daya']],back+sdWoPage(w));
- return guardPage('resource','Sumber daya tidak ditemukan','Periksa kode item atau nomor WO. Tidak ada item pengganti dibuka.',[['Katalog sumber daya','#/master/sd']]);
+ return guardPage('resource','Sumber daya tidak ditemukan','Periksa kode item, template atau nomor WO. Tidak ada item pengganti dibuka.',[['Katalog sumber daya','#/master/sd']]);
 }
 function bindSD(){
  const [,section,mode,id]=routeState().path.slice(2).split('/');
@@ -4682,13 +4678,9 @@ function bindSD(){
    box.textContent=problem;box.hidden=false;[...el.elements].find(x=>x.willValidate&&!x.validity.valid)?.focus();
  }};
  submit('#sd-new',sdAdd,'Item lokal tersimpan.');
- submit('#sd-plan',data=>sdPlanAdd(key,data.qty),'Item masuk rencana draf.');
  submit('#sd-status',(data,el)=>sdSetActive(key,el.dataset.active==='1',data.reason),'Status item diperbarui.');
  const type=main.querySelector('[data-sd-type]');
  if(type)type.onchange=()=>{type.form.elements.unit.innerHTML=selectOptions(sdUnits(type.value),'')};
- main.querySelectorAll('[data-sd-remove]').forEach(b=>b.onclick=()=>again(sdPlanRemove(b.dataset.sdRemove),'Item dihapus dari rencana.','[data-sd-date]'));
- const date=main.querySelector('[data-sd-date]');
- if(date)date.onchange=()=>{const problem=sdPlanDate(date.value);if(problem)date.value=session.sdPlan.date;again(problem,'Tanggal rencana diperbarui.','[data-sd-date]')};
  const controls=[...main.querySelectorAll('[data-sd-filter]')];
  if(!controls.length)return;
  const refresh=()=>{
@@ -4706,6 +4698,248 @@ function bindSD(){
    main.querySelector('[data-sd-empty]').hidden=!!count;
  };
  controls.forEach(c=>c.addEventListener(c.type==='search'?'input':'change',refresh));refresh();
+}
+/* ---------- M9.2 · Template dan rencana kebutuhan ----------
+   Total = kebutuhan × jumlah aset (dasar "Per aset") atau × 1 (dasar "Sekali per WO"). Pekerja: orang × jam.
+   Tenaga vendor sudah termasuk dalam paket jasa dan tidak pernah masuk orang-jam. Semua kuantitas template adalah contoh. */
+const RES_TPL_SEED=(()=>{
+ const T=(id,name,assets,levels,v,from,note,lines)=>({id,name,assets,levels,v,from,note,lines});
+ const q=(key,basis,rate,opt=false)=>({key,basis,rate,opt}),w=(key,basis,orang,jam,opt=false)=>({key,basis,orang,jam,opt});
+ return [
+  T('KB-TRF-SAMPEL','Trafo tenaga · pengambilan sampel minyak',['Trafo Tenaga'],['IL2'],1,'2025-01-01','Versi awal.',[q('sapmm:DEMO-MAT-003','aset',2),q('alat:DEMO-ALT-004','wo',1),w('hr:DEMO-TNG-002','wo',4,8)]),
+  T('KB-TRF-SAMPEL','Trafo tenaga · pengambilan sampel minyak',['Trafo Tenaga'],['IL2'],2,'2026-07-01','Botol menjadi tiga per aset. Jasa laboratorium dan TAD ditambahkan sebagai opsi.',[q('sapmm:DEMO-MAT-003','aset',3),q('alat:DEMO-ALT-004','wo',1),w('hr:DEMO-TNG-002','wo',4,8),w('lokal:DEMO-TAD-001','wo',2,8,true),q('sapmm:DEMO-JSA-001','wo',1,true)]),
+  T('KB-TRF-BERAT','Trafo tenaga dan IBT · pemeliharaan berat',['Trafo Tenaga'],['IL3'],1,'2026-07-01','Versi awal.',[q('sapmm:DEMO-MAT-002','aset',200),q('alat:DEMO-ALT-003','wo',1),w('hr:DEMO-TNG-002','wo',4,8),q('sapmm:DEMO-JSA-002','wo',1,true)]),
+  T('KB-REL-UJI','Relai proteksi · uji individu',['Relai OCR/GFR','Relai Distance'],['IL3'],1,'2025-01-01','Versi awal.',[q('alat:DEMO-ALT-000','wo',1),w('hr:DEMO-TNG-001','wo',2,6)]),
+  T('KB-REL-UJI','Relai proteksi · uji individu',['Relai OCR/GFR','Relai Distance'],['IL3'],2,'2026-07-01','Test set lama diganti. TAD ditambahkan sebagai opsi.',[q('alat:DEMO-ALT-001','wo',1),w('hr:DEMO-TNG-001','wo',2,6),w('lokal:DEMO-TAD-001','wo',2,6,true)])
+ ]})();
+session.resPlans??={};
+session.resTemplates??=[];
+const RP_BASIS={wo:'Sekali per WO',aset:'Per aset'},RP_ORDER=['ITEM','TOOL','LABOR','SERVICE'];
+const RP_COUNT=['unit','botol','set','paket','sampel'];
+const rtAll=()=>[...RES_TPL_SEED,...session.resTemplates];
+const rtVersions=id=>rtAll().filter(t=>t.id===id).sort((a,b)=>b.v-a.v);
+const rtIds=()=>[...new Set(rtAll().map(t=>t.id))];
+const rtCurrent=(id,date=TODAY)=>rtVersions(id).find(t=>t.from<=date);
+const rtHref=t=>sdHref(`#/master/sd/template/${t.id}.v${t.v}`);
+const rpHref=id=>scheduleHref('#/jadwal/kebutuhan/'+encodeURIComponent(id));
+const rpDate=x=>x.due<TODAY?TODAY:x.due;
+const rpMatch=x=>rtIds().map(id=>rtCurrent(id,rpDate(x))).filter(t=>t&&t.levels.includes(x.level)&&t.assets.some(a=>x.asset.startsWith(a)));
+const rpEmpty=x=>({id:x.id,assets:1,tpl:null,lines:[],log:[]});
+const rpPlan=x=>session.resPlans[x.id]||rpEmpty(x);
+const rpSame=(a,b)=>!!b&&a.basis===b.basis&&(a.type==='LABOR'?a.orang===b.orang&&a.jam===b.jam:a.rate===b.rate);
+const rpNeed=l=>l.type==='LABOR'?l.orang*l.jam:l.rate;
+const rpTotal=(l,assets)=>rpNeed(l)*(l.basis==='aset'?assets:1);
+const rpNum=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2});
+const rpLine=(key,values,src)=>{const {code,name,unit,type}=sdFind(key);return {key,code,name,unit,type,src,on:!values.opt,opt:!!values.opt,basis:values.basis,...(type==='LABOR'?{orang:values.orang,jam:values.jam}:{rate:values.rate}),reason:''}};
+const rpDenied=x=>sdDenied()||(x.st==='Terealisasi'?'Jadwal sudah terealisasi. Rencana hanya dapat dibaca.':'');
+function rpQtyProblem(l){
+ if(!RP_BASIS[l.basis])return ['basis','Pilih dasar hitung.'];
+ if(l.type==='LABOR'){
+   if(!(Number.isInteger(l.orang)&&l.orang>0))return ['orang','Jumlah orang harus bilangan bulat mulai 1.'];
+   return l.jam>0?null:['jam','Jam kerja harus lebih dari 0.'];
+ }
+ if(!(l.rate>0))return ['rate','Jumlah harus lebih dari 0.'];
+ return RP_COUNT.includes(l.unit)&&!Number.isInteger(l.rate)?['rate',`Jumlah dalam ${l.unit} harus bilangan bulat.`]:null;
+}
+const rpKhs=lines=>lines.find(l=>l.on&&l.type==='SERVICE'&&sdFind(l.key)?.tenagaVendor);
+/* Kembalikan {key,field,text} untuk baris pertama yang belum benar, atau null. */
+function rpProblem(plan,date){
+ if(!(Number.isInteger(plan.assets)&&plan.assets>0&&plan.assets<=99))return {field:'assets',text:'Jumlah aset harus bilangan bulat 1 sampai 99.'};
+ const khs=rpKhs(plan.lines);
+ for(const l of plan.lines){
+   const fail=(field,text)=>({key:l.key,field,text:l.name+': '+text}),reason=l.reason?.trim();
+   if(!l.on){if(l.src==='template'&&!l.opt&&!reason)return fail('reason','isi alasan karena baris wajib template tidak dipakai.');continue}
+   const state=sdState(sdFind(l.key),date),bad=rpQtyProblem(l);
+   if(state!=='Aktif')return fail('on',`${state.toLowerCase()} pada ${fmtD(date)}. Jangan pakai baris ini atau ganti itemnya.`);
+   if(bad)return fail(bad[0],bad[1]);
+   if(!reason&&l.src==='manual')return fail('reason','isi alasan penambahan.');
+   if(!reason&&!rpSame(l,l.tpl))return fail('reason','isi alasan karena berbeda dari template.');
+   if(!reason&&khs&&l.tenaga==='TAD')return fail('reason',`isi alasan yang memastikan TAD ini bukan tenaga vendor dalam ${khs.name}.`);
+ }
+ return null;
+}
+const rpResult=text=>text?{text}:null;
+/* Simpan nilai formulir, lalu jalankan perubahan tambahan pada salinan yang sama. Gagal = tidak ada yang tersimpan. */
+function rpUpdate(id,form,act,change){
+ const x=SCHED.find(y=>y.id===id);
+ if(!x)return {text:'Jadwal tidak ditemukan.'};
+ const denied=rpDenied(x);
+ if(denied)return {text:denied};
+ const plan=structuredClone(rpPlan(x));
+ if(form){
+   plan.assets=sdQuantity(form.assets);
+   for(const l of plan.lines){const f=form.lines[l.key];if(!f)continue;
+     l.on=f.on;l.basis=f.basis;l.reason=(f.reason||'').trim();
+     if(l.type==='LABOR'){l.orang=sdQuantity(f.orang);l.jam=sdQuantity(f.jam)}else l.rate=sdQuantity(f.rate)}
+ }
+ const early=change?.(plan,x);
+ if(early)return rpResult(early);
+ for(const l of plan.lines)l.tenaga=sdFind(l.key).tenaga;
+ const problem=rpProblem(plan,rpDate(x));
+ if(problem)return problem;
+ plan.log.push(auditEntry(act,`${plan.assets} aset · ${plan.lines.filter(l=>l.on).length} baris dipakai`));
+ return rpResult(sdCommit(()=>{session.resPlans[id]=plan}));
+}
+const rpSave=(id,form)=>rpUpdate(id,form,'Draf disimpan');
+function rpApply(id,tplId,form){
+ let added=0,kept=0,updated=0,skipped=[];
+ const problem=rpUpdate(id,form,'Template diterapkan',(plan,x)=>{
+   const t=rpMatch(x).find(y=>y.id===tplId);
+   if(!t)return 'Template tidak sesuai dengan jenis aset, level atau tanggal jadwal ini.';
+   const date=rpDate(x);
+   /* Baris template lama yang tidak ada di template baru: buang bila belum diubah, simpan sebagai tambahan bila sudah diubah. */
+   plan.lines=plan.lines.filter(l=>l.src!=='template'||t.lines.some(n=>n.key===l.key)||!rpSame(l,l.tpl)&&l.on);
+   for(const l of plan.lines)if(l.src==='template'&&!t.lines.some(n=>n.key===l.key)){l.src='manual';delete l.tpl}
+   for(const n of t.lines){
+     const item=sdFind(n.key),old=plan.lines.find(l=>l.key===n.key);
+     if(old){
+       const fresh=old.src==='template'&&rpSame(old,old.tpl);
+       if(fresh&&!rpSame(old,{...n,type:old.type}))updated++;else kept++;
+       if(fresh)Object.assign(old,n.orang?{orang:n.orang,jam:n.jam}:{rate:n.rate},{basis:n.basis});
+       old.src='template';old.opt=n.opt;old.tpl={...n};continue;
+     }
+     if(sdState(item,date)!=='Aktif'){skipped.push(item.name);continue}
+     plan.lines.push({...rpLine(n.key,n,'template'),tpl:{...n}});added++;
+   }
+   plan.tpl={id:t.id,v:t.v};
+ });
+ return problem||{ok:true,text:`${added} baris ditambahkan, ${updated} diperbarui, ${kept} tetap.${skipped.length?' Dilewati karena tidak aktif: '+skipped.join(', ')+'.':''}`};
+}
+function rpAdd(id,data,form){
+ return rpUpdate(id,form,'Item ditambahkan',(plan,x)=>{
+   const item=sdFind(data.key),date=rpDate(x);
+   if(!item)return 'Pilih item dari katalog.';
+   const state=sdState(item,date);
+   if(state!=='Aktif')return `${item.code} ${state.toLowerCase()} pada tanggal rencana ${fmtD(date)} dan tidak dapat ditambahkan.`;
+   if(data.unit!==undefined&&data.unit!==item.unit)return `Satuan ${data.unit||'kosong'} tidak sesuai. ${item.code} memakai ${item.unit}.`;
+   if(plan.lines.some(l=>l.key===data.key))return `${item.name} sudah ada di rencana. Ubah jumlah pada barisnya.`;
+   const line={...rpLine(data.key,{basis:data.basis,rate:sdQuantity(data.rate),orang:sdQuantity(data.orang),jam:sdQuantity(data.jam)},'manual'),reason:(data.reason||'').trim()};
+   const bad=rpQtyProblem(line);
+   if(bad)return bad[1];
+   if(!line.reason)return 'Isi alasan penambahan.';
+   plan.lines.push(line);
+ });
+}
+const rpRemove=(id,key,form)=>rpUpdate(id,form,'Item dihapus',plan=>{
+ if(!plan.lines.some(l=>l.key===key&&l.src==='manual'))return 'Hanya item tambahan yang dapat dihapus. Baris template cukup tidak dipakai.';
+ plan.lines=plan.lines.filter(l=>l.key!==key)});
+/* Satuan berbeda tidak dijumlahkan. Orang-jam organik, TAD dan paket jasa selalu terpisah. */
+function rpSummary(plan){
+ const used=plan.lines.filter(l=>l.on),hours=who=>used.filter(l=>l.type==='LABOR'&&sdFind(l.key)?.tenaga===who).reduce((n,l)=>n+rpTotal(l,plan.assets),0);
+ return {organik:hours('Organik'),tad:hours('TAD'),lain:hours(undefined),of:type=>used.filter(l=>l.type===type).map(l=>[l.name,rpTotal(l,plan.assets),l.unit])};
+}
+function rpSummaryHtml(plan){
+ const s=rpSummary(plan),list=type=>s.of(type).map(([n,q,u])=>`<li><b>${Number.isFinite(q)?rpNum(q):'—'} ${safe(u)}</b> ${safe(n)}</li>`).join('')||'<li class="dim">Tidak ada</li>';
+ const hours=n=>(Number.isFinite(n)?rpNum(n):'—')+' orang-jam';
+ return `<div><h3>Material</h3><ul>${list('ITEM')}</ul></div><div><h3>Alat</h3><ul>${list('TOOL')}</ul></div><div><h3>Pekerja</h3><ul><li><b>${hours(s.organik)}</b> organik</li><li><b>${hours(s.tad)}</b> TAD</li>${s.lain?`<li><b>${hours(s.lain)}</b> belum diklasifikasi</li>`:''}</ul></div><div><h3>Jasa</h3><ul>${list('SERVICE')}</ul>${s.of('SERVICE').length?'<small>Tenaga vendor sudah termasuk dalam paket.</small>':''}</div>`;
+}
+const rpNeedText=l=>l.type==='LABOR'?`${rpNum(l.orang)} orang × ${rpNum(l.jam)} jam`:`${rpNum(l.rate)} ${safe(l.unit)}`;
+const rpInput=(name,value,label,off)=>`<label><input name="${name}" inputmode="decimal" maxlength="8" value="${Number.isFinite(value)?String(value).replace('.',','):''}" aria-label="${label}" ${off}><span>${label.split(' · ')[0]}</span></label>`;
+const rpFields=(l,off)=>l.type==='LABOR'?`<span class="rpQty">${rpInput('orang',l.orang,'orang · '+safe(l.name),off)}<i>×</i>${rpInput('jam',l.jam,'jam · '+safe(l.name),off)}</span>`:`<span class="rpQty">${rpInput('rate',l.rate,safe(l.unit)+' · '+safe(l.name),off)}</span>`;
+function rpRow(l,plan,date,off){
+ const state=sdState(sdFind(l.key),date);
+ return `<tr data-rp-line="${safe(l.key)}" class="${l.on?'':'rpOff'}"><td><label class="rpUse"><input type="checkbox" name="on" ${l.on?'checked':''} ${off} aria-label="Pakai ${safe(l.name)}"><span><b>${safe(l.name)}</b><small>${SD_TYPES[l.type][0]} · <code>${safe(l.code)}</code></small></span></label>${l.src==='manual'?'<span class="b info">Tambahan</span>':l.opt?'<span class="b na">Opsional</span>':''}${state==='Aktif'?'':` <span class="b warn">${state}</span>`}</td>
+ <td data-label="Kebutuhan">${rpFields(l,off)}</td><td data-label="Dasar hitung"><select name="basis" aria-label="Dasar hitung ${safe(l.name)}" ${off}>${selectOptions(Object.entries(RP_BASIS),l.basis)}</select></td>
+ <td data-label="Total" data-rp-total></td><td data-label="Alasan"><input name="reason" maxlength="160" value="${safe(l.reason)}" aria-label="Alasan ${safe(l.name)}" ${off}><small data-rp-hint></small>${l.src==='manual'&&!off?`<button type="button" class="btn s" data-rp-remove="${safe(l.key)}" aria-label="Hapus ${safe(l.name)}">Hapus</button>`:''}</td></tr>`;
+}
+const rpSorted=lines=>[...lines].sort((a,b)=>RP_ORDER.indexOf(a.type)-RP_ORDER.indexOf(b.type));
+function rpPage(id){
+ const x=SCHED.find(y=>y.id===id);
+ if(!x)return guardPage('schedule','Jadwal tidak ditemukan','Periksa nomor jadwal. Tidak ada jadwal pengganti dibuka.',[['Jadwal inspeksi','#/jadwal']]);
+ const plan=rpPlan(x),date=rpDate(x),denied=rpDenied(x),off=denied?'disabled':'',tpls=rpMatch(x),used=plan.tpl&&rtVersions(plan.tpl.id).find(t=>t.v===plan.tpl.v),newer=used&&tpls.find(t=>t.id===used.id&&t.v>used.v);
+ const pre=routeState().params.get('item')||'',choices=sdAll().filter(i=>sdState(i,date)==='Aktif'&&!plan.lines.some(l=>l.key===sdKey(i)));
+ return page('Rencana kebutuhan · '+x.id,[['Jadwal','#/jadwal'],['Rencana kebutuhan']],`<a class="btn s backLink" href="${safe(scheduleHref('#/jadwal'))}">Kembali ke jadwal</a>
+ ${denied?`<p class="guard tplGuard" role="status" data-sd-guard><strong>Mode baca.</strong> ${safe(denied)}</p>`:''}
+ ${P('Pekerjaan',`<div class="rpHead">${kv([['Aset',safe(x.asset)+' · '+x.level],['Lokasi',safe(x.gi)+' · '+safe(x.bay||'bay belum tercatat')],['Tanggal rencana',fmtD(x.due)],['WO',x.wo==='—'?'Belum terbit':safe(x.wo)+' · draf ini belum tertaut ke WO']])}
+ <div class="rpTpl">${tpls.length?`<label>Template kebutuhan<select id="rp-tpl" ${off}>${selectOptions(tpls.map(t=>[t.id,`${t.name} · v${t.v}`]),plan.tpl?.id||tpls[0].id)}</select></label>${denied?'':`<button type="button" class="btn${plan.lines.length?'':' p'}" data-rp-apply>${plan.tpl?'Terapkan lagi':'Terapkan template'}</button>`}`:'<p class="empty">Belum ada template untuk jenis aset dan level ini. Tambahkan item satu per satu.</p>'}
+ ${used?`<p class="tplHint" data-rp-used>Rencana ini memakai <a href="${safe(rtHref(used))}">${safe(used.name)} · v${used.v}</a>.${newer?` <b>Versi ${newer.v} sudah berlaku.</b> Rencana tidak berubah sampai template diterapkan lagi.`:''}</p>`:''}</div></div>`)}
+ ${P('Kebutuhan',`<form id="rp-form" novalidate><label class="sdDate">Jumlah aset <input name="assets" class="in" inputmode="numeric" maxlength="2" value="${plan.assets}" ${off}></label><small class="tplHint">Diisi perencana. Mengalikan baris dengan dasar "Per aset".</small>
+ ${plan.lines.length?`<table class="sdTable rpTable" aria-label="Baris kebutuhan"><thead><tr><th>Item</th><th>Kebutuhan</th><th>Dasar hitung</th><th>Total</th><th>Alasan perubahan</th></tr></thead><tbody>${rpSorted(plan.lines).map(l=>rpRow(l,plan,date,off)).join('')}</tbody></table>`:'<p class="empty">Belum ada kebutuhan. Terapkan template atau tambah item.</p>'}
+ <div class="rpSum" data-rp-summary aria-live="polite">${plan.lines.length?rpSummaryHtml(plan):''}</div>
+ ${formError}${denied?'':`<div class="templateActions"><button class="btn p">Simpan draf</button><span role="status" data-rp-dirty></span></div>`}</form>`)}
+ ${denied?'':P('Tambah item',`<form id="rp-add" class="templateFieldGrid" novalidate><label>Item katalog<select name="key">${selectOptions([['','Pilih item'],...choices.map(i=>[sdKey(i),`${i.name} · ${i.unit}`])],choices.some(i=>sdKey(i)===pre)?pre:'')}</select></label>
+ <label data-rp-rate>Jumlah <input name="rate" inputmode="decimal" maxlength="8"></label><label data-rp-labor hidden>Orang <input name="orang" inputmode="numeric" maxlength="3"></label><label data-rp-labor hidden>Jam per orang <input name="jam" inputmode="decimal" maxlength="5"></label>
+ <label>Dasar hitung<select name="basis">${selectOptions(Object.entries(RP_BASIS),'wo')}</select></label><label>Alasan<input name="reason" maxlength="160"></label>${formError}<div class="templateActions"><button class="btn">Tambah item</button></div></form>`)}
+ ${plan.log.length?P('Riwayat draf',auditTable(plan.log,'Riwayat draf')):''}<p class="tplHint">Kuantitas template adalah contoh (Asumsi demo). Rencana ini bukan reservasi dan tidak menyatakan stok tersedia.</p>`);
+}
+function rtPublish(id,data){
+ const denied=sdDenied(),cur=rtVersions(id)[0];
+ if(denied)return denied;
+ if(!cur)return 'Template tidak ditemukan.';
+ if(!validDate(data.from)||data.from<TODAY||data.from<cur.from)return `Tanggal berlaku mulai ${fmtD(cur.from>TODAY?cur.from:TODAY)}.`;
+ if(!data.note?.trim())return 'Isi ringkasan perubahan.';
+ const lines=[];
+ for(const l of data.lines){
+   const item=sdFind(l.key);
+   if(!item)return 'Item tidak ditemukan di katalog.';
+   if(lines.some(n=>n.key===l.key))return item.name+' tercatat dua kali.';
+   if(sdState(item,data.from)!=='Aktif')return `${item.name} tidak aktif pada ${fmtD(data.from)}.`;
+   const line={key:l.key,basis:l.basis,opt:!!l.opt,...(item.type==='LABOR'?{orang:sdQuantity(l.orang),jam:sdQuantity(l.jam)}:{rate:sdQuantity(l.rate)})},bad=rpQtyProblem({...line,type:item.type,unit:item.unit});
+   if(bad)return item.name+': '+bad[1];
+   lines.push(line);
+ }
+ if(!lines.length)return 'Template perlu minimal satu baris.';
+ const norm=list=>JSON.stringify(list.map(l=>[l.key,l.basis,l.opt,l.orang??'',l.jam??'',l.rate??''].join('|')).sort());
+ if(norm(lines)===norm(cur.lines))return 'Belum ada perubahan pada baris template.';
+ return sdCommit(()=>session.resTemplates.push({id,name:cur.name,assets:cur.assets,levels:cur.levels,v:cur.v+1,from:data.from,note:data.note.trim(),lines,by:auditEntry('Versi diterbitkan').by}));
+}
+const rtState=t=>t.from>TODAY?['info','Belum berlaku']:rtCurrent(t.id)?.v===t.v?['ok','Berlaku']:['na','Digantikan'];
+const rtBadge=t=>{const [c,l]=rtState(t);return `<span class="b ${c}">${l}</span>`};
+function rtPage(t){
+ const lines=t.lines.map(n=>({...rpLine(n.key,n,'template'),opt:n.opt})),latest=rtVersions(t.id)[0],edit=!sdDenied()&&latest.v===t.v;
+ return P(safe(t.name),kv([['Versi',`v${t.v} ${rtBadge(t)}`],['Mulai berlaku',fmtD(t.from)],['Untuk',`${t.assets.map(safe).join(', ')} · ${t.levels.join(', ')}`],['Perubahan',safe(t.note)]])+
+ `<table class="sdTable" aria-label="Baris template"><thead><tr><th>Item</th><th>Kebutuhan</th><th>Dasar hitung</th><th>Sifat</th></tr></thead><tbody>${rpSorted(lines).map(l=>`<tr><td><a href="${safe(sdHref('#/master/sd/item/'+encodeURIComponent(l.key)))}">${safe(l.name)}</a><small><code>${safe(l.code)}</code></small></td><td data-label="Kebutuhan">${rpNeedText(l)}</td><td data-label="Dasar hitung">${RP_BASIS[l.basis]}</td><td data-label="Sifat">${l.opt?'Opsional':'Wajib'}</td></tr>`).join('')}</tbody></table><p class="tplHint">Kuantitas contoh (Asumsi demo), menunggu acuan resmi.</p>`)+
+ P('Versi',`<ul class="rtVers">${rtVersions(t.id).map(v=>`<li>${v.v===t.v?`<b>v${v.v}</b>`:`<a href="${safe(rtHref(v))}">v${v.v}</a>`} · mulai ${fmtD(v.from)} ${rtBadge(v)}</li>`).join('')}</ul>`)+
+ (edit?P('Buat versi '+(t.v+1),`<form id="rt-form" data-id="${t.id}" novalidate><p class="tplHint">Versi lama dan rencana yang sudah dibuat tidak berubah.</p><table class="sdTable rpTable" aria-label="Baris versi baru"><thead><tr><th>Item</th><th>Kebutuhan</th><th>Dasar hitung</th><th>Opsional</th></tr></thead><tbody>${rpSorted(lines).map(l=>`<tr data-rt-line="${safe(l.key)}"><td><label class="rpUse"><input type="checkbox" name="on" checked aria-label="Sertakan ${safe(l.name)}"><span><b>${safe(l.name)}</b></span></label></td><td data-label="Kebutuhan">${rpFields(l,'')}</td><td data-label="Dasar hitung"><select name="basis" aria-label="Dasar hitung ${safe(l.name)}">${selectOptions(Object.entries(RP_BASIS),l.basis)}</select></td><td data-label="Opsional"><input type="checkbox" name="opt" ${l.opt?'checked':''} aria-label="${safe(l.name)} opsional"></td></tr>`).join('')}</tbody></table>
+ <div class="templateFieldGrid"><label>Mulai berlaku<input type="date" name="from" min="${TODAY}" value="${t.from>TODAY?t.from:TODAY}"></label><label>Ringkasan perubahan<input name="note" maxlength="160"></label></div>${formError}<div class="templateActions"><button class="btn p">Terbitkan versi ${t.v+1}</button></div></form>`):'');
+}
+const rtTable=()=>`<table class="sdTable" aria-label="Template kebutuhan"><thead><tr><th>Template</th><th>Level</th><th>Versi berlaku</th></tr></thead><tbody>${rtIds().map(id=>{const t=rtCurrent(id)||rtVersions(id)[0];return `<tr><td><a href="${safe(rtHref(t))}">${safe(t.name)}</a></td><td data-label="Level">${t.levels.join(', ')}</td><td data-label="Versi">v${t.v} · mulai ${fmtD(t.from)}</td></tr>`}).join('')}</tbody></table>`;
+const rpTable=plans=>plans.length?`<table class="sdTable" aria-label="Rencana kebutuhan"><thead><tr><th>Jadwal</th><th>Tanggal rencana</th><th>Kebutuhan</th></tr></thead><tbody>${plans.map(p=>{const x=SCHED.find(y=>y.id===p.id),s=rpSummary(p);return `<tr data-rp-plan="${safe(p.id)}"><td><a href="${safe(rpHref(p.id))}">${safe(p.id)}</a><small>${safe(x.asset)} · ${safe(x.gi)}</small></td><td data-label="Tanggal rencana">${fmtD(x.due)}</td><td data-label="Kebutuhan">${p.lines.filter(l=>l.on).length} item · ${p.assets} aset · ${rpNum(s.organik+s.tad+s.lain)} orang-jam</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Belum ada. Buka jadwal, lalu pilih Kebutuhan.</p>';
+const rpPlans=()=>Object.values(session.resPlans).filter(p=>SCHED.some(x=>x.id===p.id));
+function rpReadForm(el){
+ const lines={};
+ el.querySelectorAll('[data-rp-line],[data-rt-line]').forEach(row=>{const g=n=>row.querySelector(`[name=${n}]`);
+   lines[row.dataset.rpLine||row.dataset.rtLine]={on:g('on').checked,opt:!!g('opt')?.checked,basis:g('basis').value,rate:g('rate')?.value,orang:g('orang')?.value,jam:g('jam')?.value,reason:g('reason')?.value}});
+ return {assets:el.elements.assets?.value,lines};
+}
+function bindPlan(){
+ const parts=routeState().path.slice(2).split('/'),rt=main.querySelector('#rt-form'),form=main.querySelector('#rp-form');
+ const showError=(el,text)=>{const box=el.querySelector('[data-form-error]');box.textContent=text;box.hidden=!text};
+ if(rt)rt.onsubmit=event=>{event.preventDefault();
+   const data=rpReadForm(rt),problem=rtPublish(rt.dataset.id,{from:rt.elements.from.value,note:rt.elements.note.value,lines:Object.entries(data.lines).filter(([,l])=>l.on).map(([key,l])=>({key,...l}))});
+   if(problem)return showError(rt,problem);
+   toast('Versi baru diterbitkan.','ok');navigateTemplate(rtHref(rtVersions(rt.dataset.id)[0]),'main h1');
+ };
+ if(!form||parts[0]!=='jadwal')return;
+ const id=decodeSafe(parts[2]),plan=rpPlan(SCHED.find(x=>x.id===id)),add=main.querySelector('#rp-add');
+ const row=key=>[...form.querySelectorAll('[data-rp-line]')].find(r=>r.dataset.rpLine===key);
+ const done=(problem,message,el=form)=>{
+   if(!problem){toast(message,'ok');return renderAndFocusTemplate('main h1')}
+   showError(form,'');if(add)showError(add,'');
+   const field=problem.key?row(problem.key).querySelector(`[name=${problem.field}]`):problem.field?form.elements[problem.field]:null;
+   showError(field?form:el,problem.text);
+   form.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));
+   if(field){field.setAttribute('aria-invalid','true');field.focus()}
+ };
+ const live=()=>{
+   const data=rpReadForm(form),view={assets:sdQuantity(data.assets),lines:plan.lines.map(l=>{const f=data.lines[l.key];return {...l,on:f.on,basis:f.basis,rate:sdQuantity(f.rate),orang:sdQuantity(f.orang),jam:sdQuantity(f.jam)}})};
+   for(const l of view.lines){const r=row(l.key),total=rpTotal(l,view.assets);
+     r.classList.toggle('rpOff',!l.on);
+     r.querySelector('[data-rp-total]').innerHTML=l.on?`<b>${Number.isFinite(total)?rpNum(total):'—'}</b> ${safe(l.unit)}`:'Tidak dipakai';
+     r.querySelector('[data-rp-hint]').textContent=l.src!=='template'?'':!l.on?l.opt?'':'Wajib diisi':rpSame(l,l.tpl)?'':`Template: ${rpNeedText({...l,...l.tpl})}, ${RP_BASIS[l.tpl.basis].toLowerCase()}`;
+   }
+   if(plan.lines.length)main.querySelector('[data-rp-summary]').innerHTML=rpSummaryHtml(view);
+ };
+ live();
+ form.oninput=()=>{live();const d=form.querySelector('[data-rp-dirty]');if(d)d.textContent='Perubahan belum disimpan'};
+ form.onsubmit=event=>{event.preventDefault();done(rpSave(id,rpReadForm(form)),'Draf disimpan.')};
+ const apply=main.querySelector('[data-rp-apply]');
+ if(apply)apply.onclick=()=>{const result=rpApply(id,main.querySelector('#rp-tpl').value,rpReadForm(form));done(result.ok?null:result,result.text)};
+ form.querySelectorAll('[data-rp-remove]').forEach(b=>b.onclick=()=>done(rpRemove(id,b.dataset.rpRemove,rpReadForm(form)),'Item dihapus.'));
+ if(!add)return;
+ const kind=()=>{const labor=sdFind(add.elements.key.value)?.type==='LABOR';add.querySelectorAll('[data-rp-labor]').forEach(e=>e.hidden=!labor);add.querySelector('[data-rp-rate]').hidden=labor};
+ add.elements.key.onchange=kind;kind();
+ add.onsubmit=event=>{event.preventDefault();done(rpAdd(id,Object.fromEntries(new FormData(add)),rpReadForm(form)),'Item ditambahkan.',add)};
 }
 const versionTabs={isi:['Isi'],perubahan:['Riwayat & perubahan',versionHistory],aktivasi:['Aktivasi',versionActivation],penggunaan:['WO & sesi',versionUsage]};
 function bindVersion(){
@@ -5341,6 +5575,7 @@ function bindReview(key,sub){
  bindVersion();
  bindApplicability();
  bindSD();
+ bindPlan();
  shell();
  const add=main.querySelector('[data-add-note]');
  if(add)add.onclick=async()=>{
