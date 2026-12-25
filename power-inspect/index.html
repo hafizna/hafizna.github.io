@@ -305,7 +305,7 @@ main .banner a{color:#0d535d}
  .templateFilters :is(select,input,button),.templateSteps:not(.tplStepper) :is(a,span),.templateActions :is(a,button),.templateWorkspace :is(button,select){min-height:44px}
 }
 
-/* M8.3 · Jadwal jatuh tempo per bulan */
+/* M8.3 · Jadwal rencana per bulan */
 .plannerKpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .plannerKpis .eng-k{padding:12px;gap:5px}
 .plannerKpis .eng-k span{font-size:13px;font-weight:650;color:#334155}
@@ -711,6 +711,24 @@ input[type=radio],input[type=checkbox]{accent-color:var(--blue)}
 .bayNote{font-size:11.5px;color:var(--mut);margin:6px 0 0}
 @media(max-width:680px){.bayNav{padding:12px}.bayHead label{margin-left:0;width:100%}.bayHead select{display:block;width:100%;max-width:none;margin:4px 0 0;min-height:44px}.bayEq{width:112px}}
 @media print{.bayNav{display:none}}
+
+/* ===== M8.4d · pita jejak sesi dan grafik posisi terhadap batas ===== */
+.sesRibbon{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin-bottom:18px}
+.sesHead{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}.sesHead span:not(.b){color:var(--mut)}.sesHead a{margin-left:auto}
+.sesRibbon ol{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;scrollbar-width:thin}
+.sesRibbon li{flex:1 0 132px;position:relative}
+.sesRibbon li:not(:last-child)::after{content:'';position:absolute;left:36px;right:-4px;top:21px;height:2px;background:#d6dad6}.sesRibbon li.done:not(:last-child)::after{background:var(--blue)}
+.sesRibbon li a{display:block;padding:8px;border-radius:9px;color:var(--ink);text-decoration:none;border:1px solid transparent;height:100%}
+.sesRibbon li a:hover{border-color:#a9c7ca;text-decoration:none}
+.sesRibbon li i{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 12px Inter,sans-serif;background:#fff;border:2px solid #c3c9c6;color:var(--mut);margin-bottom:6px;box-shadow:0 0 0 3px #fff}
+.sesRibbon li.done i{background:var(--blue);border-color:var(--blue);color:#fff}.sesRibbon li.cur i{border-color:var(--accent);background:#fff6d6;color:var(--ink)}
+.sesRibbon li b{display:block;font-size:13px;font-weight:600}.sesRibbon li small{display:block;font-size:12px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}
+.sesRibbon li.todo b,.sesRibbon li.na b{color:var(--mut)}
+.sesRibbon [aria-current]{background:var(--blue2);border-color:var(--blue)!important}.sesRibbon [aria-current] i{box-shadow:0 0 0 3px var(--blue2)}
+.critBar{display:block}.critBar .ax{stroke:#cfd5d2;stroke-width:1.5}.critBar .zone{fill:#d5e8ea}.critBar .lim{stroke:#4d6367;stroke-width:1.5;fill:none}.critBar .mid{stroke:#8fa9ac;stroke-width:1}.critBar .pt{fill:var(--blue);stroke:#fff;stroke-width:1.5}.critBar.out .pt{fill:#c0342b}
+th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cbc{min-width:140px}tr:has(.critBar)>td:first-child{white-space:nowrap}
+.a4 .cbc{display:none}
+@media print{.sesRibbon{display:none!important}}
 </style>
 </head>
 <body>
@@ -906,6 +924,20 @@ const crumbNav=crumbs=>{const k=routeState().path.split('/')[1]||'',g=k&&NAV_GRO
  return `<nav class="crumb" aria-label="Breadcrumb">${all.map((c,i)=>i<all.length-1?(c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`)+' › ':`<span aria-current="page">${c[0]}</span>`).join('')}</nav>`};
 const page=(title,crumbs,body,right='')=>`<div class="hd"><div><h1><a class="bk" href="javascript:history.back()" aria-label="Kembali">←</a>${title}</h1>${crumbNav(crumbs)}</div><div>${right}</div></div>${body}`;
 const P=(t,b,r='')=>`<section class="panel"><h3 class="${/^\d+\./.test(t)?'sec':''}"><span>${t}</span><span>${r}</span></h3><div class="pb">${b}</div></section>`;
+/* Grafik kecil posisi nilai terhadap batas (M8.4d). Hanya dipakai bila batas tercatat; tanpa nilai atau batas hasilnya "—". */
+function critBar(v,{lo=null,hi=null,dev=false,unit='',d=1}={}){
+ if(v==null||!Number.isFinite(+v)||(lo==null&&hi==null))return '—';
+ v=+v;const W=132,pad=7;let a,b;
+ if(dev){a=-hi*2.5;b=hi*2.5;lo=-hi}else if(lo!=null&&hi!=null){const s=hi-lo;a=lo-s*.6;b=hi+s*.6}else{a=0;b=hi*1.6}
+ if(!(b>a))return '—';
+ const X=x=>pad+(Math.min(b,Math.max(a,x))-a)/(b-a)*(W-2*pad),bad=dev?Math.abs(v)>hi+1e-9:v>=hi||lo!=null&&v<=lo,out=v>b?1:v<a?-1:0;
+ const x=X(v),z0=X(lo??a),z1=X(hi),n=t=>fx(t,d).replace(/[.,]0+$/,'')+unit;
+ const lim=dev?'±'+n(hi):lo!=null?n(lo)+' sampai '+n(hi):'di bawah '+n(hi);
+ const text=`${dev&&v>0?'+':''}${fx(v,d)}${unit}, ${bad?'di luar':'di dalam'} batas ${lim}`;
+ return `<svg class="critBar${bad?' out':''}" viewBox="0 0 ${W} 22" width="${W}" height="22" role="img" aria-label="${text}"><title>${text}</title><path class="ax" d="M${pad} 11H${W-pad}"/><rect class="zone" x="${z0}" y="5" width="${z1-z0}" height="12" rx="2"/><path class="lim" d="${lo!=null?`M${z0} 3V19`:''}M${z1} 3V19"/>${dev?`<path class="mid" d="M${X(0)} 6V16"/>`:''}${out?`<path class="pt" d="M${x-out*5} 6l${out*8} 5l${-out*8} 5z"/>`:`<circle class="pt" cx="${x}" cy="11" r="4.5"/>`}</svg>`;
+}
+const cbTh=t=>`<th class="cbc">Posisi terhadap batas<small>${t}</small></th>`;
+const cbTd=(v,o)=>`<td class="cbc">${critBar(v,o)}</td>`;
 const kv=rows=>`<dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const ahiBox=a=>a==null?`<div class="ahi"><b style="color:#94a3b8">–</b><strong style="color:#64748b">Not Assessed</strong><span>Asset Health Index</span></div>`:`<div class="ahi"><b style="color:${AHI_CLR[a]}">${a}</b><strong style="color:${AHI_CLR[a]}">${AHI_LBL[a]}</strong><span>Asset Health Index</span></div>`;
 const lane=cur=>`<div class="lane">${['Jadwal terbit','Persiapan','Pelaksanaan','Submit','Verifikasi L1','Verifikasi teknis','Laptek & BA','Temuan → tindak lanjut'].map((x,i)=>`<div class="${i<cur?'done':i==cur?'cur':''}">${i<cur?'✓ ':''}${x}</div>`).join('')}</div>`;
@@ -933,7 +965,7 @@ const UNITS=['ULTG CAKRAWALA','ULTG DEMO-A','ULTG DEMO-B'];
 const SCHED=(()=>{const cats=[['Relai OCR/GFR','IL3'],['Trafo Tenaga','IL2'],['PMT 150 kV','IL3'],['Bank Baterai','IL3'],['Relai Distance','IL3'],['Trafo Tenaga','IL1'],['Kapasitor','IL2']];const out=[];let n=200;
  for(let m=1;m<=12;m++){const k=[3,2,3,5,3,2,3,2,4,3,3,4][m-1];for(let j=0;j<k;j++){const u=UNITS[(m+j)%3],c=cats[(m*3+j)%cats.length];const day=String(3+((m*7+j*5)%24)).padStart(2,'0');const due=`2026-${String(m).padStart(2,'0')}-${day}`;
   const past=due<TODAY;const realized=past&&((m*5+j)%9!==0);const issued=realized||past||m>=12&&j<2||m<12;
-  const st=realized?'Terealisasi':past?'Kedaluwarsa':issued?'Terbit':'Belum terbit';
+  const st=realized?'Terealisasi':past?'Terlambat':issued?'Terbit':'Belum terbit';
   out.push({id:'JDW-0'+(++n),wo:issued?'WO-PI-DEMO-'+String(n).padStart(4,'0'):'—',unit:u,gi:u==='ULTG CAKRAWALA'?ORG.gi:'GI '+u.split(' ')[1]+'-'+(j%2+1),asset:c[0],level:c[1],kind:(m+j)%7===0?'Kondisional':'Periodik',due,st,outage:c[1]==='IL3'&&c[0]!=='Bank Baterai',conflict:m===12&&j===1,verif:realized?((m+j)%4===0?'Menunggu verifikasi teknis':'Terverifikasi'):'—',resched:!realized&&past})}}
  out.push({id:'JDW-0142',wo:'WO-PI-DEMO-0142',unit:'ULTG CAKRAWALA',gi:ORG.gi,asset:'Relai OCR/GFR',level:'IL3',kind:'Periodik',due:'2026-04-20',st:'Terealisasi',outage:true,conflict:false,get verif(){return session.status},resched:false,ins:'INS-DEMO-0142',assetId:'A-OCR-HV',bay:ORG.bay});
  out.push({id:'JDW-0157',wo:'WO-PI-DEMO-0157',unit:'ULTG CAKRAWALA',gi:ORG.gi,asset:'Kapasitor',level:'IL3',kind:'Kondisional',due:'2026-12-14',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
@@ -951,7 +983,7 @@ const SCHED=(()=>{const cats=[['Relai OCR/GFR','IL3'],['Trafo Tenaga','IL2'],['P
      level:'IL3',kind:n==='05'?'Kondisional':'Periodik',due,st,
      conflict:n==='05',outage:true,resched:n==='03',verif:n==='02'?'Menunggu verifikasi teknis':'—'});
  }
- // Uji grafik: enam jadwal belum jatuh tempo pada satu bulan setelah tanggal acuan.
+ // Uji grafik: enam jadwal belum waktunya pada satu bulan setelah tanggal acuan.
  for(let day=1;day<=6;day++){
    const id=String(day).padStart(2,'0');
    out.push({id:'JDW-GRAFIK-'+id,wo:'WO-GRAFIK-'+id,unit:'ULTG DEMO-B',gi:'GI Uji B',bay:'Bay CT Uji B',
@@ -985,16 +1017,16 @@ function scheduleOutcome(x){
  return x.due<TODAY?'over':'pending';
 }
 const KPI={
- plan:['Rencana inspeksi','Semua jadwal dengan tanggal jatuh tempo dalam cakupan.',()=>true],
+ plan:['Rencana inspeksi','Semua jadwal dengan tanggal rencana dalam cakupan.',()=>true],
  real:['Terealisasi','Jadwal dengan realisasi tercatat. Ketepatan waktu memerlukan tanggal aktual.',x=>scheduleOutcome(x)==='real'],
- over:['Lewat jatuh tempo','Jatuh tempo sebelum tanggal acuan dan realisasi belum tercatat.',x=>scheduleOutcome(x)==='over'],
- pending:['Belum jatuh tempo','Belum terealisasi, jatuh tempo pada atau setelah tanggal acuan (termasuk hari ini).',x=>scheduleOutcome(x)==='pending'],
- soon:['Jatuh tempo ≤ 30 hari','Belum terealisasi, jatuh tempo dari hari ini sampai 30 hari ke depan.',x=>scheduleOutcome(x)==='pending'&&x.due<=addD(TODAY,30)],
+ over:['Terlambat','Tanggal rencana sudah lewat dan realisasi belum tercatat.',x=>scheduleOutcome(x)==='over'],
+ pending:['Akan datang','Belum terealisasi, tanggal rencana hari ini atau setelahnya.',x=>scheduleOutcome(x)==='pending'],
+ soon:['30 hari ke depan','Belum terealisasi, tanggal rencana dari hari ini sampai 30 hari ke depan.',x=>scheduleOutcome(x)==='pending'&&x.due<=addD(TODAY,30)],
  unissued:['Belum terbit WO','Jadwal berstatus belum terbit WO.',x=>x.st==='Belum terbit'],
  cond:['Kondisional','Jadwal yang dipicu event atau kondisi.',x=>x.kind==='Kondisional'],
  conflict:['Konflik jadwal','Atribut bentrok jendela padam atau sumber daya.',x=>x.conflict],
  outage:['Perlu padam (JALUR)','Jadwal belum terealisasi dengan kebutuhan padam tercatat.',x=>x.outage===true&&scheduleOutcome(x)!=='real'],
- resched:['Perlu dijadwal ulang','Jadwal lewat jatuh tempo, ditandai belum dijadwalkan ulang.',x=>scheduleOutcome(x)==='over'&&x.resched],
+ resched:['Perlu dijadwal ulang','Jadwal terlambat yang belum dijadwalkan ulang.',x=>scheduleOutcome(x)==='over'&&x.resched],
  verif:['Menunggu verifikasi','Realisasi tercatat dengan status menunggu verifikasi.',x=>scheduleOutcome(x)==='real'&&/Menunggu/.test(x.verif)]
 };
 const kpiRows=(key,rows=scheduleRows())=>rows.filter(KPI[key][2]);
@@ -1017,7 +1049,7 @@ function dashFilter(){
  ${sel('unit','Unit',options(units),'Semua ULTG')}${sel('gi','GI',options(gis),'Semua GI')}
  ${sel('bay','Bay',bays.map(id=>[id,id===noBay?'Bay belum tercatat':id]),'Semua bay')}
  <button type="button" class="btn s" data-df-reset>Reset cakupan</button></div>
- <p class="kdef" data-schedule-scope>Unit hitung: jadwal · acuan: ${TODAY} · ${scheduleRows(scope).length} jadwal dalam cakupan. Periode mengikuti tanggal jatuh tempo.</p>`;
+ <p class="kdef" data-schedule-scope>Unit hitung: jadwal · acuan: ${TODAY} · ${scheduleRows(scope).length} jadwal dalam cakupan. Periode mengikuti tanggal rencana.</p>`;
 }
 function scheduleTotals(showOverdue=true){
  return `<div class="eng-sum" aria-label="Status realisasi">${ktile('plan')}${ktile('real','Realisasi s.d. acuan: '+realRate())}${showOverdue?ktile('over','',kc('over')?'bad':''):''}${ktile('pending')}</div>
@@ -1026,11 +1058,11 @@ function scheduleTotals(showOverdue=true){
 function realRate(rows=scheduleRows()){
  const due=rows.filter(x=>x.due<=TODAY);
  const real=kpiRows('real',due).length;
- return due.length?`${Math.round(100*real/due.length)}% (${real}/${due.length} jatuh tempo s.d. acuan)`:'— (belum ada jadwal jatuh tempo s.d. acuan)';
+ return due.length?`${Math.round(100*real/due.length)}% (${real}/${due.length} rencana s.d. acuan)`:'— (belum ada rencana s.d. acuan)';
 }
 function workload(){
  const rows=scheduleRows(),scope=scheduleScope();
- return `<table><tr><th>Unit</th><th>Rencana</th><th>Terealisasi</th><th>Lewat jatuh tempo</th><th>Menunggu verifikasi</th><th>Realisasi s.d. acuan</th></tr>
+ return `<table><tr><th>Unit</th><th>Rencana</th><th>Terealisasi</th><th>Terlambat</th><th>Menunggu verifikasi</th><th>Realisasi s.d. acuan</th></tr>
  ${(scope.unit?[scope.unit]:UNITS).map(unit=>{
    const group=rows.filter(x=>x.unit===unit);
    return `<tr><td><a href="${safe(scheduleHref('#/populasi/plan',{unit}))}">${safe(unit)}</a></td><td>${group.length}</td><td>${kpiRows('real',group).length}</td><td>${kpiRows('over',group).length}</td><td>${kpiRows('verif',group).length}</td><td>${realRate(group)}</td></tr>`;
@@ -1038,7 +1070,7 @@ function workload(){
 }
 const workHistoryHref=x=>scheduleHref('#/riwayat/wo/'+encodeURIComponent(x.id));
 function listRows(rows,cols=['id','wo','unit','asset','level','kind','due','st']){
- const headers={id:'Jadwal',wo:'WO',unit:'Unit',asset:'Aset',level:'Level',kind:'Jenis',due:'Jatuh tempo',st:'Status administratif',verif:'Verifikasi'};
+ const headers={id:'Jadwal',wo:'WO',unit:'Unit',asset:'Aset',level:'Level',kind:'Jenis',due:'Tanggal rencana',st:'Status administratif',verif:'Verifikasi'};
  return rows.length?`<div class="gridScroll"><table><tr>${cols.map(key=>`<th>${headers[key]}</th>`).join('')}</tr>
  ${rows.map(x=>`<tr data-schedule-id="${x.id}">${cols.map(key=>`<td>${key==='st'||key==='verif'?SB2(x[key]):key==='wo'&&x.wo!=='—'?`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`:safe(x[key])}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p class="empty">Tidak ada data untuk filter ini.</p>';
 }
@@ -1371,7 +1403,7 @@ R['/']=()=>{const ex=exc().length;const L=ROLES[role][0];const c=coverage();
  ${P('Perencanaan vs realisasi',scheduleChart())}${P('Beban kerja per unit',workload())}${population()}`;
  const PLN=`<h2 class="plannerActionTitle">Prioritas tindak lanjut</h2>
  <div class="eng-sum plannerKpis" aria-label="Prioritas tindak lanjut">
- ${ktile('over','Periksa jadwal yang lewat acuan.',kc('over')?'bad':'')}
+ ${ktile('over','Tentukan jadwal ulang atau tindak lanjut.',kc('over')?'bad':'')}
  ${ktile('conflict','Tinjau bentrok jadwal dan sumber daya.',kc('conflict')?'bad':'')}
  ${ktile('resched','Periksa kebutuhan jadwal ulang.',kc('resched')?'warn':'')}
  ${ktile('soon','Siapkan pekerjaan 30 hari ke depan.',kc('soon')?'warn':'')}
@@ -1380,7 +1412,7 @@ R['/']=()=>{const ex=exc().length;const L=ROLES[role][0];const c=coverage();
  ${ktile('verif','Telusuri hasil yang menunggu review.')}
  ${ktile('cond','Tinjau pekerjaan dari event atau kondisi.')}</div>
  ${scheduleTotals(false)}${P('Perencanaan vs realisasi',scheduleChart())}
- <div class="g g73">${P('Kebutuhan 60 hari ke depan',listRows(scheduleRows().filter(x=>scheduleOutcome(x)==='pending'&&x.due<=addD(TODAY,60)).sort((a,b)=>a.due<b.due?-1:1)))}${P('Perlu tindakan perencana',`<ul class="todo">${scheduleRows().filter(x=>x.conflict).map(x=>`<li><span class="b bad">Konflik</span> ${x.id} · ${x.asset} · ${x.gi} — bentrok jendela padam JALUR</li>`).join('')}${scheduleRows().filter(x=>x.resched).slice(0,4).map(x=>`<li><span class="b warn">Jadwal ulang</span> ${x.id} · ${x.asset} · jatuh tempo ${x.due}</li>`).join('')}</ul><a class="btn s" href="${safe(scheduleHref('#/jadwal'))}">Buka jadwal</a>`)}</div>`;
+ <div class="g g73">${P('Kebutuhan 60 hari ke depan',listRows(scheduleRows().filter(x=>scheduleOutcome(x)==='pending'&&x.due<=addD(TODAY,60)).sort((a,b)=>a.due<b.due?-1:1)))}${P('Perlu tindakan perencana',`<ul class="todo">${scheduleRows().filter(x=>x.conflict).map(x=>`<li><span class="b bad">Konflik</span> ${x.id} · ${x.asset} · ${x.gi} — bentrok jendela padam JALUR</li>`).join('')}${scheduleRows().filter(x=>x.resched).slice(0,4).map(x=>`<li><span class="b warn">Jadwal ulang</span> ${x.id} · ${x.asset} · rencana ${x.due}</li>`).join('')}</ul><a class="btn s" href="${safe(scheduleHref('#/jadwal'))}">Buka jadwal</a>`)}</div>`;
  const ENG=inspectionMonitoring();
  const LAP=`<div class="eng-sum"><a class="eng-k warn" href="#/mobile"><span>Tugas hari ini</span><b>2</b><small>WO-PI-DEMO-0142 · WO-PI-DEMO-0157</small></a>${ktile('soon','Penugasan mendatang')}<a class="eng-k ${session.status==='Draf'?'warn':''}" href="#/pelaksanaan"><span>Draf inspeksi</span><b>${session.status==='Draf'?1:0}</b><small>Tersimpan lokal</small></a><a class="eng-k ${session.status==='Dikembalikan'?'bad':''}" href="#/pelaksanaan"><span>Dikembalikan</span><b>${session.status==='Dikembalikan'?1:0}</b><small>Perlu koreksi</small></a><a class="eng-k ${mSyncSt==='fail'?'bad':''}" href="#/mobile"><span>Menunggu sinkron</span><b>${mSyncSt==='ok'?0:1}</b><small>Status: ${mSyncSt}</small></a><a class="eng-k ${session.photos.length?'':'warn'}" href="#/mobile"><span>Bukti belum lengkap</span><b>${session.photos.length?0:1}</b><small>${session.photos.length} foto pada sesi</small></a><a class="eng-k" href="#/hasil"><span>Kendala inspeksi</span><b>${session.obstacle?1:0}</b><small>${safe(session.obstacle)||'Tidak ada'}</small></a></div>
  ${P('Penugasan',listRows(scheduleRows().filter(x=>x.unit==='ULTG CAKRAWALA'&&scheduleOutcome(x)!=='real'&&x.due>=addD(TODAY,-30)).sort((a,b)=>a.due<b.due?-1:1).slice(0,8)))}`;
@@ -1432,7 +1464,7 @@ function scheduleChart(){
       return `<td>${count?`<a href="${chartHref(status,bin.period)}" data-chart-cell="${bin.period}-${status}" aria-label="${safe(detail(bin,status))}">${count}</a>`:'0'}</td>`;
    }).join('')}`:'<td colspan="4">Di luar filter periode</td>'}</tr>`).join('');
  return `<figure class="scheduleChart" data-schedule-chart>
-  <figcaption><b>Jadwal per bulan jatuh tempo · ${safe(scope.year)}</b>
+  <figcaption><b>Jadwal per bulan rencana · ${safe(scope.year)}</b>
    <p>Bandingkan status pada ${TODAY}. Label 0 jadwal berarti bulan dalam cakupan dengan total nol. Tanda — berarti bulan di luar filter periode.</p>
   </figcaption>
   <ul class="chartLegend" aria-label="Legenda status">${legend}</ul>
@@ -1444,7 +1476,7 @@ function scheduleChart(){
     <div class="chartColumns">${monthColumns}</div>
    </div>
   </div>
-  <p class="chartAxisCaption">Bulan jatuh tempo</p>
+  <p class="chartAxisCaption">Bulan rencana</p>
   <p class="chartReadout" data-chart-detail role="status">Pilih segmen untuk melihat jadwal pada bulan dan status tersebut.</p>
   <details class="chartTable"><summary>Tabel jadwal per bulan</summary>
     <div class="gridScroll"><table><caption>Jumlah jadwal menurut bulan dan status</caption><thead>
@@ -1886,11 +1918,11 @@ function fleetResult(a,points,previous){
    const percent=x=>x==null?'—':fx(x,2)+'%';
    const cells=[row.phase,...['first','second'].flatMap((key,j)=>[fmt(old?.[key]),fmt(row[key]),percent(delta[j])])];
    if(ocr)cells.push(percent(row.first==null?null:pickupDeviation(row.first,a.latest.iset)),row.first&&row.second!=null?fx(row.second/row.first*100,1)+'%':'—');
-   return '<tr>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+   return '<tr>'+cells.map((v,i)=>'<td>'+v+'</td>'+(ocr&&i===7?cbTd(row.first==null?null:pickupDeviation(row.first,a.latest.iset),{hi:5,dev:true,unit:'%'}):'')).join('')+'</tr>';
  }).join('');
  return `<div class="gridScroll"><table><tr><th rowspan="2">Fasa / loop</th>
  ${[1,4].map(k=>`<th colspan="3">${m[k]} (${m[k+1]})</th>`).join('')}
- ${ocr?'<th rowspan="2">Deviasi vs Iset</th><th rowspan="2">Reset ratio</th>':''}</tr>
+ ${ocr?'<th rowspan="2">Deviasi vs Iset</th><th rowspan="2" class="cbc">Posisi terhadap batas<small>±5% simulasi</small></th><th rowspan="2">Reset ratio</th>':''}</tr>
  <tr>${'<th>Sebelumnya</th><th>Saat ini</th><th>Δ (%)</th>'.repeat(2)}</tr>${rows}</table></div>
  <p><b>${complete}/3 lengkap</b> · ${findings.map(x=>x.label).join(' · ')||(complete<3?'Data belum lengkap':!previous&&!ocr?'Perubahan belum dapat dinilai':'Tidak ada indikasi pada pemeriksaan demo')}</p>
  <p class="note">${ocr?'Iset terpasang 2,5 A · toleransi pickup ±5% (simulasi) · reset ratio = drop-off / pickup.':'Perubahan absolut di atas 20% ditandai untuk review pada simulasi ini. Bukan batas kelayakan teknis.'} AHI berasal dari register. Penilaian terhadap standar resmi belum tersedia.</p>`;
@@ -2124,8 +2156,8 @@ function ocrWorkspace(){
  const ex=rows.filter(r=>r.st==='bad');
  const assessed=rows.filter(r=>r.a!=null).length;
  const ph=`<span class="chips">${series.map(p=>`<button data-ph="${p}" aria-pressed="${!!showPh[p]}" class="${showPh[p]?'on':''}" style="${showPh[p]?'color:'+PC[p]:''}">Fasa ${p}</button>`).join('')}</span>`;
- const tbl=`<table id="otbl"><tr><th>Fasa</th><th class="n">I/Is</th><th class="n">I injeksi</th><th class="n">t reference</th><th class="n">t actual</th><th class="n">Deviasi</th><th>Kondisi</th></tr>
- ${rows.map(r=>`<tr data-pt="${r.p}${r.i}" class="${r.st==='bad'?'exc':''} ${selPt===r.p+r.i?'sel':''}"><td><b style="color:${PC[r.p]}">Fasa ${r.p}</b></td><td class="n">${r.m}×</td><td class="n">${fx(r.I,2)} A</td><td class="n">${fx(r.e)} s</td><td class="n">${r.a==null?safe(reasonFor(r))||'—':fx(r.a)+' s'}</td><td class="n">${r.a==null?'—':(r.dev>0?'+':'')+fx(r.dev,1)+' %'}</td><td>${r.st==='ok'?'<span class="lbl ok">Sesuai <i class="ri-checkbox-circle-line"></i></span>':r.st==='bad'?'<span class="lbl bad">Di luar kriteria <i class="ri-error-warning-line"></i></span>':(reasonFor(r)?'Tidak diuji':'Kosong')}</td></tr>`).join('')}</table>`;
+ const tbl=`<table id="otbl"><tr><th>Fasa</th><th class="n">I/Is</th><th class="n">I injeksi</th><th class="n">t reference</th><th class="n">t actual</th><th class="n">Deviasi</th>${cbTh('±'+tol+'%')}<th>Kondisi</th></tr>
+ ${rows.map(r=>`<tr data-pt="${r.p}${r.i}" class="${r.st==='bad'?'exc':''} ${selPt===r.p+r.i?'sel':''}"><td><b style="color:${PC[r.p]}">Fasa ${r.p}</b></td><td class="n">${r.m}×</td><td class="n">${fx(r.I,2)} A</td><td class="n">${fx(r.e)} s</td><td class="n">${r.a==null?safe(reasonFor(r))||'—':fx(r.a)+' s'}</td><td class="n">${r.a==null?'—':(r.dev>0?'+':'')+fx(r.dev,1)+' %'}</td>${cbTd(r.a==null?null:r.dev,{hi:+tol,dev:true,unit:'%'})}<td>${r.st==='ok'?'<span class="lbl ok">Sesuai <i class="ri-checkbox-circle-line"></i></span>':r.st==='bad'?'<span class="lbl bad">Di luar kriteria <i class="ri-error-warning-line"></i></span>':(reasonFor(r)?'Tidak diuji':'Kosong')}</td></tr>`).join('')}</table>`;
  const exTxt=ex.map(x=>`Fasa ${x.p} pada ${x.m}×Is`).join(', ');
  return `<div class="banner"><span class="b">IL3 · SESSION SUMMARY</span><span>${coverage().filled} titik terukur · ${coverage().skipped} tidak diuji · ${coverage().empty} kosong</span><span><b>${ocrEvidence()}</b></span><span>Setting terpasang v3 · Tolerance band ±${tol}%</span></div>
  ${CARD(1,'Time–Current Characteristic · OCR / GFR HV',[AHI_TAG,['IEC SI','typ']],`${sess} ${STATUS(ex.length?'bad':assessed<rows.length?'na':'ok',ex.length?`${ex.length} deviasi`:`${assessed}/${rows.length} dinilai · 0 deviasi`)}`,
@@ -2185,7 +2217,7 @@ function tocPage(id){const X=TOC[id];const E=tocEval(id);const ex=E.filter(x=>x.
  const tile=(l,v,sb,c='')=>`<a class="eng-k ${c}"><span>${l}</span><b>${v}</b><small>${sb}</small></a>`;const mx=E.reduce((a,x)=>Math.abs(x.dev)>Math.abs(a.dev)?x:a,E[0]);
  return `<div class="eng-sum">${tile('Penilaian teknis',ex.length?'Ada deviasi':'Dalam kriteria','Tolerance band ±'+tol+'% (contoh)',ex.length?'bad':'ok')}${tile('Titik waktu',E.length+'/'+E.length,X.loops.length+' loop × '+X.loops[0].t.length+' titik')}${tile('Deviasi maks.',(mx.dev>=0?'+':'')+fx(mx.dev,1)+'%',mx.l+' '+mx.m+'×Iset')}${tile('Kurva',[...new Set(X.loops.map(L=>L.curve))].join(' / '),'Per loop dari setting')}${tile('Rasio CT',X.ct.join('/'),'Dari data aset')}${tile(X.fault.lbl.split(' ').slice(0,2).join(' '),fx(F.t,2)+' s',`${fx(F.m,1)}×Iset loop ${F.L.l}`)}${tile('Moment I>>',tocMoment(id).length?tocMoment(id).length+' loop diuji':'—',tocMoment(id).length?'Not Assessed · '+X.hs:X.hs,'')}${tile('Referensi','Terpasang','Disetujui belum tersedia','warn')}</div>`+
  P(`${X.code} ${X.title} · Data relay & Pickup / Drop-off`,`<div style="overflow:auto"><table><tr><th>Loop</th><th>Kurva</th><th class="n">In</th><th class="n">Iset</th><th class="n">TMS / t</th><th class="n">Pickup</th><th class="n">Drop-off</th><th class="n">DO/PU</th><th>Indikator</th></tr>${X.loops.map(L=>`<tr><td>${L.l}</td><td>${CURVES[L.curve].n}</td><td class="n">${L.In} A</td><td class="n">${L.Iset} A</td><td class="n">${L.curve==='DT'?L.TMS+' s':L.TMS}</td><td class="n">${fx(L.pu,3)} A</td><td class="n">${fx(L.do,3)} A</td><td class="n">${fx(L.do/L.pu*100,1)}%</td><td>LED pick up</td></tr>`).join('')}</table></div><p style="font-size:13px">DO/PU dicatat; kriteria belum dikonfirmasi → Not Assessed.</p>`)+
- P(`${X.code} ${X.title} · Karakteristik waktu`,`${tocTcc(id)}<div style="overflow:auto;margin-top:10px"><table><tr><th>Loop</th><th>Titik</th><th class="n">I injeksi</th><th class="n">Expected (s)</th><th class="n">Actual (s)</th><th class="n">Deviasi</th><th>Hasil</th></tr>${E.map(x=>`<tr class="${x.st==='bad'?'exc':''}"><td>${x.l}</td><td>${x.m}×Iset</td><td class="n">${fx(x.I,2)} A</td><td class="n">${fx(x.e,3)}</td><td class="n">${fx(x.a,3)}</td><td class="n">${x.dev>=0?'+':''}${fx(x.dev,1)}%</td><td>${B(x.st)}</td></tr>`).join('')}</table></div>
+ P(`${X.code} ${X.title} · Karakteristik waktu`,`${tocTcc(id)}<div style="overflow:auto;margin-top:10px"><table><tr><th>Loop</th><th>Titik</th><th class="n">I injeksi</th><th class="n">Expected (s)</th><th class="n">Actual (s)</th><th class="n">Deviasi</th>${cbTh('±'+tol+'%')}<th>Hasil</th></tr>${E.map(x=>`<tr class="${x.st==='bad'?'exc':''}"><td>${x.l}</td><td>${x.m}×Iset</td><td class="n">${fx(x.I,2)} A</td><td class="n">${fx(x.e,3)}</td><td class="n">${fx(x.a,3)}</td><td class="n">${x.dev>=0?'+':''}${fx(x.dev,1)}%</td>${cbTd(x.dev,{hi:+tol,dev:true,unit:'%'})}<td>${B(x.st)}</td></tr>`).join('')}</table></div>
  <p style="font-size:13px">Expected per loop dihitung dari kurva setting: ${[...new Set(X.loops.map(L=>L.curve))].map(c=>`${CURVES[c].n} (${CURVES[c].eq})`).join('; ')}. Cek ${X.fault.lbl}: ${fx(F.sec,2)} A sekunder (${fx(F.m,1)}×Iset loop ${F.L.l}) → ${fx(F.t,2)} s. ${X.fault.note||''}</p>
  `)+(tocMoment(id).length?P(`${X.code} ${X.title} · Moment I&gt;&gt;`,tocMomentHtml(id)):'')+(X.tpl===0?'':P(`${X.code} ${X.title} · Catatan`,`<div class="exc-box" style="border-color:#f5c26b;background:#fffaf0"><b>Catatan templat lama:</b> pada workbook laptek trafo, lembar OCR-GFR LV dan SBEF memuat data relay dan hasil uji yang identik dengan OCR-GFR HV. Di formulir baru, setting diambil dari aset masing-masing sehingga salinan nilai antar-lembar tidak terjadi.</div>`))+tocCtx(id)}
 const sbefPage=()=>tocPage('A-SBEF');
@@ -2293,12 +2325,12 @@ R['/hasil']=(sub='ocr',t='overview')=>{const S=[['ocr','1.3 OCR-GFR HV'],['diff'
  check:()=>P('Checklist pekerjaan',`<table><tr><th>Grup</th><th>Item</th><th>Kondisi teramati</th><th></th></tr>${CHECK.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]==='ok'?'<span class="b ok">✓</span>':'<span class="b na">Tidak dikerjakan</span>'}</td></tr>`).join('')}</table><p style="font-size:13px">Workbook lama memakai kolom Kondisi Awal / Kondisi Akhir. Di formulir baru hanya ada satu <b>Kondisi teramati</b> per item; pekerjaan seperti pengencangan atau pembersihan dicatat sebagai pekerjaan yang dilakukan, bukan kondisi kedua.</p><p class="note">Checklist hanya mencatat satu kondisi hasil observasi per sesi. Penggantian/perbaikan adalah proses terpisah dengan BA penggantian sendiri.</p>`),
  evidence:()=>gallery()+P('Evidence',`<table><tr><th>Berkas</th><th>Jenis</th><th>Terkait</th><th>Diunggah</th></tr><tr><td>ocr_hv_test_export.xml (sintetis)</td><td>Ekspor alat uji</td><td>Tabel karakteristik OCR HV</td><td>2026-04-20 15:30</td></tr><tr><td>laptek_bay_trf1.xlsx (templat)</td><td>Workbook laptek</td><td>Semua lembar → diimpor ke dataset</td><td>2026-04-20 16:02</td></tr><tr><td>foto_panel_proteksi_01.jpg</td><td>Foto</td><td>Checklist</td><td>2026-04-20 09:12</td></tr></table>`)}[sub]();
  return page('Detail Hasil Inspeksi',[['Monitoring Inspeksi','#/laporan'],['Detail Monitoring Inspeksi','#/laporan'],['Detail Hasil Inspeksi']],`
- ${P('INS-DEMO-0142 · Form IL3 - Pemeliharaan Sistem Proteksi Bay Trafo - 2 Tahunan',`<div class="g g4">${kv([['Gardu Induk',ORG.gi],['Bay',ORG.bay]])}${kv([['Waktu mulai','20 Apr 2026 08:10'],['Waktu selesai','20 Apr 2026 15:42']])}${kv([['Petugas','Tim Har Proteksi ULTG'],['Alat uji','Injektor 3-fasa']])}${kv([['Kelengkapan',coverage().filled+' terisi · '+coverage().empty+' kosong'],['Status',badge()]])}</div>${lane(locked()?6:session.status==='Menunggu verifikasi teknis'?5:session.status==='Menunggu verifikasi L1'?4:2)}`)}
+ ${statusLine()}${P('INS-DEMO-0142 · Form IL3 - Pemeliharaan Sistem Proteksi Bay Trafo - 2 Tahunan',`<div class="g g4">${kv([['Gardu Induk',ORG.gi],['Bay',ORG.bay]])}${kv([['Waktu mulai','20 Apr 2026 08:10'],['Waktu selesai','20 Apr 2026 15:42']])}${kv([['Petugas','Tim Har Proteksi ULTG'],['Alat uji','Injektor 3-fasa']])}${kv([['Kelengkapan',coverage().filled+' terisi · '+coverage().empty+' kosong'],['Status',badge()]])}</div>`)}
  ${['ocr','diff','ref','ocrlv','sbef'].includes(sub)?reviewLinks(({ocr:'A-OCR-HV',diff:'A-DIFF',ref:'A-DIFF',ocrlv:'A-OCR-LV',sbef:'A-SBEF'})[sub]):''}
  <div class="tabs">${S.map(([k,l])=>`<a href="#/hasil/${k}" class="${k===sub?'on':''}">${l}</a>`).join('')}</div>${body}`,`<button class="btn r" data-obstacle ${locked()?"disabled":""}>⚑ Kendala Inspeksi</button> <a class="btn" href="#/laporan/laptek">Laptek</a> <a class="btn" href="#/laporan/ba">BA</a> <a class="btn p" href="#/verifikasi">Verifikasi</a>`)};
 
 R['/pelaksanaan']=()=>page('Pelaksanaan Inspeksi — entri hasil uji',[['Inspeksi','#/jadwal'],['Detail Inspeksi'],['Entri']],`
- ${statusLine()}${P('Inspeksi Level 3 · proteksi bay trafo',`${lane(locked()?6:session.status==='Menunggu verifikasi teknis'?5:session.status==='Menunggu verifikasi L1'?4:2)}<p class="note">Titik sesi · ${MULT.join('×, ')}× Iset · ${legacyGrid?'Sesi lama dipertahankan sesuai titik aslinya.':'Contoh sintetis, sesuaikan dengan metode uji yang disetujui.'}</p>`)}
+ ${statusLine()}${P('Inspeksi Level 3 · proteksi bay trafo',`<p class="note">Titik sesi · ${MULT.join('×, ')}× Iset · ${legacyGrid?'Sesi lama dipertahankan sesuai titik aslinya.':'Contoh sintetis, sesuaikan dengan metode uji yang disetujui.'}</p>`)}
  <div class="g g73">${P('Operating Time · OCR / GFR',`<div class="testEntry">
  <p class="note">${legacyGrid?'Sesi lama · titik asli dipertahankan':'CT secondary 5 A · output alat 32 A (contoh satu kanal). Iset mengikuti setting relay.'} Gunakan … untuk alasan tidak diuji.</p>
  <div id="live" aria-live="polite"></div>${timingInputs(phaseLoops,'Phase')}
@@ -2319,24 +2351,24 @@ function findingsTable(){return P('Temuan & Tindak Lanjut',`<table><tr><th>No</t
  <tr><td>2</td><td><span class="b warn">Open</span></td><td>TL-DEMO-0032</td><td>Perbaikan</td><td>Uji fungsi trafo: low oil level OLTC</td><td><a href="#/hasil/fungsi">Indikasi tidak muncul</a></td><td>—</td><td>INS-DEMO-0142</td><td>21 Apr 2026</td><td>—</td><td>—</td></tr>
  <tr><td>3</td><td><span class="b ok">Selesai</span></td><td>TL-DEMO-0011</td><td>Penggantian</td><td>Uji fungsi alarm dan perekam</td><td>INS-DEMO-0071</td><td>—</td><td>INS-DEMO-0071</td><td>18 Apr 2024</td><td><span class="b ok">Selesai</span></td><td><span class="b ok">BA penggantian + uji komisioning terlampir</span></td></tr></table>
  <div class="prov">Sesuai batas proses PLN: formulir inspeksi menyimpan satu himpunan hasil. Penggantian/perbaikan adalah proses terpisah dengan BA penggantian sendiri; hasil uji setelahnya adalah sesi baru yang ditautkan, bukan menimpa hasil inspeksi.</div>`);}
-R['/temuan']=()=>page('Temuan & Tindak Lanjut',[['Temuan & Tindak Lanjut']],`<div class="g">${findingsTable()}${exc().length?P('TL-DEMO-0031 — jejak',`<ol style="padding-left:18px;line-height:1.8"><li>Data uji: <a href="#/hasil">INS-DEMO-0142 · OCR HV · ${ocrEvidence()}</a></li><li>Verifikasi · ${badge()}</li><li><a href="#/ffe/FFE-DEMO-006">${locked()?'Tiket FFE':'Pratinjau FFE'}</a></li><li>Belum ada WO tindak lanjut tertaut. Penggantian diproses terpisah.</li></ol>`):P('Evaluasi OCR',ocrEvidence())}</div>`);
+R['/temuan']=()=>page('Temuan & Tindak Lanjut',[['Temuan & Tindak Lanjut']],`${exc().length?statusLine():''}<div class="g">${findingsTable()}${exc().length?P('TL-DEMO-0031 — jejak',`<ol style="padding-left:18px;line-height:1.8"><li>Data uji: <a href="#/hasil">INS-DEMO-0142 · OCR HV · ${ocrEvidence()}</a></li><li>Verifikasi · ${badge()}</li><li><a href="#/ffe/FFE-DEMO-006">${locked()?'Tiket FFE':'Pratinjau FFE'}</a></li><li>Belum ada WO tindak lanjut tertaut. Penggantian diproses terpisah.</li></ol>`):P('Evaluasi OCR',ocrEvidence())}</div>`);
 
 R['/jadwal']=()=>{
  const {params}=routeState();
- const jdF={level:params.get('level')||'',kind:params.get('kind')||'',st:params.get('st')||'',conflict:params.get('conflict')==='1'};
+ const jdF={level:params.get('level')||'',kind:params.get('kind')||'',st:(params.get('st')||'').replace('Kedaluwarsa','Terlambat'),conflict:params.get('conflict')==='1'};
  const scoped=scheduleRows();
  const rows=scoped.filter(x=>(!jdF.level||x.level===jdF.level)&&(!jdF.kind||x.kind===jdF.kind)&&(!jdF.st||x.st===jdF.st)&&(!jdF.conflict||x.conflict)).sort((a,b)=>b.due.localeCompare(a.due)||a.id.localeCompare(b.id));
  const sel=(k,label,opts)=>`<label>${label} <select data-jd="${k}"><option value="">Semua</option>${opts.map(o=>`<option ${jdF[k]===o?'selected':''}>${o}</option>`).join('')}</select></label>`;
  return page('Perencanaan & Jadwal Inspeksi',[['Inspeksi'],['Jadwal']],`${dashFilter()}<div class="flt listFlt">${sel('level','Level',['IL1','IL2','IL3'])}${sel('kind','Jenis',['Periodik','Kondisional'])}
- <div class="segwrap"><span class="seglab" id="jdStLab">Status jadwal</span><div class="seg" role="group" aria-labelledby="jdStLab">${['','Belum terbit','Terbit','Terealisasi','Kedaluwarsa'].map(v=>`<button type="button" data-jd-seg="st" data-v="${v}" aria-pressed="${jdF.st===v}">${v||'Semua'}</button>`).join('')}</div></div>
+ <div class="segwrap"><span class="seglab" id="jdStLab">Status jadwal</span><div class="seg" role="group" aria-labelledby="jdStLab">${['','Belum terbit','Terbit','Terealisasi','Terlambat'].map(v=>`<button type="button" data-jd-seg="st" data-v="${v}" aria-pressed="${jdF.st===v}">${v||'Semua'}</button>`).join('')}</div></div>
  <button type="button" class="sw" role="switch" data-jd-conf aria-checked="${jdF.conflict}"><span class="swt" aria-hidden="true"></span>Hanya jadwal konflik padam</button>
  <button class="btn s" data-jdreset><i class="ri-restart-line"></i> Reset</button><span class="note" role="status">${rows.length} dari ${scoped.length} jadwal dalam cakupan${jdF.conflict?' · hanya konflik':''}</span></div>
- ${P('Jadwal',`<div class="gridScroll"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Jatuh tempo</th><th>Status</th><th>Padam</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td>${x.outage==null?'Belum dikonfirmasi':x.outage?'JALUR':'—'}</td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:x.st==='Belum terbit'?'<span class="b na" title="Penerbitan WO belum disimulasikan">Belum terbit</span>':''}</td></tr>`).join('')}</table></div>`)}`)};
+ ${P('Jadwal',`<div class="gridScroll"><table><tr><th>Jadwal</th><th>WO</th><th>Unit · GI</th><th>Aset</th><th>Level</th><th>Jenis</th><th>Tanggal rencana</th><th>Status</th><th>Padam</th><th></th></tr>${rows.map(x=>`<tr data-schedule-id="${x.id}" class="${x.conflict?'exc':''}"><td>${x.id}</td><td>${x.wo==='—'?'—':`<a href="${safe(workHistoryHref(x))}">${safe(x.wo)}</a>`}</td><td>${x.unit}<br><small class="dim">${x.gi} · ${x.bay||'Bay belum tercatat'}</small></td><td>${x.asset}</td><td>${x.level}</td><td>${x.kind}</td><td>${x.due}</td><td>${SB2(x.st)}${x.conflict?' <span class="b bad">Konflik</span>':''}</td><td>${x.outage==null?'Belum dikonfirmasi':x.outage?'JALUR':'—'}</td><td>${x.ins?'<a class="btn s" href="#/hasil"><i class="ri-file-chart-line"></i> Hasil</a>':x.st==='Terbit'?`<button class="btn s p" data-prep="${x.id}"><i class="ri-clipboard-line"></i> Persiapan</button>`:x.st==='Belum terbit'?'<span class="b na" title="Penerbitan WO belum disimulasikan">Belum terbit</span>':''}</td></tr>`).join('')}</table></div>`)}`)};
 const PREP_FLOW=['Jadwal','Persiapan','Identifikasi aset','Pelaksanaan','Review','Submit'];
 window.openPrep=(id='JDW-0157')=>{const x=SCHED.find(y=>y.id===id);if(!x)return;const task=MWO.find(w=>w.wo===x.wo&&w.gi===x.gi);const ocr=x.ins===ASSETS[0].ins;const d=document.getElementById('drawer');
  d.innerHTML=`<div class="hd"><h3>Persiapan · ${x.id}</h3><button class="btn s" aria-label="Tutup panel" onclick="drawer.classList.remove('on')">✕</button></div>
  <ol class="pflow">${PREP_FLOW.map((t,i)=>`<li class="${i<1?'done':i===1?'cur':''}">${t}</li>`).join('')}</ol>
- ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Jatuh tempo',x.due],['Formulir',task?.form||'Belum ditautkan'],['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit']])}
+ ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit']])}
  <h4>Riwayat inspeksi</h4><p>${x.wo==='—'?'WO belum terbit':`<a href="${safe(workHistoryHref(x))}">Riwayat teknis · ${safe(x.wo)}</a>`}</p>
  <h4>Temuan & tindak lanjut terbuka</h4>${ocr&&exc().length?`<div class="exc-box">TL-DEMO-0031 · ${ocrEvidence()}</div>`:'<p>Tidak ada</p>'}
  <h4>Setting</h4>${kv([['Terpasang',ocr?'v3 (2026-04-20)':'—'],['Disetujui','Belum tersedia']])}
@@ -2466,23 +2498,23 @@ const HV={bay:'Bay penghantar 150 kV (sintetis)',ins:'INS-DEMO-0171',date:'2026-
  la:{kv:150,lim:150,lcm:[['R',62,58],['S',64,61],['T',121,74]],ir:[['R',[48,52]],['S',[46,50]],['T',[12,49]]],cnt:[['R',14,14],['S',14,15],['T',13,13]],gnd:[['R',0.6],['S',0.7],['T',1.4]]}};
 const hvB={ok:'<span class="b ok">Sesuai</span>',bad:'<span class="b bad">Tidak sesuai</span>',nt:'<span class="b na">Tidak diuji · alasan wajib</span>',na:t=>`<span class="b na">Not Assessed</span>${t?' '+t:''}`,warn:t=>`<span class="b warn">${t}</span>`};
 const hvRef=t=>`<p style="font-size:12px;color:#475569;margin-top:8px">Rujukan: ${t}. Nilai acuan dari pedoman, bukan toleransi buatan; nilai pabrikan didahulukan bila tersedia.</p>`;
-const hvGnd=(rows)=>`<table><tr><th>Titik</th><th class="n">Tahanan (Ω)</th><th>Hasil (batas &lt; 1 Ω)</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]??'—'}</td><td>${r[1]==null?hvB.nt:r[1]<1?hvB.ok:hvB.bad}</td></tr>`).join('')}</table>`;
+const hvGnd=(rows)=>`<table><tr><th>Titik</th><th class="n">Tahanan (Ω)</th>${cbTh('< 1 Ω')}<th>Hasil (batas &lt; 1 Ω)</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]??'—'}</td>${cbTd(r[1],{hi:1,unit:' Ω',d:2})}<td>${r[1]==null?hvB.nt:r[1]<1?hvB.ok:hvB.bad}</td></tr>`).join('')}</table>`;
 const hvRatio=R=>`<table><tr><th>Fasa</th><th class="n">Rasio nameplate</th><th class="n">Rasio terukur</th><th class="n">Deviasi</th><th>Hasil</th></tr>${R.m.map(r=>{const d=(r[1]/R.n-1)*100;return `<tr><td>${r[0]}</td><td class="n">${R.n}</td><td class="n">${r[1]}</td><td class="n">${fx(d,2)}%</td><td>${hvB.na('— batas mengikuti kelas akurasi (Tabel I.1–I.3); kelas belum diisi')}</td></tr>`}).join('')}</table>`;
 function hvCT(){const C=HV.ct,min=C.kv/Math.sqrt(3);
  return P('Tahanan isolasi (MΩ)',`<table><tr><th>Fasa</th><th class="n">Primer–ground</th><th class="n">Sekunder–ground</th><th>Hasil (min ${fx(min,0)} MΩ = 1 MΩ/kV)</th></tr>${C.ir.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1][0]}</td><td class="n">${r[2][0]}</td><td>${r[1][0]>min&&r[2][0]>min?hvB.ok:hvB.bad}</td></tr>`).join('')}</table>`+hvRef('Pedoman Trafo Arus (CT) rev. 520, tabel shutdown testing: &gt; 1 MΩ/1 kV'))
- +P('Tan delta & kapasitansi',`<table><tr><th>Fasa</th><th class="n">Tan δ sesi ini (%)</th><th class="n">Tan δ pengujian sebelumnya (%)</th><th class="n">Kenaikan</th><th class="n">C (pF)</th><th>Hasil (dihitung)</th></tr>${C.td.map(r=>{const up=(r[1]/r[2]-1)*100;const st=r[1]>=1?hvB.bad:(r[1]>=0.5&&up>50)?hvB.warn('Periode dirapatkan ke 1 tahunan'):hvB.ok;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fx(up,0)}%</td><td class="n">${r[3]}</td><td>${st}</td></tr>`}).join('')}</table>`+hvRef('batas &lt; 1 %; bila ≥ 0,5 % dan naik &gt; 50 % dari uji sebelumnya, periode menjadi 1 tahunan'))
+ +P('Tan delta & kapasitansi',`<table><tr><th>Fasa</th><th class="n">Tan δ sesi ini (%)</th>${cbTh('< 1%')}<th class="n">Tan δ pengujian sebelumnya (%)</th><th class="n">Kenaikan</th><th class="n">C (pF)</th><th>Hasil (dihitung)</th></tr>${C.td.map(r=>{const up=(r[1]/r[2]-1)*100;const st=r[1]>=1?hvB.bad:(r[1]>=0.5&&up>50)?hvB.warn('Periode dirapatkan ke 1 tahunan'):hvB.ok;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td>${cbTd(r[1],{hi:1,unit:'%',d:2})}<td class="n">${r[2]}</td><td class="n">${fx(up,0)}%</td><td class="n">${r[3]}</td><td>${st}</td></tr>`}).join('')}</table>`+hvRef('batas &lt; 1 %; bila ≥ 0,5 % dan naik &gt; 50 % dari uji sebelumnya, periode menjadi 1 tahunan'))
  +P('Tahanan pentanahan',hvGnd(C.gnd))+P('Rasio (kondisional: relokasi/investigasi)',hvRatio(C.ratio));}
 function hvPT(){const C=HV.pt,min=C.kv/Math.sqrt(3);
  return P('Tahanan isolasi (MΩ)',`<table><tr><th>Fasa</th><th class="n">Hasil</th><th>Hasil (min ${fx(min,0)} MΩ = 1 MΩ/kV fasa-tanah)</th></tr>${C.ir.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[1]>min?hvB.ok:hvB.bad}</td></tr>`).join('')}</table>`+hvRef('Pedoman Trafo Tegangan (PT) rev. 520 §3.3.1, VDE 228/4'))
  +P('Tan delta',`<table><tr><th>Fasa</th><th class="n">Pengujian saat ini (%)</th><th class="n">Pengujian sebelumnya (%)</th><th>Hasil</th></tr>${C.td.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${hvB.na('— batas tan δ PT belum diringkas dari pedoman')}</td></tr>`).join('')}</table>`)
  +P('Tahanan pentanahan',hvGnd(C.gnd))+P('Rasio',hvRatio(C.ratio));}
 function hvPMS(){const C=HV.pms;
- return P('Tahanan kontak (µΩ)',`<table><tr><th>Fasa</th><th class="n">Pengujian saat ini</th><th class="n">Pengujian sebelumnya</th><th class="n">Rasio terhadap pengujian sebelumnya</th><th>Hasil (dihitung)</th></tr>${C.rk.map(r=>{const q=r[2]==null?null:r[1]/r[2]*100;const st=r[1]>=100?hvB.bad:q==null?hvB.na('— tidak ada nilai sebelumnya; dibandingkan batas &lt; 100 µΩ saja'):q>=120?hvB.bad:hvB.ok;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]??'—'}</td><td class="n">${q==null?'—':fx(q,0)+'%'}</td><td>${st}</td></tr>`}).join('')}</table>`+hvRef('Pedoman Pemisah rev. 520: manual/FAT, &lt; 120 % dari pengukuran sebelumnya, atau &lt; 100 µΩ (klem + finger)'))
- +P('Tegangan suplai',`<table><tr><th>Sirkit</th><th class="n">Vn</th><th class="n">Terukur</th><th class="n">%Vn</th><th>Hasil (85–110 %)</th></tr>${C.v.map(r=>{const p=r[2]/r[1]*100;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fx(p,1)}</td><td>${p>85&&p<110?hvB.ok:hvB.bad}</td></tr>`}).join('')}</table>`)
+ return P('Tahanan kontak (µΩ)',`<table><tr><th>Fasa</th><th class="n">Pengujian saat ini</th>${cbTh('< 100 µΩ')}<th class="n">Pengujian sebelumnya</th><th class="n">Rasio terhadap pengujian sebelumnya</th>${cbTh('< 120%')}<th>Hasil (dihitung)</th></tr>${C.rk.map(r=>{const q=r[2]==null?null:r[1]/r[2]*100;const st=r[1]>=100?hvB.bad:q==null?hvB.na('— tidak ada nilai sebelumnya; dibandingkan batas &lt; 100 µΩ saja'):q>=120?hvB.bad:hvB.ok;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td>${cbTd(r[1],{hi:100,unit:' µΩ',d:0})}<td class="n">${r[2]??'—'}</td><td class="n">${q==null?'—':fx(q,0)+'%'}</td>${cbTd(q,{hi:120,unit:'%',d:0})}<td>${st}</td></tr>`}).join('')}</table>`+hvRef('Pedoman Pemisah rev. 520: manual/FAT, &lt; 120 % dari pengukuran sebelumnya, atau &lt; 100 µΩ (klem + finger)'))
+ +P('Tegangan suplai',`<table><tr><th>Sirkit</th><th class="n">Vn</th><th class="n">Terukur</th><th class="n">%Vn</th>${cbTh('85–110%')}<th>Hasil (85–110 %)</th></tr>${C.v.map(r=>{const p=r[2]/r[1]*100;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fx(p,1)}</td>${cbTd(p,{lo:85,hi:110,unit:'%'})}<td>${p>85&&p<110?hvB.ok:hvB.bad}</td></tr>`}).join('')}</table>`)
  +P('Tahanan pentanahan',hvGnd(C.gnd))
  +P('Shutdown function check',`<table><tr><th>Item</th><th>Diamati</th></tr>${C.fn.map(r=>`<tr><td>${r[0]}</td><td>${r[1]==='Sesuai'?hvB.ok:hvB.bad}</td></tr>`).join('')}</table>`);}
 function hvLA(){const C=HV.la;
- return P('Arus bocor resistif (LCM, µA)',`<table><tr><th>Fasa</th><th class="n">Pengujian saat ini</th><th class="n">Pengujian sebelumnya</th><th class="n">% dari batas ${C.lim} µA</th><th>Hasil (dihitung)</th></tr>${C.lcm.map(r=>{const p=r[1]/C.lim*100;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fx(p,0)}%</td><td>${r[1]>C.lim?hvB.bad:'<span class="b na">Kategori Baik/Weakened: ambang belum diringkas</span>'}</td></tr>`}).join('')}</table>`+hvRef('Pedoman Lightning Arrester rev. 520: batas pabrikan; bila tidak ada, 150 µA untuk 150 kV. Kondisi Weakened → interval LCM menjadi 3 bulan'))
+ return P('Arus bocor resistif (LCM, µA)',`<table><tr><th>Fasa</th><th class="n">Pengujian saat ini</th><th class="n">Pengujian sebelumnya</th><th class="n">% dari batas ${C.lim} µA</th>${cbTh('< '+C.lim+' µA')}<th>Hasil (dihitung)</th></tr>${C.lcm.map(r=>{const p=r[1]/C.lim*100;return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fx(p,0)}%</td>${cbTd(r[1],{hi:C.lim,unit:' µA',d:0})}<td>${r[1]>C.lim?hvB.bad:'<span class="b na">Kategori Baik/Weakened: ambang belum diringkas</span>'}</td></tr>`}).join('')}</table>`+hvRef('Pedoman Lightning Arrester rev. 520: batas pabrikan; bila tidak ada, 150 µA untuk 150 kV. Kondisi Weakened → interval LCM menjadi 3 bulan'))
  +P('Tahanan isolasi per stack (GΩ)',`<table><tr><th>Fasa</th><th class="n">Stack atas</th><th class="n">Stack bawah</th><th>Catatan (dihitung)</th></tr>${C.ir.map(r=>{const d=Math.max(...r[1])/Math.min(...r[1]);return `<tr><td>${r[0]}</td><td class="n">${r[1][0]}</td><td class="n">${r[1][1]}</td><td>${d>2?'<span class="b bad">Stack tidak seimbang — temuan</span>':'<span class="b ok">Seimbang</span>'} ${hvB.na('(min. GΩ belum diringkas)')}</td></tr>`}).join('')}</table>`)
  +P('Counter',`<table><tr><th>Fasa</th><th class="n">Pengujian sebelumnya</th><th class="n">Pengujian saat ini</th><th class="n">Kerja</th></tr>${C.cnt.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[2]-r[1]}</td></tr>`).join('')}</table>`)
  +P('Tahanan pentanahan',hvGnd(C.gnd));}
@@ -3004,8 +3036,8 @@ function distRX(){const W=320,H=300,O=[150,270],sc=62;let s=`<line x1="20" x2="$
  s+=`<line x1="${O[0]}" y1="${O[1]}" x2="${O[0]+Math.cos(a)*2.5*sc}" y2="${O[1]-Math.sin(a)*2.5*sc}" stroke="#1e293b" stroke-dasharray="4 3"/><text x="${O[0]+Math.cos(a)*2.45*sc+6}" y="${O[1]-Math.sin(a)*2.45*sc}" font-size="10">sudut saluran ${DANG}°</text>`;
  DZN.forEach(z=>Object.values(DACT[z.z]).forEach(([zz])=>{s+=`<circle cx="${O[0]+Math.cos(a)*zz*sc}" cy="${O[1]-Math.sin(a)*zz*sc}" r="3" fill="#ef4444"/>`;}));
  return svgBox(W,H,s)+`<p class="note">Ilustrasi mho. Blangko lapangan hanya menguji jangkauan <b>pada sudut saluran</b>, jadi titik uji semuanya berada di satu garis. Bentuk karakteristik (mho/quadrilateral) dan titik uji di sudut lain baru bisa ditampilkan bila file alat uji (mis. hasil shot test) diimpor.</p>`;}
-function distTable(){return `<table><tr><th>Zona</th><th class="n">Setelan |Z| (Ω)</th><th class="n">t (s)</th>${['RN','SN','TN','RS','ST','RT'].map(l=>`<th class="n">${l[0]}-${l[1]}</th>`).join('')}<th>Dev. maks</th></tr>${DZN.map(z=>{const devs=Object.values(DACT[z.z]).map(([zz])=>(zz-z.set)/z.set*100);const mx=devs.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0);
- return `<tr><td><b>${z.z}</b></td><td class="n">${z.set}</td><td class="n">${z.t}</td>${Object.values(DACT[z.z]).map(([zz,tt])=>`<td class="n">${zz}<br><span class="note">${tt} s</span></td>`).join('')}<td class="n">${mx>0?'+':''}${mx.toFixed(2)}%</td></tr>`}).join('')}</table>`;}
+function distTable(){return `<table><tr><th>Zona</th><th class="n">Setelan |Z| (Ω)</th><th class="n">t (s)</th>${['RN','SN','TN','RS','ST','RT'].map(l=>`<th class="n">${l[0]}-${l[1]}</th>`).join('')}<th class="n">Dev. maks</th>${cbTh('±5% demo')}</tr>${DZN.map(z=>{const devs=Object.values(DACT[z.z]).map(([zz])=>(zz-z.set)/z.set*100);const mx=devs.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0);
+ return `<tr><td><b>${z.z}</b></td><td class="n">${z.set}</td><td class="n">${z.t}</td>${Object.values(DACT[z.z]).map(([zz,tt])=>`<td class="n">${zz}<br><span class="note">${tt} s</span></td>`).join('')}<td class="n">${mx>0?'+':''}${mx.toFixed(2)}%</td>${cbTd(mx,{hi:5,dev:true,unit:'%',d:2})}</tr>`}).join('')}</table>`;}
 
 function distFacts(){const r=[];DZN.forEach(z=>Object.entries(DACT[z.z]).forEach(([l,[zz,tt]])=>r.push({z:z.z,l,set:z.set,ts:z.t,zz,tt,dz:(zz-z.set)/z.set*100,dt:(tt-z.t)*1000})));const mz=r.reduce((a,x)=>Math.abs(x.dz)>Math.abs(a.dz)?x:a,r[0]);const z1=r.filter(x=>x.z==='Z1');const z1m=z1.reduce((a,x)=>a+x.tt,0)/z1.length;const odd=z1.filter(x=>Math.abs(x.tt-z1m)/z1m>0.3);return {r,mz,odd,z1m}}
 function distHead(){const F=distFacts();const tile=(l,v,sb,c='')=>`<a class="eng-k ${c}"><span>${l}</span><b>${v}</b><small>${sb}</small></a>`;const L=(t,ic,a)=>`<div class="interp"><h4><i class="ri-${ic}"></i>${t}</h4><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
@@ -3067,12 +3099,12 @@ const MC={ok:'#16a34a',bad:'#dc2626',warn:'#d97706',na:'#64748b'};
 const mBadge=(c,t)=>`<span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:${MC[c]}1a;color:${MC[c]};white-space:nowrap">${t}</span>`;
 function mWO(){const L=MWO.filter(w=>mF==='semua'||(mF==='telat'?w.due<'2026-12-11'&&w.st!=='Antre sinkron':w.st===mF));
  return `<div class="mhd"><a data-ms="home">☰</a><div><b style="font-size:17px">Inspeksi</b><div class="msub" style="margin:0;color:var(--mut)">Pekerjaan Saya</div></div><span>${mBadge('warn','Offline · 1 antre')}</span></div>
- <div class="mhero"><span class="mtag">Power Inspect</span><b>Jadwal & WO lapangan</b><div>Urut jatuh tempo; sesi disimpan lokal lalu disinkron.</div></div>
+ <div class="mhero"><span class="mtag">Power Inspect</span><b>Jadwal & WO lapangan</b><div>Urut tanggal rencana; sesi disimpan lokal lalu disinkron.</div></div>
  <input class="msearch" placeholder="Cari nomor WO, gardu, atau bay …">
- <div class="mchips">${[['semua','Semua'],['telat','Lewat jatuh tempo'],['Mulai','Belum mulai'],['Sedang','Sedang'],['Antre sinkron','Antre sinkron']].map(([k,t])=>`<button data-mf="${k}" class="${mF===k?'on':''}">${t}</button>`).join('')}</div>
+ <div class="mchips">${[['semua','Semua'],['telat','Terlambat'],['Mulai','Belum mulai'],['Sedang','Sedang'],['Antre sinkron','Antre sinkron']].map(([k,t])=>`<button data-mf="${k}" class="${mF===k?'on':''}">${t}</button>`).join('')}</div>
  ${L.map(w=>{const late=w.due<'2026-12-11'&&w.st!=='Antre sinkron';return `<div class="mcard" ${w.wo==='WO-PI-DEMO-0142'?'data-ms="form"':w.blk?`data-ms="blk" data-mb="${w.blk}"`:''}>
   <div style="display:flex;justify-content:space-between;gap:6px"><b>${w.aset}</b>${mBadge(w.st==='Antre sinkron'?'warn':w.st==='Sedang'?'ok':'na',w.st)}</div>
-  <div class="msub">${w.gi}</div><div class="mkv">${[['Nomor WO',w.wo],['Level',w.lvl],['Formulir',w.form],['Jatuh tempo',fmtD(w.due)+(late?' '+mBadge('bad','lewat'):'')],['Sumber',w.src]].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}</div>
+  <div class="msub">${w.gi}</div><div class="mkv">${[['Nomor WO',w.wo],['Level',w.lvl],['Formulir',w.form],['Tanggal rencana',fmtD(w.due)+(late?' '+mBadge('bad','terlambat'):'')],['Sumber',w.src]].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}</div>
   ${w.wo==='WO-PI-DEMO-0142'?'<div class="mbtn">Lanjutkan inspeksi →</div>':w.blk?'<div class="mbtn">Isi blok uji IL3 →</div>':''}</div>`}).join('')||'<div class="msub">Tidak ada pekerjaan.</div>'}`;}
 function mField(f){const v=mV[f.id],[c,t]=mEval(f),nt=mNT[f.id];
  const inp=nt?`<div class="msub">Alasan: ${safe(nt)}</div>`:f.t==='radio'?`<div class="mseg">${f.opt.map(o=>`<button data-mv="${f.id}|${o}" class="${v===o?'on':''}">${o}</button>`).join('')}</div>`
@@ -3133,7 +3165,7 @@ R['/mobile']=()=>page('Aplikasi Mobile',[['Pelaksanaan Inspeksi','#/pelaksanaan'
  <li><b>Riwayat kondisi</b> diringkas satu baris. AHI demo berasal dari register.</li>
  <li><b>Status per item:</b> belum diisi, tidak diuji (wajib alasan), tidak valid, sesuai, di luar kriteria, Not Assessed.</li>
  <li><b>Evaluasi langsung</b> menggunakan referensi demo bila tersedia.</li>
- <li><b>Daftar pekerjaan</b> urut jatuh tempo dengan antrean sinkron offline. Sumber WO lokal demo, menunggu kontrak Maximo.</li>
+ <li><b>Daftar pekerjaan</b> urut tanggal rencana dengan antrean sinkron offline. Sumber WO lokal demo, menunggu kontrak Maximo.</li>
  <li>Ringkasan sebelum tutup: kelengkapan, draf temuan, item kosong tetap null.</li>
  <li><b>Aset tidak sesuai</b> dicatat lokal tanpa mengubah master aset atau jadwal.</li></ol>`)}</div></div>`);
 
@@ -3384,7 +3416,7 @@ function masterSD(){return `<table><tr><th>Tipe</th><th>Item (sintetis)</th><th>
  <p class="note">Empat tipe mengikuti FSD (jasa, pekerja, material, tools). Item material dan jasa memakai kode dari SAP MM lewat intermediate layer, bukan dibuat di PI. Alat uji membawa tanggal kalibrasi karena dipakai validasi bukti hasil uji. Penutupan WO hanya bisa memilih item dari master ini.</p>`;}
 
 let mSyncSt='idle';
-function mHome(){const T=[['wo','📋','Pekerjaan (WO)','3 aktif · 1 lewat jatuh tempo'],['cbm','➕','Usulan inspeksi kondisional','Dari anomali lapangan'],['sync','🔄','Sinkronisasi','1 sesi antre · jadwal 2 jam lalu'],['notif','🔔','Notifikasi','2 baru']];
+function mHome(){const T=[['wo','📋','Pekerjaan (WO)','3 aktif · 1 terlambat'],['cbm','➕','Usulan inspeksi kondisional','Dari anomali lapangan'],['sync','🔄','Sinkronisasi','1 sesi antre · jadwal 2 jam lalu'],['notif','🔔','Notifikasi','2 baru']];
  return `<div class="mhd"><span></span><b>Power Inspect</b><span>${mBadge('warn','Offline')}</span></div>
  <div class="mhero"><span class="mtag">ULTG Demo</span><b>Selamat bertugas</b><div>Data sintetis.</div></div>
  ${T.map(t=>`<div class="mcard" data-ms="${t[0]}"><b>${t[1]} ${t[2]}</b><div class="msub" style="margin:2px 0 0">${t[3]}</div></div>`).join('')}
@@ -3406,7 +3438,7 @@ function critGI(){return `<table><tr><th>Gardu induk</th><th>Kritikalitas</th><t
  <p class="note">Kritikalitas adalah atribut konsekuensi (topologi, beban, N-1), terpisah dari AHI dan tidak diisi dari hasil inspeksi. Sumbernya perlu diputuskan (NMM/OPSIS atau MANTAPS); di sini input manual sintetis dengan alasan wajib.</p>`;}
 function kelengkapan(){const K=[['Bay Trafo 1 · OCR',coverage().filled+'/'+coverage().total,coverage().skipped,coverage().empty,coverage().empty?'Belum lengkap':'Lengkap'],['Bay Kapasitor 1','8/10','0','2 kosong (null)','Belum lengkap'],['Bay Penghantar 1','15/15','0','0','Lengkap']];
  return `<table><tr><th>Bay</th><th>Item terisi</th><th>Tidak diuji</th><th>Kosong</th><th>Status</th></tr>${K.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>
- <p class="note">Kelengkapan dihitung per item uji yang jatuh tempo: terisi, tidak diuji dengan alasan, dan kosong dipisah. Kosong tetap null, bukan 0. Ekspor (CSV/Excel) memakai snapshot sesi terverifikasi dan menyertakan kolom status per item.</p><button class="btn s" id="downloadSession" ${locked()?"":"disabled"}>Ekspor CSV · sesi terverifikasi</button>`;}
+ <p class="note">Kelengkapan dihitung per item uji yang dijadwalkan: terisi, tidak diuji dengan alasan, dan kosong dipisah. Kosong tetap null, bukan 0. Ekspor (CSV/Excel) memakai snapshot sesi terverifikasi dan menyertakan kolom status per item.</p><button class="btn s" id="downloadSession" ${locked()?"":"disabled"}>Ekspor CSV · sesi terverifikasi</button>`;}
 /* ======================= SKENARIO & FFE (demo sintetis) ======================= */
 function scenario(){
  const c=coverage(), hasFinding=exc().length>0;
@@ -3505,8 +3537,23 @@ function coverage(){
   return {filled,skipped,empty:rows.length-filled-skipped,total:rows.length};
 }
 const badge=()=>`<span class="b ${locked()?'ok':'warn'}">${session.status}</span>`;
-const statusLine=()=>`<div class="focusline" data-session-shortcut><b>INS-DEMO-0142</b> WO-PI-DEMO-0142 · OCR/GFR HV ${badge()}
-  <a href="#/hasil">Hasil uji</a><a href="#/verifikasi">Verifikasi</a><a href="#/laporan/laptek">Laptek</a><a href="#/peta">Diagram bay</a></div>`;
+/* Pita jejak sesi (M8.4d): satu urutan yang sama di semua halaman sesi OCR. Status diturunkan dari sesi, bukan diisi ulang. */
+function sessionSteps(){
+ const st=session.status,L=locked(),c=coverage(),n=exc().length,back=st==='Dikembalikan',draft=st==='Draf',miss=session.missing;
+ const plan=SCHED.find(x=>x.ins==='INS-DEMO-0142');
+ return [
+  ['Jadwal','done',fmtD(plan.due),'#/jadwal',['jadwal']],
+  ['WO','done',plan.wo,'#/riwayat/wo/'+plan.id,['riwayat']],
+  ['Uji',miss?'na':draft||back?'cur':'done',miss?'Tidak dapat diinspeksi':back?'Perlu diperbaiki':c.filled+'/'+c.total+' titik'+(c.empty?' · '+c.empty+' kosong':''),draft||back?'#/pelaksanaan':'#/hasil',['hasil','pelaksanaan']],
+  ['Verifikasi',L?'done':draft||back?'todo':'cur',L?'Terverifikasi':back?'Dikembalikan':draft?'Belum diajukan':st.replace('Menunggu verifikasi ','Menunggu '),'#/verifikasi',['verifikasi']],
+  ['Laptek',miss?'na':L?'done':'todo',miss?'Tidak ada':L?'Siap cetak':'Pratinjau','#/laporan/laptek',['laporan']],
+  ['Temuan',n?(L?'cur':'todo'):'na',n?n+(L?' perlu tindak lanjut':' masih draf'):'Tidak ada dari OCR','#/temuan',['temuan','ffe']]
+ ];
+}
+const statusLine=()=>{const path=routeState().path.split('/').slice(1),WORD={done:'selesai',cur:'berjalan',todo:'belum',na:'tidak berlaku'};
+ return `<nav class="sesRibbon" data-session-shortcut aria-label="Jejak sesi INS-DEMO-0142"><div class="sesHead"><b>INS-DEMO-0142</b><span>OCR/GFR HV · ${ORG.bay}</span>${badge()}<a href="#/peta">Diagram bay</a></div>
+ <ol>${sessionSteps().map(([t,k,d,h,on],i)=>{const here=on.includes(path[0])&&!(path[0]==='laporan'&&path[1]!=='laptek');
+  return `<li class="${k}"><a href="${h}"${here?' aria-current="step"':''} aria-label="${t}, ${WORD[k]}, ${safe(d)}"><i aria-hidden="true">${k==='done'?'✓':k==='na'?'–':i+1}</i><span><b>${t}</b><small>${safe(d)}</small></span></a></li>`}).join('')}</ol></nav>`};
 function metrics(){
   const c=coverage();
   const items=[
@@ -4509,7 +4556,7 @@ function bindScheduleFilters(){
  if(conflicts)conflicts.onclick=()=>applyScheduleFilters({conflict:conflicts.getAttribute('aria-checked')==='true'?'':'1'},'[data-jd-conf]');
  main.querySelectorAll('[data-prep]').forEach(e=>e.onclick=()=>openPrep(e.dataset.prep));
  const csv=main.querySelector('[data-csv-pop]');
- if(csv)csv.onclick=()=>exportRows([['Jadwal','WO','Unit','Aset','Level','Jenis','Jatuh tempo','Status'],...kpiRows(csv.dataset.csvPop).map(x=>[x.id,x.wo,x.unit,x.asset,x.level,x.kind,x.due,x.st])],'populasi-'+csv.dataset.csvPop);
+ if(csv)csv.onclick=()=>exportRows([['Jadwal','WO','Unit','Aset','Level','Jenis','Tanggal rencana','Status'],...kpiRows(csv.dataset.csvPop).map(x=>[x.id,x.wo,x.unit,x.asset,x.level,x.kind,x.due,x.st])],'populasi-'+csv.dataset.csvPop);
 }
 function bindReview(key,sub){
  bindRun();
@@ -4747,6 +4794,7 @@ function render(){
  /* ID dan tanggal pendek tidak dipatahkan di tanda hubung. */
  main.querySelectorAll('td,td a').forEach(e=>{const t=e.textContent.trim();if(!e.closest('.a4')&&t.length<21&&/^[\w./]+(-[\w./]+)+$/.test(t))e.classList.add('nw')});
  bind();bindReview(key,parts[1]);bindDesk();
+ main.querySelectorAll('.sesRibbon ol').forEach(ol=>{const at=ol.querySelector('[aria-current]')||ol.querySelector('.cur a');if(at)ol.scrollLeft=at.getBoundingClientRect().left-ol.getBoundingClientRect().left-(ol.clientWidth-at.clientWidth)/2});
  const bayJump=main.querySelector('[data-bay-jump]');if(bayJump)bayJump.onchange=()=>{location.hash='#/aset/'+bayJump.value};
  const bayCur=main.querySelector('.bayEq[aria-current]'),bayBox=bayCur?.closest('.bayLine');if(bayBox)bayBox.scrollLeft=bayCur.getBoundingClientRect().left-bayBox.getBoundingClientRect().left-(bayBox.clientWidth-bayCur.clientWidth)/2;
  main.querySelectorAll('.tabs a.on,.stabs a.on').forEach(a=>a.setAttribute('aria-current','page'));}
