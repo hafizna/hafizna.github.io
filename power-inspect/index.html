@@ -729,6 +729,15 @@ input[type=radio],input[type=checkbox]{accent-color:var(--blue)}
 th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cbc{min-width:140px}tr:has(.critBar)>td:first-child{white-space:nowrap}
 .a4 .cbc{display:none}
 @media print{.sesRibbon{display:none!important}}
+/* M8.6 applicability */
+.ruleRow{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;padding:8px 0;border-top:1px solid var(--line)}.ruleRow small{font-weight:400;color:var(--mut)}.ruleRow>div{display:flex;flex-wrap:wrap;gap:4px 18px}
+.chkOpt{display:inline-flex;gap:6px;align-items:center;min-height:32px;font-size:13.5px}
+.pickForm{margin-bottom:16px}.pickForm label{align-content:start}.pickForm select{width:100%;min-width:0}
+.pickState{display:flex;gap:12px;padding:14px 16px;border-radius:10px;margin:0 0 14px;background:#f3f4f1;color:var(--ink)}.pickState i{font-size:22px}.pickState p{margin:4px 0 0;font-size:13.5px}
+.pickState.ok{background:#f0fdf4}.pickState.ok i{color:#166534}.pickState.warn{background:#fef9e7}.pickState.warn i{color:#854d0e}.pickState.bad{background:#fef2f2}.pickState.bad i{color:#b91c1c}.pickState.info{background:var(--tint,#e8f2f3)}.pickState.info i{color:var(--blue)}
+.why{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.why li::before{font-weight:700;margin-right:6px}.why.yes li::before{content:'✓';color:#166534}.why.hold{display:grid}.why.hold li::before{content:'?';color:#854d0e}
+.pickNo summary{cursor:pointer;min-height:44px;line-height:44px;color:var(--blue);font-weight:500}.pickRejected{list-style:none;margin:0;padding:0}.pickRejected li{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+@media(max-width:720px){.ruleRow,.pickRejected li{grid-template-columns:1fr}.chkOpt{min-height:44px}.pickForm :is(select,input),.actCard a.btn{min-height:44px}}
 /* M8.5 riwayat, diff, aktivasi */
 .verTabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}
 .verTabs a{padding:10px 12px;min-height:44px;box-sizing:border-box;white-space:nowrap;text-decoration:none;color:var(--mut);font-weight:500;border-bottom:2px solid transparent}
@@ -1961,7 +1970,7 @@ function fleetDetail(a,tab){
  return page(a.fn,[['Monitoring AHI','#/ahi'],[a.tid]],(edit||preview?'':bayNav(a.id))+P('Identitas aset · data sintetis',`
  <p>${[a.uit,a.upt,a.ultg,a.gi,a.bay].join(' / ')}</p>
  <p>${a.merk} · ${a.tipe} · SN ${a.sn} · Tahun produksi ${a.thn} · AHI ${AHI_LBL[a.ahi]||'Belum dinilai'} · Kualitas data ${a.dq}%</p>
- <div class="deskLinks"><a class="btn" href="${safe(assetHistoryHref(a.id))}">Riwayat teknis</a><a class="btn" href="#/aset/${a.id}/hasil">Hasil inspeksi</a><a class="btn p" href="#/aset/${a.id}/form">Form inspeksi</a><a class="btn" href="#/aset/${a.id}/draft">Tinjau draf</a></div>`)+
+ <div class="deskLinks"><a class="btn" href="${safe(assetHistoryHref(a.id))}">Riwayat teknis</a><a class="btn" href="#/master/form/pilih?objek=${a.id}">Formulir yang berlaku</a><a class="btn" href="#/aset/${a.id}/hasil">Hasil inspeksi</a><a class="btn p" href="#/aset/${a.id}/form">Form inspeksi</a><a class="btn" href="#/aset/${a.id}/draft">Tinjau draf</a></div>`)+
  P(edit||preview?'Draf lokal · '+m[0]:'Sesi terakhir tercatat · '+m[0]+' · '+t.ins,`${edit||preview?'':(()=>{const st=(FLEET_SESSIONS.find(x=>x.ins===t.ins&&x.aid===a.id)||{}).status||'snapshot',v=latestVerified(a.id,fnKeyOf(a));return `<p>Sumber: ${t.ins} · ${stBadge(st)}</p>${v&&v.ins!==t.ins?`<p class="b info" style="display:inline-block">Bukan hasil terverifikasi terakhir (${v.ins}). Lihat panel riwayat di bawah.</p>`:''}`})()}
  <p>${edit||preview?'Belum diajukan · input disimpan di perangkat':t.date+' · WO-F-'+a.id+' · alat SIM-'+a.sn}</p>
  <p>${edit||preview?`Pembanding di form · sesi terakhir tercatat ${t.ins} / ${t.date} · ${STATUS_LBL[(FLEET_SESSIONS.find(x=>x.ins===t.ins&&x.aid===a.id)||{}).status||'snapshot']}`:'Pengujian sebelumnya · '+(a.previous?a.previous.ins+' / '+a.previous.date:'Belum tersedia')}</p>
@@ -2107,7 +2116,7 @@ R['/aset']=(id,tab,sub)=>{const sample=assetRows.find(x=>x.id===id&&x.latest);if
  if(isP&&(['hasil','evaluasi','evidence','laptek'].includes(tab)||(a.id!=='A-OCR-HV'&&['riwayat','temuan'].includes(tab))))body=protTab(a,tab,sub);
  const O=a.loc?{...ORG,...a.loc}:ORG;return page(`Detail Aset ( ${O.gi} )`,[['Monitoring AHI & Kualitas Data','#/ahi'],['Detail Aset']],`
  ${bayNav(a.id)}<div class="g g4">${P('Lokasi Aset',kv([['UIT',O.uit],['UPT',O.upt],['ULTG',O.ultg],['Gardu Induk',O.gi],['Bay',O.bay]]))}${P('Identitas Aset',kv([['Jenis',a.jenis],['Fungsi',a.fn],['Merk',a.merk],['Tipe',a.tipe],['Serial',a.sn],['Techidentno',a.tid]]))}${P('Usia & Jadwal',kv([['Tahun operasi',a.thn],['Usia aset',`${2026-a.thn} tahun`],['Definisi usia','<span class="b na">aturan pemetaan belum dikonfirmasi</span>'],['Inspeksi berikutnya',`<a href="#/jadwal">${a.next} (IL3)</a>`]]))}<div>${ahiBox(a.ahi)}<div class="panel pb" style="margin-top:8px">Kualitas data: <b>${a.dq}%</b> <span class="note">(bukan kesehatan aset)</span></div></div></div>
- ${runLinks(a.id)}<div class="assetBar"><div class="deskLinks"><a class="btn s" href="${safe(assetHistoryHref(a.id))}"><i class="ri-history-line"></i> Riwayat teknis</a><a class="btn s" href="#/jejak/${a.id}"><i class="ri-route-line"></i> Jejak temuan dan bukti</a>
+ ${runLinks(a.id)}<div class="assetBar"><div class="deskLinks"><a class="btn s" href="${safe(assetHistoryHref(a.id))}"><i class="ri-history-line"></i> Riwayat teknis</a><a class="btn s" href="#/master/form/pilih?objek=${a.id}"><i class="ri-file-list-3-line"></i> Formulir yang berlaku</a><a class="btn s" href="#/jejak/${a.id}"><i class="ri-route-line"></i> Jejak temuan dan bukti</a>
  ${['A-OCR-HV','A-OCR-LV','A-TRF','A-DIFF'].includes(a.id)?'<a class="btn s" href="#/peta"><i class="ri-node-tree"></i> Lihat diagram bay</a>':''}</div>${reviewLinks(a.id)}</div>
  ${tabs}${body}${a.id==='A-OCR-HV'&&tab==='inspeksi'?gallery():''}
  ${(session.assetNotes?.[a.id]||[]).map(n=>`<div class="reviewbox">${safe(n)}</div>`).join('')}`,a.id==='A-OCR-HV'?`<button class="btn" data-add-note><i class="ri-add-line"></i> Tambah Note</button> <a class="btn p" href="#/pelaksanaan"><i class="ri-edit-box-line"></i> ${locked()?"Lihat isian":"Buka inspeksi"}</a>`:'<a class="btn" href="#/ahi"><i class="ri-list-check"></i> Daftar aset</a>')};
@@ -2390,7 +2399,7 @@ const PREP_FLOW=['Jadwal','Persiapan','Identifikasi aset','Pelaksanaan','Review'
 window.openPrep=(id='JDW-0157')=>{const x=SCHED.find(y=>y.id===id);if(!x)return;const task=MWO.find(w=>w.wo===x.wo&&w.gi===x.gi);const ocr=x.ins===ASSETS[0].ins;const d=document.getElementById('drawer');
  d.innerHTML=`<div class="hd"><h3>Persiapan · ${x.id}</h3><button class="btn s" aria-label="Tutup panel" onclick="drawer.classList.remove('on')">✕</button></div>
  <ol class="pflow">${PREP_FLOW.map((t,i)=>`<li class="${i<1?'done':i===1?'cur':''}">${t}</li>`).join('')}</ol>
- ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit']])}
+ ${kv([['WO',x.wo],['Unit · GI',x.unit+' · '+x.gi],['Aset',x.asset],['Level · jenis',x.level+' · '+x.kind],['Tanggal rencana',x.due],['Formulir',task?.form||'Belum ditautkan'],...(x.assetId&&assetRows.some(a=>a.id===x.assetId)?[['Pemilihan formulir',`<a href="#/master/form/pilih?objek=${x.assetId}&tanggal=${x.due}&il=${x.level}" onclick="drawer.classList.remove('on')">Periksa formulir yang berlaku</a>`]]:[]),['Fungsi peralatan',ocr?'OCR/GFR phase & ground, High Set':'Sesuai pola aset'],['Jendela padam',x.outage==null?'Belum dikonfirmasi':x.outage?'Perlu koordinasi JALUR · belum dikonfirmasi':'Tidak perlu padam'],['PTW','Belum terhubung · referensi diisi saat PTW terbit']])}
  <h4>Riwayat inspeksi</h4><p>${x.wo==='—'?'WO belum terbit':`<a href="${safe(workHistoryHref(x))}">Riwayat teknis · ${safe(x.wo)}</a>`}</p>
  <h4>Temuan & tindak lanjut terbuka</h4>${ocr&&exc().length?`<div class="exc-box">TL-DEMO-0031 · ${ocrEvidence()}</div>`:'<p>Tidak ada</p>'}
  <h4>Setting</h4>${kv([['Terpasang',ocr?'v3 (2026-04-20)':'—'],['Disetujui','Belum tersedia']])}
@@ -2408,6 +2417,7 @@ R['/master']=(sub,mode,id)=>{
  }
  const form=mode==='versi'&&allTemplates().find(record=>record.v&&templateKey(record)===id);
  if(form)return page('Detail versi formulir',[['Master'],['Detail versi']],back+templateVersionView(form));
+ if(mode==='pilih'&&!id)return page('Pilih formulir untuk WO',[['Master'],['Pilih formulir']],back+templatePicker());
  if(mode)return guardPage('template','Formulir tidak ditemukan','Periksa ID draf atau versi formulir.',[['Katalog formulir',catalogHref()]]);
  return page('Katalog formulir inspeksi',[['Master'],['Katalog formulir']],
    STABS('#/master',G,'form')+templateCatalog()+runLinks()+
@@ -2415,7 +2425,7 @@ R['/master']=(sub,mode,id)=>{
      ${P('Pola proteksi bay (SPLN T5.002:2021)',protScheme())}
      ${P('Contoh telaah level, periode dan ruang lingkup',formValidation())}
    </details>`,
-   `<button class="btn p" type="button" data-template-new ${templateWriteReason()?'disabled aria-describedby="tpl-new-why"':''}><i class="ri-add-line" aria-hidden="true"></i> Buat draf dari jenis aset</button>${templateWriteReason()?'<small class="tplWhy" id="tpl-new-why">Mode baca · peran ini tidak menyusun formulir</small>':''}`);
+   `<a class="btn" href="#/master/form/pilih"><i class="ri-filter-3-line" aria-hidden="true"></i> Pilih formulir untuk WO</a> <button class="btn p" type="button" data-template-new ${templateWriteReason()?'disabled aria-describedby="tpl-new-why"':''}><i class="ri-add-line" aria-hidden="true"></i> Buat draf dari jenis aset</button>${templateWriteReason()?'<small class="tplWhy" id="tpl-new-why">Mode baca · peran ini tidak menyusun formulir</small>':''}`);
 };
 
 R['/laporan']=(s,x)=>{if(s==='laptek'&&x==='bay')return laptekBay();if(s==='laptek'&&['A-DIFF','A-DIST','A-SBEF','A-OCR-LV','A-OCR-PHT'].includes(x))return boxPage(laptekGen(x));if(s==='laptek'&&x==='pht')return laptekPht();if(s==='laptek'&&x==='A-BAT')return laptekBat();if(s==='laptek'&&x==='A-PMT')return laptekPmt();if(s==='laptek'&&x==='hv')return laptekHV();if(s==='rekap')return administrative();if(s==='ats')return discrepancyReport();if(s==='laptek')return boxPage(laptek());if(s==='ba')return ba();return page('Monitoring & Laporan',[['Monitoring & Laporan']],`<div class="g g3">${[['Laporan Hasil Inspeksi','Rekap periode & level, anomali Poor/Critical, WO belum selesai','#/laporan/rekap'],['Laporan Asset Tidak Sesuai','Asset tidak ada / identitas berbeda','#/laporan/ats'],['Laporan Realisasi Data Inspeksi','Rencana vs realisasi','#/'],['Analisa Hasil Inspeksi','Anomali per parameter','#/ahi'],['Laptek (baru)','Laporan teknis dari dataset sesi','#/laporan/laptek'],['Laptek Bay Trafo (gabungan)','Satu dokumen per sesi: bab 1.1–1.9, pendukung, checklist','#/laporan/laptek/bay'],['Laptek Bay Penghantar (gabungan)','Distance, OCR-GFR, uji fungsi, metering','#/laporan/laptek/pht'],['BA Inspeksi (baru)','Berita acara + lampiran temuan','#/laporan/ba']].map(([t,d,h])=>P(t,`<p class="note">${d}</p><a class="btn s" href="${h}">Buka</a>`)).join('')}</div>${P('Monitoring kelengkapan & ekspor',kelengkapan())}`)};
@@ -3784,6 +3794,7 @@ function createTemplateDraft(source=null,revision=false){
    for(const key of ['family','asset','level','context'])draft[key]=source[key]||templateMeta[key];
    draft.name=revision?source.name:(source.name||'Formulir')+' (salinan)';
    draft.nameEdited=true;
+   if(source.rule)draft.rule=structuredClone(source.rule);
  }
  session.formSerial=serial;
  session.formDrafts[draft.draftId]=draft;
@@ -3814,7 +3825,7 @@ function changeFormStage(action){
    const {id,name,family,asset,level,context,blocks}=draft;
    const rev=nextTemplateRevision(id);
    session.versions.push(structuredClone({id,name:name.trim(),family,asset,level,context,blocks,v,rev,
-      draftId:draft.draftId,phases:SETTING.phases,tolerance:tol,history:draft.history}));
+      draftId:draft.draftId,phases:SETTING.phases,tolerance:tol,history:draft.history,...(draft.rule?{rule:draft.rule}:{})}));
    draft.published=v;
  }
  if(!persist()){
@@ -3834,6 +3845,8 @@ function startRun(e){
  e.preventDefault();
  const a=assetRows.find(a=>a.id===e.target.elements.aid.value),f=session.versions.find(version=>version.v===Number(e.target.dataset.version));
  if(!a||!f)return;
+ const mismatch=typeProblem(f,assetScope(a));
+ if(mismatch){const box=e.target.querySelector('[data-form-error]');box.textContent=mismatch;box.hidden=false;return}
  const r={id:'INS-FORM-'+(session.runs.length+1),aid:a.id,asset:a.fn+' · '+a.tid,location:[a.ultg,a.gi,a.bay].join(' / '),
     v:f.v,name:f.name,values:{},confirmed:false,created:new Date().toISOString()};
  session.runs.push(r);
@@ -3971,7 +3984,7 @@ function publishedLaunch(form){
  if(!session.versions.some(v=>v.v===form.v&&v.id===form.id)||session.versions.some(v=>v.id===form.id&&v.v>form.v))return '';
  return `<form class="flt" id="launchRun" data-version="${form.v}"><label>Aset <select required name="aid">
  <option value="">Pilih aset untuk ${templateVersion(form)}</option>${assetRows.map(a=>`<option value="${a.id}">${a.id} · ${safe(a.fn)} · ${safe(a.gi)}</option>`).join('')}</select></label>
- <button class="btn p">Mulai inspeksi ${templateVersion(form)}</button></form><p class="note">Sesi demo dimulai dengan isian kosong. Konfirmasi lingkup saat membuka sesi.</p>`;
+ <button class="btn p">Mulai inspeksi ${templateVersion(form)}</button>${formError}</form><p class="note">Sesi demo tanpa WO: hanya jenis aset dan fungsi yang diperiksa. Isian dimulai kosong. Konfirmasi lingkup saat membuka sesi.</p>`;
 }
 function templateVersionView(form){
  const want=routeState().params.get('bagian'),tab=Object.hasOwn(versionTabs,want)?want:'isi',denied=templateWriteReason();
@@ -3982,7 +3995,7 @@ function templateVersionView(form){
 }
 function versionContent(form){
  return ` ${kv([['Fungsi',templateFunctions[form.family]||'Belum dipilih'],['Jenis aset',safe(form.asset)],['Level',safe(form.level)],
- ['Sumber',safe(form.source)||'Definisi dari builder lokal'],['Penggunaan',templateUsage(form)],['Aktivasi',activationSummary(form)]])}
+ ['Sumber',safe(form.source)||'Definisi dari builder lokal'],['Penggunaan',templateUsage(form)],['Aktivasi',activationSummary(form)],['Cakupan',form.rule?safe(ruleText(form.rule))+(ruleComplete(form.rule)?' · '+safe(form.rule.kind):' <span class="b warn">Belum lengkap</span>'):'<span class="b warn">Belum ditetapkan</span>']])}
  <h3>Item dan rujukan</h3>${templateItems(form.blocks)}
  ${form.legacyUsage?'<p class="note">INS-DEMO-0142 tetap memakai v4 dan referensi aslinya. Ringkasan hanya memuat blok OCR yang tersedia.</p>':''}
  <details><summary>Metadata teknis item</summary>${form.blocks.map(block=>`<p><b>${safe(block.label)}</b> · ${safe(block.method)||'Metode belum tercatat'}${block.spec?' · '+safe(block.spec.apply):''}</p>`).join('')}</details>
@@ -4016,7 +4029,8 @@ const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!Number.isNaN(Date.parse(s
 /* Diff: blok pustaka dicocokkan lewat kunci pustaka, parameter generik lewat nama. */
 const DIFF_FIELDS=[['Nama',b=>b.label],['Tipe isian',b=>b.spec?'':templateTypes[b.kind]],['Besaran',b=>QUANTITY_LABEL[b.quantity]],['Satuan',b=>b.unit],['Metode / rule',b=>b.method],
  ['Rujukan',b=>b.source],['Periode',b=>b.period],['Pemetaan kondisi',b=>b.mapping],['Titik uji',b=>b.spec?.rows?.join(', ')],['Kolom ukur',b=>b.spec?.cols?.join(', ')],['Kondisi uji',b=>b.spec?.cond?.join(', ')]];
-const DIFF_META=[['Nama formulir',f=>f.name?.trim()],['Fungsi',f=>templateFunctions[f.family]],['Jenis aset',f=>f.asset],['Level',f=>f.level],['Konteks & batas pemakaian',f=>f.context]];
+const DIFF_META=[['Nama formulir',f=>f.name?.trim()],['Fungsi',f=>templateFunctions[f.family]],['Jenis aset',f=>f.asset],['Level',f=>f.level],['Konteks & batas pemakaian',f=>f.context],
+ ...['instalasi','tegangan','konfigurasi','teknologi'].map(k=>['Cakupan '+k,f=>f.rule?.[k]?.join(', ')]),['Jenis template',f=>f.rule?.kind],['Rujukan cakupan',f=>f.rule?.basis?.trim()]];
 function templateDiff(a,b){
  const keyed=form=>{const seen={};return new Map(form.blocks.map((block,i)=>{
    const key=block.libraryKey||'p:'+String(block.label).trim().toLocaleLowerCase('id');
@@ -4101,7 +4115,7 @@ function endActivation(id,data){
 const formWos=id=>session.formWos.filter(w=>w.formId===id);
 const woForm=w=>versionByV(w.v);
 const woAsset=w=>assetRows.find(a=>a.id===w.aid);
-const woTargets=w=>session.versions.filter(f=>f.id===w.formId&&f.v!==w.v&&currentForm(f)?.state==='Terbit'&&activationFor(f,woAsset(w),w.date));
+const woTargets=w=>session.versions.filter(f=>f.id===w.formId&&f.v!==w.v&&currentForm(f)?.state==='Terbit'&&!applicabilityProblem(f,woAsset(w),w.date));
 function createFormWo(form,data){
  const asset=assetRows.find(a=>a.id===data.aid);
  if(!asset)return 'Pilih aset.';
@@ -4111,7 +4125,9 @@ function createFormWo(form,data){
  if(!validDate(data.date)||data.date<TODAY)return `Isi tanggal rencana mulai ${fmtD(TODAY)}.`;
  const active=activationFor(form,asset,data.date);
  if(!active)return `${templateVersion(form)} tidak aktif untuk ${asset.id} (${bayName(asset)}) pada ${fmtD(data.date)}.`;
- const row={id:'WO-FORM-'+String(session.formWos.length+1).padStart(3,'0'),formId:form.id,v:form.v,aid:asset.id,ultg:asset.ultg,date:data.date,status:'Draf',
+ const mismatch=applicabilityProblem(form,asset,data.date);
+ if(mismatch)return mismatch;
+ const row={id:'WO-FORM-'+String(session.formWos.length+1).padStart(3,'0'),formId:form.id,v:form.v,aid:asset.id,ultg:asset.ultg,date:data.date,status:'Draf',scope:scopeSnapshot(form,asset,data.date),
    log:[auditEntry('WO draf dibuat',templateVersion(form)+' · '+active.id)]};
  return formCommit(()=>session.formWos.push(row))?'':'Penyimpanan gagal. WO tidak dibuat.';
 }
@@ -4123,7 +4139,9 @@ function publishFormWo(id){
  if(w.status!=='Draf')return `${w.id} sudah terbit.`;
  const active=activationFor(woForm(w),woAsset(w),w.date);
  if(!active)return `${templateVersion(woForm(w))} tidak aktif pada tanggal rencana ${fmtD(w.date)}. Migrasikan WO draf ke versi aktif terlebih dahulu.`;
- return formCommit(()=>{w.status='Terbit';w.log.push(auditEntry('WO terbit',templateVersion(woForm(w))+' terkunci · '+active.id))})?'':'Penyimpanan gagal. WO tetap draf.';
+ const mismatch=applicabilityProblem(woForm(w),woAsset(w),w.date);
+ if(mismatch)return mismatch;
+ return formCommit(()=>{w.status='Terbit';w.scope=scopeSnapshot(woForm(w),woAsset(w),w.date);w.log.push(auditEntry('WO terbit',templateVersion(woForm(w))+' terkunci · '+active.id))})?'':'Penyimpanan gagal. WO tetap draf.';
 }
 function migrateFormWo(id,v,reason){
  const w=session.formWos.find(x=>x.id===id);
@@ -4134,7 +4152,7 @@ function migrateFormWo(id,v,reason){
  const target=woTargets(w).find(f=>f.v===Number(v));
  if(!target)return 'Pilih versi terbit yang aktif pada tanggal rencana dan bay WO ini.';
  if(!reason?.trim())return 'Isi alasan migrasi.';
- return formCommit(()=>{w.log.push(auditEntry(`Migrasi ${templateVersion(woForm(w))} → ${templateVersion(target)}`,reason.trim()));w.v=target.v})?'':'Penyimpanan gagal. WO tidak berubah.';
+ return formCommit(()=>{w.log.push(auditEntry(`Migrasi ${templateVersion(woForm(w))} → ${templateVersion(target)}`,reason.trim()));w.v=target.v;w.scope=scopeSnapshot(target,woAsset(w),w.date)})?'':'Penyimpanan gagal. WO tidak berubah.';
 }
 function startWoRun(id){
  const w=session.formWos.find(x=>x.id===id),a=w&&woAsset(w);
@@ -4191,22 +4209,209 @@ function versionActivation(form){
 function versionUsage(form){
  const wos=formWos(form.id).slice().reverse(),revs=session.versions.filter(f=>f.id===form.id),runs=session.runs.filter(r=>revs.some(f=>f.v===r.v)).reverse();
  const live=versionActivations(form).filter(a=>['Aktif','Akan berlaku'].includes(activationState(a)));
- const assets=assetRows.filter(a=>a.ultg===userUnit&&live.some(x=>x.ultg===a.ultg&&(!x.bay||x.bay===bayName(a))));
+ const assets=assetRows.filter(a=>a.ultg===userUnit&&live.some(x=>x.ultg===a.ultg&&(!x.bay||x.bay===bayName(a)))&&!typeProblem(form,assetScope(a)));
  const denied=templateWriteReason(),local=revs.some(f=>f.v===form.v);
  return `<h3>Terikat pada ${templateVersion(form)}</h3>${impactText(versionImpact(form))}
  ${form.legacyUsage?`<p>Rujukan tetap: ${safe(form.legacyUsage)}</p>`:''}
  <h3>WO demo formulir ini</h3>${wos.length?wos.map(w=>{const f=woForm(w),a=woAsset(w),targets=woTargets(w),off=formWriteReason(w.ultg),run=session.runs.find(r=>r.wo===w.id),live=!!activationFor(f,a,w.date);
  return `<section class="actCard" data-form-wo="${w.id}"><div class="actHead"><b>${w.id}</b><span class="b ${w.status==='Terbit'?'ok':'info'}">WO ${w.status.toLowerCase()}</span><span class="b na">Terikat ${templateVersion(f)}</span></div>
- <p>${safe(a.id)} · ${safe(a.fn)} · ${safe(bayName(a))}<br>Tanggal rencana ${fmtD(w.date)}</p>
+ <p>${safe(a.id)} · ${safe(a.fn)} · ${safe(bayName(a))}<br>Tanggal rencana ${fmtD(w.date)}<br>Dasar pemilihan: ${safe(snapshotText(w.scope))}</p>
  ${live?'':`<p class="tplWhy" data-wo-inactive>${templateVersion(f)} tidak aktif pada tanggal rencana. ${w.status==='Terbit'?'WO sudah terbit, jadi versinya tetap.':'Migrasikan sebelum WO diterbitkan.'}</p>`}
  <div class="templateActions">${w.status==='Draf'&&!off?`<button type="button" class="btn p s" data-publish-wo="${w.id}">Terbitkan WO</button>`:''}${run?`<a class="btn s" href="#/isian/${run.id}">Buka ${run.id}</a>`:w.status==='Terbit'&&!fieldRoleReason()&&!fieldUnitReason(w.ultg)?`<button type="button" class="btn p s" data-start-wo="${w.id}">Mulai sesi ${templateVersion(f)}</button>`:''}</div>
  ${w.status==='Draf'?off?whyOff(off):targets.length?`<details><summary>Migrasi ke versi lain</summary><form class="templateFieldGrid" data-migrate-wo="${w.id}" novalidate><label>Versi aktif<select name="v">${targets.map(t=>`<option value="${t.v}">${templateVersion(t)}</option>`).join('')}</select></label><label>Alasan<input name="reason" maxlength="160" required></label>${formError}<div class="templateActions"><button class="btn">Migrasikan WO draf</button></div></form></details>`:'':''}
  <details><summary>Jejak WO (${w.log.length})</summary>${auditTable(w.log,'Jejak '+w.id)}</details></section>`}).join(''):'<p class="empty">Belum ada WO demo.</p>'}
- ${!local?'<p class="tplWhy">WO demo hanya dapat dibuat dari versi yang diterbitkan di builder ini.</p>':denied?whyOff(denied):!assets.length?`<p class="tplWhy">Aktifkan ${templateVersion(form)} untuk ${safe(userUnit)} sebelum membuat WO.</p>`:`<h3>Buat WO draf</h3><form class="templateFieldGrid" id="form-wo" novalidate>
+ ${!local?'<p class="tplWhy">WO demo hanya dapat dibuat dari versi yang diterbitkan di builder ini.</p>':denied?whyOff(denied):!live.some(a=>a.ultg===userUnit)?`<p class="tplWhy">Aktifkan ${templateVersion(form)} untuk ${safe(userUnit)} sebelum membuat WO.</p>`:!assets.length?`<p class="tplWhy">Tidak ada ${safe(form.asset||'aset')} terdaftar dalam cakupan aktivasi ini.</p>`:`<h3>Buat WO draf</h3><form class="templateFieldGrid" id="form-wo" novalidate>
  <label>Aset dalam cakupan aktivasi<select name="aid" required><option value="">Pilih aset</option>${assets.map(a=>`<option value="${a.id}">${a.id} · ${safe(a.fn)} · ${safe(bayName(a))}</option>`).join('')}</select></label>
  <label>Tanggal rencana<input type="date" name="date" min="${TODAY}" value="${live[0].from>TODAY?live[0].from:TODAY}" required></label>${formError}
- <div class="templateActions"><button class="btn p">Buat WO draf ${templateVersion(form)}</button></div></form><p class="tplHint">Kecocokan formulir dengan jenis aset belum diperiksa otomatis. Konfirmasikan lingkup saat membuka sesi.</p>`}
+ <div class="templateActions"><button class="btn p">Buat WO draf ${templateVersion(form)}</button></div></form><p class="tplHint">Aset, atribut lokasi, tanggal dan konflik formulir diperiksa saat WO dibuat dan diterbitkan.</p>`}
  <h3>Sesi</h3>${runs.length?`<div class="gridScroll"><table aria-label="Sesi terikat"><thead><tr><th>Sesi</th><th>WO</th><th>Aset</th><th>Versi terikat</th><th>Status</th></tr></thead><tbody>${runs.map(r=>`<tr><td class="nw"><a href="#/isian/${r.id}">${r.id}</a></td><td>${r.wo||'Tanpa WO'}</td><td>${safe(r.asset)}</td><td>${templateVersion(versionByV(r.v))}</td><td>${r.saved?'Hasil tersimpan':'Draf'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Belum ada sesi dari formulir ini.</p>'}`;
+}
+/* ---------- M8.6 · Applicability dan pemilihan formulir ----------
+   Atribut lokasi berasal dari catatan, bukan nama GI. Nilai kosong = tidak diketahui dan menahan pemilihan.
+   Fixture demo: bay GI DEMO 1–12. Bay CAKRAWALA dan bukti unit sengaja kosong karena sumbernya belum tersedia. */
+const SCOPE_VALUES={instalasi:['AIS','GIS','GISTET'],tegangan:['20 kV','150 kV','275 kV','500 kV'],konfigurasi:['Penghantar','Trafo','Kapasitor','Reaktor','Kopel','IBT'],teknologi:['Udara','SF6','Minyak','Padat/kabel']};
+const SCOPE_LABEL={instalasi:'Jenis instalasi',tegangan:'Kelas tegangan',konfigurasi:'Konfigurasi bay',teknologi:'Teknologi isolasi'};
+const SCOPE_REQUIRED=['instalasi','tegangan','konfigurasi'];
+const SCOPE_KINDS={Bersama:'satu formulir untuk semua kombinasi dalam cakupan',Varian:'blok sama, parameter atau komponen berbeda',Khusus:'formulir terpisah untuk kombinasi ini'};
+const LOCATION_SOURCE='Fixture demo M8.6';
+const locationContext=asset=>{
+ const m=/^GI DEMO (\d+)$/.exec(asset.gi||'');
+ if(!m)return {source:'Belum ada catatan master lokasi'};
+ const line=/^Bay Penghantar/.test(asset.bay);
+ const c={instalasi:'AIS',tegangan:'150 kV',konfigurasi:line?'Penghantar':'Trafo',source:LOCATION_SOURCE};
+ if(m[1]==='2'&&!line)c.instalasi='';
+ if(m[1]==='3'&&line)c.instalasi='GIS';
+ return c;
+};
+/* Konteks bay tanpa aset terdaftar: hanya untuk menunjukkan keputusan, tidak menambah populasi aset. */
+const SCOPE_EXAMPLES=[
+ {id:'CTX-GISTET',label:'Penghantar GISTET',type:'CT',instalasi:'GISTET',tegangan:'',konfigurasi:'Penghantar'},
+ {id:'CTX-KAP',label:'Bank kapasitor',type:'Bank kapasitor',instalasi:'AIS',tegangan:'150 kV',konfigurasi:'Kapasitor'},
+ {id:'CTX-REA',label:'Bay reaktor',type:'Reaktor',instalasi:'AIS',tegangan:'',konfigurasi:'Reaktor'}
+];
+const ASSET_TYPE={CT:'CT',CVT:'PT/CVT',PMS:'PMS',LA:'LA',PMT:'PMT',TRF:'Trafo tenaga',DIF:'Relai proteksi',DIST:'Relai proteksi',OC:'Relai proteksi','A-TRF':'Trafo tenaga','A-BAT':'Bank baterai','A-PMT':'PMT'};
+const assetType=a=>ASSET_TYPE[a.code||a.id]||(a.id.startsWith('A-')?'Relai proteksi':'');
+const RELAY_FUNCTION={DIF:'Diferensial',DIST:'Distance',OC:'OCR/GFR','A-DIFF':'Diferensial','A-DIST':'Distance','A-IBT':'','A-SBEF':'SBEF'};
+const relayFunction=a=>assetType(a)!=='Relai proteksi'?'':RELAY_FUNCTION[a.code||a.id]??(a.id.startsWith('A-OCR')?'OCR/GFR':'');
+/* Blok relai → fungsi yang dilayani. DEF tidak disimpulkan dari relai distance. */
+const BLOCK_FUNCTION={ocr:['OCR/GFR','SBEF'],def:['DEF']};
+const scopeFamily=type=>Object.keys(templateFamilyAssets).find(k=>templateFamilyAssets[k].includes(type))||(['PMT','Bank kapasitor','Reaktor'].includes(type)?'hv':'');
+function assetScope(asset,options={}){
+ const type=assetType(asset);
+ return {id:asset.id,asset,type,fn:relayFunction(asset),teknologi:'',...locationContext(asset),family:options.family||scopeFamily(type),level:options.level||'IL3',date:options.date||TODAY};
+}
+const exampleScope=(example,options={})=>({...example,fn:'',teknologi:'',source:'Contoh konteks, tanpa aset terdaftar',asset:null,family:options.family||scopeFamily(example.type),level:options.level||'IL3',date:options.date||TODAY});
+const ruleComplete=rule=>!!rule&&SCOPE_REQUIRED.every(key=>rule[key]?.length)&&!!rule.kind&&!!rule.basis?.trim();
+const ruleText=rule=>rule?Object.keys(SCOPE_VALUES).filter(key=>rule[key]?.length).map(key=>rule[key].join(', ')).join(' · '):'';
+const scopeBlockKeys=form=>form.blocks.map(b=>b.libraryKey||'p:'+String(b.label).trim().toLocaleLowerCase('id'));
+/* Ketidakcocokan pasti, tidak bergantung pada lokasi atau aktivasi. */
+function typeProblem(form,scope){
+ if(form.asset==='Peralatan lintas fungsi'||!form.asset)return '';
+ if(form.asset!==scope.type)return `Formulir untuk ${form.asset}; aset ini ${scope.type||'belum memiliki jenis'}.`;
+ if(!scope.fn)return '';
+ const block=form.blocks.find(b=>BLOCK_FUNCTION[b.libraryKey]&&!BLOCK_FUNCTION[b.libraryKey].includes(scope.fn)&&b.libraryKey!=='def');
+ return block?`Blok ${methodShort(block.libraryKey)} bukan untuk fungsi ${scope.fn}.`:'';
+}
+/* Satu formulir terhadap satu konteks: cocok, tertahan (data kurang) atau tidak cocok, selalu dengan alasan. */
+function evaluateForm(form,scope){
+ const no=[],hold=[],yes=[];
+ if(form.state==='Contoh pustaka')no.push('Contoh pustaka, bukan versi terbit.');
+ const type=typeProblem(form,scope);
+ if(type)no.push(type);else if(form.asset===scope.type)yes.push('Jenis aset '+scope.type+(scope.fn?' · '+scope.fn:''));
+ if(form.family!==scope.family)no.push(`Lingkup ${templateFunctions[form.family]||'belum ditetapkan'}, bukan ${templateFunctions[scope.family]||'lingkup yang dipilih'}.`);
+ if(form.level!==scope.level)no.push(`Level ${form.level}, bukan ${scope.level}.`);
+ if(!form.asset)hold.push('Jenis aset formulir belum ditetapkan.');
+ if(form.asset==='Peralatan lintas fungsi')hold.push('Relasi fungsi bay dengan aset belum tercatat.');
+ if(form.blocks.some(b=>b.libraryKey==='def'))hold.push('Fungsi DEF belum tercatat pada aset.');
+ if(scope.type==='Relai proteksi'&&!scope.fn&&form.blocks.some(b=>BLOCK_FUNCTION[b.libraryKey]))hold.push('Fungsi relai belum tercatat.');
+ const rule=form.rule;
+ if(!ruleComplete(rule))hold.push('Aturan applicability formulir belum lengkap.');
+ for(const key of Object.keys(SCOPE_VALUES)){
+   if(!rule?.[key]?.length)continue;
+   if(!scope[key])hold.push(`${SCOPE_LABEL[key]} lokasi/aset belum tercatat.`);
+   else if(!rule[key].includes(scope[key]))no.push(`${SCOPE_LABEL[key]} ${scope[key]} di luar cakupan ${rule[key].join(', ')}.`);
+   else yes.push(SCOPE_LABEL[key]+' '+scope[key]);
+ }
+ let activation=null;
+ if(!scope.asset)hold.push('Belum ada aset terpasang pada konteks ini.');
+ else if(form.state!=='Contoh pustaka'){
+   activation=activationFor(form,scope.asset,scope.date);
+   if(activation)yes.push(`${activation.id} berlaku pada ${fmtD(scope.date)}`);
+   else{
+     const near=versionActivations(form).filter(a=>!a.cancelled&&a.ultg===scope.asset.ultg&&(!a.bay||a.bay===bayName(scope.asset))).sort((a,b)=>b.from.localeCompare(a.from))[0];
+     no.push(!near?`${templateVersion(form)} belum diaktifkan untuk ${bayName(scope.asset)}.`:near.from>scope.date?`Aktivasi baru mulai ${fmtD(near.from)}.`:`Masa aktif berakhir ${fmtD(near.to)}.`);
+   }
+ }
+ return {form,activation,yes,no,hold,shared:[],result:no.length?'tidak':hold.length?'tahan':'cocok'};
+}
+function templateGap(scope){
+ if(scope.instalasi==='GIS'||scope.instalasi==='GISTET')return `Lembar sumber ${scope.instalasi} dan batas objek yang diperiksa belum tersedia. Formulir AIS tidak dipakai sebagai pengganti.`;
+ if(scope.type==='Bank kapasitor')return 'Lembar sumber kapasitor belum tersedia. Satuan observasi (bay, bank, unit atau fasa) belum diputuskan.';
+ if(scope.type==='Reaktor')return 'Lembar sumber reaktor belum tersedia. Satuan observasi (bay, unit atau fasa) belum diputuskan.';
+ if(scope.type==='PMT')return 'Pustaka builder belum memuat formulir PMT.';
+ return '';
+}
+/* Keluaran stabil untuk persiapan WO dan sesi (M10): status, pilihan otomatis, kandidat, tertahan, ditolak. */
+function resolveTemplate(scope){
+ const all=allTemplates().filter(f=>f.v&&(f.state!=='Arsip'||versionActivations(f).length)).map(f=>evaluateForm(f,scope));
+ const candidates=all.filter(x=>x.result==='cocok'),held=all.filter(x=>x.result==='tahan'),rejected=all.filter(x=>x.result==='tidak');
+ for(const x of candidates)for(const y of candidates)if(x!==y&&scopeBlockKeys(x.form).some(k=>scopeBlockKeys(y.form).includes(k)))x.shared.push(y);
+ const missing=SCOPE_REQUIRED.filter(key=>!scope[key]);
+ const state=candidates.some(x=>x.shared.length)?'konflik':candidates.length>1?'pilihan':candidates.length?'terpilih':held.length?'kurang':'tanpa';
+ const pick=state==='terpilih'?candidates[0]:null;
+ return {state,scope,missing,candidates,held,rejected,gap:templateGap(scope),chosen:pick&&{formId:pick.form.id,rev:templateRevision(pick.form),v:pick.form.v,activationId:pick.activation.id,kind:pick.form.rule.kind}};
+}
+/* Dipakai saat WO dibuat, diterbitkan dan dimigrasikan. */
+function applicabilityProblem(form,asset,date){
+ const scope=assetScope(asset,{family:form.family,level:form.level,date}),found=currentForm(form),row=evaluateForm(found,scope);
+ if(row.no.length)return row.no.join(' ');
+ if(row.hold.length)return 'Pemilihan tertahan: '+row.hold.join(' ');
+ const same=resolveTemplate(scope).candidates.find(x=>templateKey(x.form)===templateKey(form))?.shared||[];
+ return same.length?`Konflik dengan ${same.map(x=>x.form.id+' '+templateVersion(x.form)).join(', ')} yang memuat item uji sama. Selesaikan cakupan atau aktivasinya dahulu.`:'';
+}
+const scopeSnapshot=(form,asset,date)=>{const s=assetScope(asset,{family:form.family,level:form.level,date});
+ return {kind:form.rule.kind,basis:form.rule.basis.trim(),instalasi:s.instalasi,tegangan:s.tegangan,konfigurasi:s.konfigurasi,source:s.source,activationId:activationFor(form,asset,date).id}};
+const snapshotText=s=>s?`${s.kind} · ${s.instalasi} · ${s.tegangan} · ${s.konfigurasi} · ${s.activationId}`:'Belum tercatat';
+function pickHref(changes={}){
+ const current=routeState().path==='#/master/form/pilih'?routeState().params:new URLSearchParams();
+ const params=new URLSearchParams(current);
+ for(const [key,value] of Object.entries(changes))value?params.set(key,value):params.delete(key);
+ return scopedHref('#/master/form/pilih',params);
+}
+const pickScope=()=>{
+ const p=routeState().params,id=p.get('objek')||'',asset=assetRows.find(a=>a.id===id),example=SCOPE_EXAMPLES.find(x=>x.id===id);
+ const options={family:Object.hasOwn(templateFunctions,p.get('lingkup'))?p.get('lingkup'):'',level:['IL1','IL2','IL3'].includes(p.get('il'))?p.get('il'):'IL3',date:validDate(p.get('tanggal'))?p.get('tanggal'):TODAY};
+ return asset?assetScope(asset,options):example?exampleScope(example,options):null;
+};
+const PICK_STATE={
+ terpilih:['ok','checkbox-circle-line','Satu formulir cocok','Versi ini diikat saat WO dibuat.'],
+ pilihan:['info','list-check-2','Beberapa formulir saling melengkapi','Item ujinya berbeda. Pilih formulir sesuai pekerjaan; tidak ada yang dipilih otomatis.'],
+ konflik:['bad','error-warning-line','Aturan tumpang tindih','Lebih dari satu formulir memuat item uji yang sama. Pemilihan ditahan sampai pengelola formulir mempersempit cakupan atau mengakhiri salah satu aktivasi.'],
+ kurang:['warn','question-line','Pemilihan tertahan','Ada data yang belum tercatat. Lengkapi dahulu; formulir umum tidak dibuka sebagai pengganti.'],
+ tanpa:['na','file-forbid-line','Tanpa template','Tidak ada formulir berlaku untuk konteks ini. Hasil: Not Assessed. Formulir umum tidak dibuka sebagai pengganti.']
+};
+const reasonList=(rows,cls)=>rows.length?`<ul class="why ${cls}">${rows.map(x=>`<li>${safe(x)}</li>`).join('')}</ul>`:'';
+function pickCard(row,scope){
+ const {form}=row,denied=scope.asset?formWriteReason(scope.asset.ultg):'',conflict=row.shared.length;
+ const action=row.result!=='cocok'||conflict?'':denied?whyOff(denied):!versionByV(form.v)?whyOff('WO demo hanya dapat dibuat dari versi yang diterbitkan di builder ini.'):`<button type="button" class="btn p s" data-pick-wo="${safe(templateKey(form))}">Buat WO draf ${templateVersion(form)}</button>`;
+ return `<section class="actCard" data-pick="${safe(templateKey(form))}" data-result="${row.result}"><div class="actHead"><b>${templateName(form)} · ${templateVersion(form)}</b>${form.rule?.kind?`<span class="b info">${safe(form.rule.kind)}</span>`:''}${conflict?'<span class="b bad">Konflik</span>':''}</div>
+ <p><code>${safe(form.id)}</code> · Periode item: ${safe(templatePeriodSummary(form).replace('Periode item belum','belum'))}</p>
+ ${conflict?`<p class="tplWhy">Item uji sama dengan ${row.shared.map(x=>safe(x.form.id+' '+templateVersion(x.form))).join(', ')}.</p>`:''}
+ ${reasonList(row.hold,'hold')}${reasonList(row.yes,'yes')}${form.rule?.basis?`<p class="tplHint">Rujukan cakupan: ${safe(form.rule.basis)} · belum diverifikasi (demo)</p>`:''}
+ <div class="templateActions">${action}<a class="btn s" href="${safe(templateDetailsHref(form))}">Buka versi</a></div></section>`;
+}
+function templatePicker(){
+ const scope=pickScope(),id=routeState().params.get('objek')||'';
+ const own=assetRows.filter(a=>a.ultg===userUnit),other=assetRows.filter(a=>a.ultg!==userUnit);
+ const option=a=>`<option value="${a.id}" ${a.id===id?'selected':''}>${a.id} · ${safe(a.fn.replace(' · '+a.id,''))} · ${safe(a.gi)}</option>`;
+ const controls=`<div class="templateFieldGrid pickForm">
+ <label>Aset atau konteks bay<select data-pick-field="objek"><option value="">Pilih aset</option><optgroup label="${safe(userUnit)}">${own.map(option).join('')}</optgroup><optgroup label="Unit lain (hanya baca)">${other.map(option).join('')}</optgroup><optgroup label="Contoh konteks tanpa aset">${SCOPE_EXAMPLES.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${x.label}</option>`).join('')}</optgroup></select></label>
+ <label>Tanggal rencana<input type="date" data-pick-field="tanggal" value="${scope?.date||TODAY}"></label>
+ <label>Lingkup kegiatan<select data-pick-field="lingkup">${selectOptions(Object.entries(templateFunctions),scope?.family||'hv')}</select></label>
+ <label>Level inspeksi<select data-pick-field="il">${selectOptions(simpleOptions(['IL1','IL2','IL3']),scope?.level||'IL3')}</select></label></div>`;
+ if(!scope)return P('Konteks pekerjaan',controls+(id?`<p class="tplWhy" role="alert" data-pick-missing>${safe(id)} tidak ditemukan. Tidak ada aset pengganti dibuka.</p>`:'<p class="empty">Pilih aset untuk melihat formulir yang berlaku.</p>'));
+ const r=resolveTemplate(scope),[cls,icon,title,text]=PICK_STATE[r.state];
+ const unknown='<span class="b warn">Belum tercatat</span>';
+ return `${templateReadNotice()}${P('Konteks pekerjaan',controls+kv([['Lokasi',scope.asset?safe([scope.asset.ultg,bayName(scope.asset)].join(' · ')):'Contoh konteks'],['Jenis aset',safe(scope.type)+(scope.type==='Relai proteksi'?' · '+(safe(scope.fn)||unknown):'')],
+   ...Object.entries(SCOPE_LABEL).map(([key,label])=>[label,safe(scope[key])||unknown]),['Sumber atribut lokasi',safe(scope.source)]]))}
+ ${P('Hasil pemilihan',`<div class="pickState ${cls}" role="status" data-pick-state="${r.state}"><i class="ri-${icon}" aria-hidden="true"></i><div><b>${title}</b><p>${text}</p>${r.gap&&!r.candidates.length?`<p data-pick-gap>${safe(r.gap)}</p>`:''}${r.missing.length?`<p>Atribut lokasi yang perlu dilengkapi: ${r.missing.map(k=>SCOPE_LABEL[k].toLowerCase()).join(', ')}. Pemilik master lokasi menunggu keputusan BPO.</p>`:''}</div></div>
+ ${r.candidates.map(x=>pickCard(x,scope)).join('')}
+ ${r.held.length?`<h3>Tertahan (${r.held.length})</h3>${r.held.map(x=>pickCard(x,scope)).join('')}`:''}
+ ${r.rejected.length?`<details class="pickNo" ${r.candidates.length||r.held.length?'':'open'}><summary>Tidak cocok (${r.rejected.length})</summary><ul class="pickRejected">${r.rejected.map(x=>`<li data-pick="${safe(templateKey(x.form))}" data-result="tidak"><a href="${safe(templateDetailsHref(x.form))}">${templateName(x.form)} · ${templateVersion(x.form)}</a><span>${x.no.map(safe).join(' ')}</span></li>`).join('')}</ul></details>`:''}
+ <p class="tplHint">Asumsi demo: aturan cakupan dan atribut lokasi adalah fixture lokal. Setiap formulir dinilai terhadap tanggal rencana, bukan tanggal hari ini.</p>`)}`;
+}
+function ruleEditor(draft){
+ const rule=draft.rule||{};
+ return `<fieldset class="tplStepBox" data-rule><legend>Cakupan applicability</legend>
+ <p class="tplHint">Dipakai untuk memilih formulir saat menyiapkan WO. Tanpa cakupan lengkap, formulir dapat terbit tetapi pemilihannya tertahan.</p>
+ ${Object.entries(SCOPE_VALUES).map(([key,values])=>`<div class="ruleRow" role="group" aria-label="${SCOPE_LABEL[key]}"><b>${SCOPE_LABEL[key]}${SCOPE_REQUIRED.includes(key)?'':' <small>(opsional, hanya bila membatasi)</small>'}</b><div>${values.map(v=>`<label class="chkOpt"><input type="checkbox" data-rule-value="${key}" value="${v}" ${rule[key]?.includes(v)?'checked':''}> ${v}</label>`).join('')}</div></div>`).join('')}
+ <div class="templateFieldGrid"><label>Jenis template<select data-rule-field="kind">${selectOptions([['','Pilih jenis'],...Object.entries(SCOPE_KINDS).map(([k,v])=>[k,k+' · '+v])],rule.kind||'')}</select></label>
+ <label>Rujukan cakupan & revisi<input data-rule-field="basis" maxlength="90" value="${safe(rule.basis)}" placeholder="Dokumen yang menyatakan formulir ini berlaku"></label></div>
+ <p class="tplHint" role="status" data-rule-status>${ruleStatus(draft)}</p></fieldset>`;
+}
+const ruleStatus=draft=>ruleComplete(draft.rule)?'Cakupan lengkap.':'Cakupan belum lengkap: '+[...SCOPE_REQUIRED.filter(k=>!draft.rule?.[k]?.length).map(k=>SCOPE_LABEL[k].toLowerCase()),...(!draft.rule?.kind?['jenis template']:[]),...(!draft.rule?.basis?.trim()?['rujukan cakupan']:[])].join(', ')+'.';
+function bindApplicability(){
+ const draft=activeTemplateDraft();
+ if(draft&&!formLocked(draft)&&!templateWriteReason()){
+   const save=()=>{persist();const s=main.querySelector('[data-rule-status]');if(s)s.textContent=ruleStatus(draft)};
+   main.querySelectorAll('[data-rule-value]').forEach(box=>box.onchange=()=>{
+     const key=box.dataset.ruleValue;draft.rule??={};
+     draft.rule[key]=[...main.querySelectorAll(`[data-rule-value="${key}"]:checked`)].map(x=>x.value);save();
+   });
+   main.querySelectorAll('[data-rule-field]').forEach(field=>field.oninput=()=>{draft.rule??={};draft.rule[field.dataset.ruleField]=field.value;save()});
+ }
+ main.querySelectorAll('[data-pick-field]').forEach(field=>field.onchange=()=>{
+   const key=field.dataset.pickField,changes={[key]:field.value};
+   if(key==='objek')changes.lingkup='';
+   navigateTemplate(pickHref(changes),`[data-pick-field="${key}"]`);
+ });
+ main.querySelectorAll('[data-pick-wo]').forEach(button=>button.onclick=()=>{
+   const form=allTemplates().find(f=>f.v&&templateKey(f)===button.dataset.pickWo),scope=pickScope();
+   const problem=createFormWo(form,{aid:scope.id,date:scope.date});
+   if(problem)return toast(problem,'bad');
+   toast('WO draf dibuat dan terikat pada '+templateVersion(form)+'.','ok');
+   navigateTemplate(versionHref(form,'penggunaan'),'[aria-current=page][data-version-tab]');
+ });
 }
 const versionTabs={isi:['Isi'],perubahan:['Riwayat & perubahan',versionHistory],aktivasi:['Aktivasi',versionActivation],penggunaan:['WO & sesi',versionUsage]};
 function bindVersion(){
@@ -4359,7 +4564,7 @@ function templateDescription(draft){
 function templateConditions(draft){
  return `<div class="templateFieldGrid"><label>Konteks dan batas pemakaian
  <textarea data-draft-field="context" maxlength="350" rows="3" placeholder="Contoh: instalasi, fungsi, padam, kondisi pengukuran">${safe(draft.context)}</textarea></label></div>
- <p class="kdef">Konteks disimpan sebagai catatan untuk ditinjau. Pemilihan otomatis formulir untuk WO berada di M8.6.</p>
+ ${ruleEditor(draft)}
  ${templateIssueSummary(draft)||'<p class="tplOk" data-template-ready><i class="ri-checkbox-circle-line" aria-hidden="true"></i> Semua langkah lengkap. Draf siap dipratinjau dan diajukan.</p>'}
  ${templateItems(draft.blocks)}
  <div class="templateActions"><a class="btn s" href="${safe(draftHref(draft,'uraian'))}">Kembali ke Uraian</a>
@@ -4840,6 +5045,7 @@ function bindReview(key,sub){
  bindRun();
  bindTemplate();
  bindVersion();
+ bindApplicability();
  shell();
  const add=main.querySelector('[data-add-note]');
  if(add)add.onclick=async()=>{
