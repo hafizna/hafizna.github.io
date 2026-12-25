@@ -3,157 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portofolio Aplikasi Proteksi — Fiz</title>
+<title>Portofolio Aplikasi Proteksi, Fiz</title>
+<meta name="description" content="Aplikasi untuk pekerjaan proteksi dan sistem transmisi: Baca COMTRADE, PLMS, MANTAPS, NMM, dan Power Inspect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f4f6f9; --card:#fff; --ink:#14213d; --muted:#5b6475; --line:#e2e6ee;
-    --accent:#0b5cad; --accent-soft:#e6f0fb; --ok:#1a7f4b; --warn:#b26a00; --off:#8a93a3;
-  }
+  /* Halaman ini digambar sebagai single-line diagram: busbar di kiri, tiap aplikasi satu bay,
+     kotak PMT terisi bila aplikasinya online dan kosong bila tidak. */
+  :root{--bg:#fff;--ink:#182430;--muted:#536170;--line:#d5dce3;--bus:#1746a2;--ok:#157347;--wake:#b45f06;--off:#6b7885;--rail:72px}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  header{background:linear-gradient(135deg,#0b3d75,#0b5cad);color:#fff;padding:48px 24px 40px}
-  .wrap{max-width:1080px;margin:0 auto}
-  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 6px}
-  h1{margin:0 0 10px;font-size:32px}
-  header p{margin:0;max-width:680px;opacity:.9}
-  main{padding:32px 24px 48px}
-  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:20px}
-  .legend span{display:inline-flex;align-items:center;gap:6px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
-  .card:hover{border-color:#c5d3e8;box-shadow:0 4px 14px rgba(20,33,61,.08)}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:3px 8px;border-radius:999px}
-  .status{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--off);display:inline-block}
-  .dot.ok{background:var(--ok)} .dot.wake{background:var(--warn);animation:pulse 1s infinite} .dot.off{background:var(--off)}
-  @keyframes pulse{50%{opacity:.35}}
-  h2{margin:0;font-size:18px}
-  .card p{margin:0;color:var(--muted);font-size:14px;flex:1}
-  .stack{font-size:12px;color:var(--muted)}
-  .actions{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-block;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);color:var(--accent)}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn[aria-disabled="true"]{border-color:var(--line);color:var(--off);background:#f7f8fa;pointer-events:none}
-  .note{margin-top:28px;font-size:13px;color:var(--muted)}
-  footer{border-top:1px solid var(--line);padding:18px 24px;font-size:13px;color:var(--muted)}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{padding:64px 0 36px}
+  h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,"Segoe UI",sans-serif;font-weight:600;line-height:1.15;margin:0}
+  h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.01em;max-width:24ch}
+  header p{margin:16px 0 0;max-width:58ch;color:var(--muted);font-size:19px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 0 var(--rail);padding:0 0 20px;list-style:none;font-size:15px;color:var(--muted)}
+  .legend li{display:flex;align-items:center;gap:8px}
+  .pmt{display:block;width:16px;height:16px;border:2.5px solid var(--off);background:var(--bg)}
+  [data-status=ok] .pmt{border-color:var(--ok);background:var(--ok)}
+  [data-status=wake] .pmt{border-color:var(--wake);background:linear-gradient(to top,var(--wake) 50%,var(--bg) 50%)}
+  .bus{position:relative;padding:12px 0}
+  .bus::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--bus)}
+  .bay{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 40px;padding:26px 0 26px var(--rail)}
+  .bay+.bay::after{content:"";position:absolute;left:var(--rail);right:0;top:0;border-top:1px solid var(--line)}
+  .bay::before{content:"";position:absolute;left:7px;top:41px;width:50px;border-top:2.5px solid var(--bus)}
+  .bay>.pmt{position:absolute;left:26px;top:34px}
+  h2{font-size:27px}
+  .jenis{margin:2px 0 0;font-weight:500}
+  .desc{margin:8px 0 0;color:var(--muted);max-width:62ch}
+  .aksi{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:2px}
+  .label{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  [data-status=ok] .label{color:var(--ok)} [data-status=wake] .label{color:var(--wake)}
+  .btn{display:inline-block;padding:9px 18px;background:var(--bus);color:#fff;font-weight:600;text-decoration:none;border-radius:3px}
+  .btn:hover{background:#10347c}
+  a:focus-visible{outline:3px solid var(--wake);outline-offset:3px}
+  .lain{margin:44px 0 0 var(--rail)}
+  .lain h3{font-size:20px}
+  .lain p,.note{color:var(--muted);max-width:62ch}
+  .lain p{margin:4px 0 0}
+  .lain a{color:var(--bus)}
+  .note{margin:28px 0 0 var(--rail);font-size:15px}
+  footer{margin-top:48px;padding:20px 0 32px;color:var(--muted);font-size:15px}
+  @media(max-width:720px){
+    :root{--rail:52px}
+    header{padding:40px 0 28px}
+    .bay{grid-template-columns:minmax(0,1fr)}
+    .bay::before{width:34px}.bay>.pmt{left:16px}
+    .aksi{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <div class="wrap">
-    <p class="eyebrow">Proteksi Transmisi · AI untuk Sistem Tenaga</p>
-    <h1>Portofolio Aplikasi</h1>
-    <p>Kumpulan tools in-house untuk analisis gangguan, topologi dan kerawanan sistem, model jaringan, dan perencanaan transmisi. Setiap kartu membuka aplikasi yang sedang berjalan.</p>
-  </div>
+  <h1>Aplikasi untuk proteksi dan sistem transmisi</h1>
+  <p>Dari membaca rekaman gangguan sampai mengelola setting rele. Pilih aplikasinya untuk langsung mencoba.</p>
 </header>
 
-<main class="wrap">
-  <div class="legend">
-    <span><i class="dot ok"></i> Online</span>
-    <span><i class="dot wake"></i> Sedang dibangunkan (±1 menit)</span>
-    <span><i class="dot off"></i> Belum di-hosting</span>
-  </div>
+<main>
+  <ul class="legend">
+    <li data-status="ok"><i class="pmt"></i>Online</li>
+    <li data-status="wake"><i class="pmt"></i>Sedang dibangunkan, sekitar 1 menit</li>
+    <li data-status="off"><i class="pmt"></i>Belum merespons</li>
+  </ul>
 
-  <div class="grid" id="apps"></div>
+  <div class="bus" id="apps"></div>
 
-  <p class="note">Aplikasi di Render plan free tidur setelah 15 menit tanpa akses. Halaman ini otomatis membangunkannya saat dibuka, jadi tunggu titik hijau sebelum demo.</p>
+  <p class="note">Sebagian aplikasi tidur setelah 15 menit tidak dipakai. Halaman ini membangunkannya saat dibuka, jadi tunggu sampai kotaknya hijau.</p>
+
+  <section class="lain">
+    <h3>Di luar pekerjaan</h3>
+    <p><a href="https://menuju-kurus.vercel.app/" target="_blank" rel="noopener">Slothly</a>, pencatat kalori dan berat badan: catat makanan, pantau berat, dan lihat sisa kalori harian.</p>
+  </section>
 </main>
 
-<footer><div class="wrap">© 2026 Fiz · Dibangun sebagai halaman statis di GitHub Pages</div></footer>
+<footer>© 2026 Fiz</footer>
+</div>
 
 <script>
 /* Tambah atau ubah aplikasi di sini.
-   url    : alamat aplikasi (kosongkan jika belum di-hosting)
-   health : endpoint ringan untuk cek/bangunkan (opsional)
-   repo   : link source code (opsional) */
+   url    : alamat aplikasi
+   health : endpoint ringan untuk cek/bangunkan (kosongkan untuk halaman statis) */
 const APPS = [
   {
-    tag: "AI · Analisis Gangguan",
-    name: "AI TFA — Transmission Fault Analyzer",
-    desc: "Upload COMTRADE, deteksi gangguan, impedance locus, lokasi gangguan dua ujung (SMDE), dan prediksi penyebab gangguan penghantar dengan reasoning yang bisa ditelusuri.",
-    stack: "FastAPI · React · Render",
-    url: "https://base-ai-tfa.onrender.com/",
-    health: "https://base-ai-tfa.onrender.com/api/health",
-    repo: "https://github.com/hafizna/base_ai_tfa"
+    name: "Baca COMTRADE",
+    jenis: "Analisis rekaman gangguan",
+    desc: "Unggah rekaman rele atau DFR untuk melihat jenis gangguan, kinerja proteksi, dan dugaan penyebabnya. Beberapa rekaman bisa digabung menjadi satu insiden, dan lokasi gangguan dihitung dari traveling wave atau rekaman dua ujung.",
+    url: "https://baca-comtrade.onrender.com/",
+    health: "https://baca-comtrade.onrender.com/api/health"
   },
   {
-    tag: "Topologi · Peta Kerawanan",
-    name: "MANTAPS Topology Engine (SLD Engine)",
-    desc: "Mengubah deskripsi subsistem (daftar GI, relasi antar-GI, tabel kerawanan) menjadi single-line diagram gaya PLN dengan overlay Tier dan titik kerawanan N-1/N-2.",
-    stack: "FastAPI · SLD generator · Render",
+    name: "PLMS",
+    jenis: "Manajemen setting proteksi",
+    desc: "Membandingkan setting yang terpasang di rele dengan setting resmi, lalu mengurus permohonan, pengesahan, setting temporer, dan arsip tiap bay. Yang dibuka di sini demo statis dengan data karangan.",
+    url: "plms/"
+  },
+  {
+    name: "MANTAPS Topology Engine",
+    jenis: "Topologi dan peta kerawanan",
+    desc: "Mengubah daftar GI, relasi antar-GI, dan tabel kerawanan menjadi single-line diagram gaya PLN, lengkap dengan Tier dan titik kerawanan N-1/N-2.",
     url: "https://mantaps-topology-engine.onrender.com/",
     health: "https://mantaps-topology-engine.onrender.com/api/health"
   },
   {
-    tag: "CIM/CGMES · PoC",
-    name: "Network Model Manager (NMM)",
-    desc: "Jalur data aset transmisi ke model jaringan P2B dalam format CIM/CGMES: gap kelengkapan data, penugasan review, dan rilis EQ beserta manifest. Demo memakai data sintetis.",
-    stack: "Python · Web · Render (login demo)",
+    name: "Network Model Manager",
+    jenis: "Model jaringan CIM/CGMES, proof of concept",
+    desc: "Jalur data aset transmisi ke model jaringan P2B: gap kelengkapan data, penugasan review, dan rilis EQ beserta manifest. Perlu login demo, datanya sintetis.",
     url: "https://nmm-demo-sintetis.onrender.com/",
     health: "https://nmm-demo-sintetis.onrender.com/api/health"
   },
   {
-    tag: "Inspeksi · Referensi",
-    name: "Power Inspect — Referensi Tampilan",
-    desc: "Referensi re-engineering Power Inspect transmisi: satu sesi inspeksi satu dataset, evaluasi engineering (OCR, Diff, DGA/Duval, baterai, PMT), AHI, gangguan dan pre-energize, serta mockup mobile. Data demo sintetis.",
-    stack: "HTML statis",
+    name: "Power Inspect",
+    jenis: "Referensi tampilan inspeksi",
+    desc: "Rancangan ulang Power Inspect transmisi: satu sesi inspeksi satu dataset, evaluasi OCR, Diff, DGA/Duval, baterai, dan PMT, AHI, serta mockup mobile. Datanya sintetis.",
     url: "power-inspect/"
-  },
-  {
-    tag: "Aplikasi Personal",
-    name: "Slothly",
-    desc: "Pencatat kalori dan berat badan: catat makanan, pantau berat, dan lihat sisa kalori harian.",
-    stack: "TypeScript · Vercel",
-    url: "https://menuju-kurus.vercel.app/"
-  },
-  {
-    tag: "Perencanaan · PoC",
-    name: "Solar Farm Planner",
-    desc: "Screening lokasi PLTS: estimasi kapasitas dan produksi tahunan dari poligon kandidat, serta tiga gardu induk terdekat. Data demo sintetis.",
-    stack: "Python · Web map",
-    url: "",
-    repo: "https://github.com/hafizna/solar_farm_planner"
   }
 ];
 
-const grid = document.getElementById("apps");
+const daftar = document.getElementById("apps");
 
-function card(app){
+function bay(app){
   const el = document.createElement("article");
-  el.className = "card";
-  const hosted = !!app.url;
-  el.innerHTML = `
-    <div class="top">
-      <span class="tag"></span>
-      <span class="status"><i class="dot ${hosted ? "wake" : "off"}"></i><span class="label">${hosted ? "Mengecek…" : "Belum online"}</span></span>
-    </div>
-    <h2></h2><p></p><div class="stack"></div>
-    <div class="actions">
-      <a class="btn primary" target="_blank" rel="noopener">Buka aplikasi</a>
-    </div>`;
-  el.querySelector(".tag").textContent = app.tag;
+  el.className = "bay";
+  el.dataset.status = app.health ? "wake" : "ok";
+  el.innerHTML = `<i class="pmt"></i>
+    <div><h2></h2><p class="jenis"></p><p class="desc"></p></div>
+    <div class="aksi"><a class="btn" target="_blank" rel="noopener"></a><span class="label"></span></div>`;
   el.querySelector("h2").textContent = app.name;
-  el.querySelector("p").textContent = app.desc;
-  el.querySelector(".stack").textContent = app.stack || "";
-  const open = el.querySelector(".btn.primary");
-  if (hosted) open.href = app.url; else { open.setAttribute("aria-disabled","true"); open.textContent = "Segera"; }
-  if (app.repo){
-    const r = document.createElement("a");
-    r.className = "btn"; r.href = app.repo; r.target = "_blank"; r.rel = "noopener"; r.textContent = "Source";
-    el.querySelector(".actions").appendChild(r);
-  }
-  grid.appendChild(el);
-  if (hosted && app.health) watch(app.health, el);
-  else if (hosted) { el.querySelector(".dot").className = "dot ok"; el.querySelector(".label").textContent = "Online"; }
+  el.querySelector(".jenis").textContent = app.jenis;
+  el.querySelector(".desc").textContent = app.desc;
+  const a = el.querySelector(".btn");
+  a.href = app.url;
+  a.textContent = app.health ? "Buka aplikasi" : "Buka demo";
+  a.setAttribute("aria-label", `${a.textContent} ${app.name}`);
+  el.querySelector(".label").textContent = app.health ? "Mengecek…" : "Online";
+  daftar.appendChild(el);
+  if (app.health) watch(app.health, el);
 }
 
 /* Ping sampai service bangun. mode:no-cors cukup untuk membangunkan Render
    dan mendeteksi apakah server sudah menjawab. */
 const pinged = {};
 function watch(url, el){
-  const dot = el.querySelector(".dot"), label = el.querySelector(".label");
-  const set = (cls, txt) => { dot.className = "dot " + cls; label.textContent = txt; };
+  const label = el.querySelector(".label");
+  const set = (cls, txt) => { el.dataset.status = cls; label.textContent = txt; };
   const started = Date.now();
   const p = pinged[url] || (pinged[url] = new Promise(resolve => {
     const tryOnce = () => {
@@ -169,10 +164,10 @@ function watch(url, el){
     const s = Math.round((Date.now() - started)/1000);
     if (s > 3) set("wake", `Dibangunkan… ${s}s`);
   }, 1000);
-  p.then(ok => { clearInterval(tick); ok ? set("ok","Online") : set("off","Tidak merespons"); });
+  p.then(ok => { clearInterval(tick); ok ? set("ok","Online") : set("off","Belum merespons, coba buka langsung"); });
 }
 
-APPS.forEach(card);
+APPS.forEach(bay);
 </script>
 </body>
 </html>

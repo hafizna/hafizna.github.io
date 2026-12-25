@@ -1,0 +1,4 @@
+.demo-statis{margin:0;max-width:none;padding:8px 20px;background:#fff3cd;color:#4d3800;font-size:14px;grid-column:1/-1}
+.demo-statis a{color:inherit;font-weight:600}
+#kabar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;margin:0;padding:12px 18px;border-radius:8px;background:#14213d;color:#fff;max-width:90vw}
+#kabar[hidden]{display:none}
