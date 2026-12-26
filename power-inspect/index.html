@@ -779,7 +779,7 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cb
 .mmore summary{min-height:28px;font-weight:600;cursor:pointer}.pscr .mmore{padding:12px 14px}.mmore .kv{margin-top:10px}.mmore .waForm{border:0;padding:0}.mmore .waForm+.waForm{border-top:1px solid #e3e7eb}.mmore .waForm summary{min-height:44px;display:flex;align-items:center;font-size:15px}.mmore .panel{border:0;box-shadow:none;margin:0}.mmore .panel .ph,.mmore .panel h3{display:none}.mmore .panel .pb{padding:10px 0 0}.pscr .mcard:has(>.prep){border:0;padding:0;background:none}.pscr .mcard>.prep:last-child{margin:0}.pscr .mhd .mlink{background:none;border:0;padding:0 4px;font-size:15px;color:#0a434b}.pscr .mobileTask .btn{display:inline-flex;align-items:center;justify-self:start;width:max-content;grid-column:1/-1;min-height:44px;margin-top:8px}
 .mid{margin:12px 0 0}.mid div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #edf0f2}.mid dt,.mres dt{color:#5b6b78;font-size:14px}.mid dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}.mres dl{margin:8px 0 0}.mres dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #edf0f2}.mres dd{margin:0;font-weight:600;text-align:right}.mres dd.dim{font-weight:400}.mres .mjobTop a{padding:4px 0 4px 12px;color:#127886;font-weight:600}
 .masset{display:flex;flex-direction:column;flex:1 0 auto!important}.masset .waMsg .btn{min-height:44px;display:block}.masset .waMsg small{display:block;margin-top:4px;color:#5b6b78}
-.pscr .mfoot{position:sticky;bottom:0;z-index:3;margin:auto -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-top:1px solid #e3e7eb}.pscr .mfoot :is(.mbtn,.mbtn2){flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;padding:6px 10px}.pscr .mfoot .mbtn{flex:2;color:#fff}.pscr .mact .mbtn2{background:#fff;border:1px solid #b8c4ca;color:#22373e}.mfoot .templateError{flex:1 0 100%;margin:0}
+.pscr .mfoot{position:sticky;bottom:0;z-index:3;margin:auto -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-top:1px solid #e3e7eb}.pscr .mfoot :is(.mbtn,.mbtn2){flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;padding:6px 10px}.pscr .mfoot .mbtn{flex:2;color:#fff}.pscr .mact .mbtn2{background:#fff;border:1px solid #b8c4ca;color:#22373e}.prepBad :is(input,select){border-color:#b3261e!important}.prepPhase{flex-wrap:wrap}.prep [data-prep-error]{flex:1 0 100%;margin:2px 0 8px;font-size:13.5px;font-weight:400}.pscr .prepPhase.prepBad input[type=checkbox]{outline:2px solid #b3261e;outline-offset:1px}
 .mstep{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:0 0 12px;padding:0}.mstep :is(a,span){display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-bottom:3px solid #d9e0e4;color:#5b6b78;font-size:14px;text-decoration:none}.mstep i{font-style:normal;font-size:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#e3e9ec}.mstep .on>*{border-color:#127886;color:#0a434b;font-weight:600}.mstep .on i{background:#127886;color:#fff}
 .mtabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px}.mtabs a{flex:1 0 auto;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 9px;font-size:14.5px;border:1px solid #cbd5da;border-radius:10px;background:#fff;color:#33474f;text-decoration:none;white-space:nowrap}.mtabs a[aria-current]{background:#0a434b;border-color:#0a434b;color:#fff;font-weight:600}
 .pscr .prepSet{border:0;padding:0;margin:0;min-width:0}.mphase{border:1px solid #e3e7eb;border-radius:14px;background:#fff;padding:4px 14px 14px;margin:0 0 10px;min-width:0}.mphase[hidden],.mcheck[hidden]{display:none!important}.mphase legend{float:left;width:100%;font-size:17px;font-weight:600;padding:12px 0 2px}.mnumf{display:block;clear:both;padding-top:12px;font-weight:600;font-size:14.5px}.mnumf span{display:flex;align-items:center;gap:10px;margin-top:6px}.pscr .mnumf input{flex:1;min-width:0;min-height:56px;border:1px solid #9fb0b8;border-radius:10px;padding:8px 14px;font:600 22px Inter,sans-serif;background:#fff}.mnumf em{font-style:normal;color:#43545f;min-width:44px}.mnumf small{display:block;font-weight:400;color:#5b6b78;margin-top:5px}
@@ -3508,7 +3508,7 @@ function mAsset(){
  ${denied||sent?'':`<div class="mcard mmore">${waForms(c)}</div>`}
  ${foot?mFoot(foot):''}</section>`;
 }
-const M_PREP='<p class="templateError" role="alert" data-m-error hidden></p><button type="button" class="mbtn" data-m-prep>Konfirmasi persiapan</button>';
+const M_PREP='<button type="button" class="mbtn" data-m-prep>Konfirmasi persiapan</button>';
 /* Langkah pengisian: siap, ukur, tinjau. Input dan kuncinya sama dengan form web. */
 const mSteps=(id,aid,cur,open)=>`<ol class="mstep">${[['siap','Persiapan'],['ukur','Ukur'],['tinjau','Tinjau']].map(([k,t],i)=>{const inner=`<i>${i+1}</i>${t}`;return `<li${k===cur?' class="on" aria-current="step"':''}>${open||k==='siap'?`<a href="${mTo('isi',id,aid,k)}">${inner}</a>`:`<span>${inner}</span>`}</li>`}).join('')}</ol>`;
 function mEntryPage(){
@@ -3543,9 +3543,9 @@ function mEntryPage(){
    ${mFoot(`${at?`<a class="mbtn2" href="${mTo('isi',id,a.id,'ukur',tabs[at-1])}">Sebelumnya</a>`:''}<a class="mbtn" href="${next?mTo('isi',id,a.id,'ukur',next):mTo('isi',id,a.id,'tinjau')}">${next?'Lanjut '+tabName(next).toLowerCase().replace(/ ([rst])$/,(m,x)=>' '+x.toUpperCase()):'Tinjau hasil'}</a>`)}`;
  }
  const rows=during.map(f=>['Kondisi',f.l,String(pv[f.k]??'').trim()?safe(pv[f.k]):f.opt?'Tidak dicatat':'Belum diisi',f.u||'']).concat(a.latest.points.flatMap(x=>[['first',1],['second',4]].map(([k,n])=>[x.phase,m[n],phases.includes(x)?String(draft[x.phase+k]??'').trim()?safe(draft[x.phase+k]):'Belum diisi':'Tidak diuji',m[n+1]]))).concat(a.code==='OC'?srOcRows({values:draft,prep:[[key,profile]],preps:{}}):[]);
- return `${top}${mResults(rows,x=>tabs.includes(x)?mTo('isi',id,a.id,'ukur',x):'')}
+ return `${top}<p class="mwarn" role="alert" data-sr-error hidden></p>${mResults(rows,x=>tabs.includes(x)?mTo('isi',id,a.id,'ukur',x):'')}
  ${wrap(`<div hidden>${points('')}${a.code==='OC'?ocForm(draft,prepOf(key).v):''}</div><div class="mcard">${text('evidence','Referensi bukti')}${text('note','Catatan inspeksi')}${comparable(false)}</div>`,'<details class="mcard mmore"><summary>Evaluasi dan pembanding</summary><div id="fleetPreview"></div></details>')}
- ${mFoot(`<p class="templateError" role="alert" data-sr-error hidden></p><button type="button" class="mbtn" data-sr-submit="${safe(id)}" data-aid="${safe(a.id)}">${sent?'Ajukan ulang':'Ajukan untuk verifikasi'}</button>`)}`;
+ ${mFoot(`<button type="button" class="mbtn" data-sr-submit="${safe(id)}" data-aid="${safe(a.id)}">${sent?'Ajukan ulang':'Ajukan untuk verifikasi'}</button>`)}`;
 }
 /* Hasil dikelompokkan per titik, tanpa tabel lebar. */
 function mResults(rows,edit=()=>''){
@@ -3610,8 +3610,6 @@ function bindMobile(){
  on('[data-m-prep]',e=>e.onclick=()=>{
    const box=main.querySelector('.pscr [data-prep-key]'),key=box.dataset.prepKey;
    box.querySelector('[data-prep-confirm]').click();
-   const text=main.querySelector('.pscr [data-prep-error]')?.textContent,out=main.querySelector('[data-m-error]');
-   if(out&&!prepOpen(key)){out.textContent=text;out.hidden=!text}
    if(prepOpen(key)&&mScr==='entry')location.hash=mTo(...mParts().slice(1,4).map(decodeSafe),'ukur');
  });
  on('[data-m-save]',e=>e.onclick=()=>{toast('Tersimpan di perangkat.','ok');location.hash=mBase()});
@@ -5875,7 +5873,7 @@ function prepCheck(f,value){
 function prepProblem(profile,v){
  const x=PREP[profile];
  if(!v.sesuai)return {k:'sesuai',text:'Cocokkan identitas di lapangan lebih dahulu.',l:'Identitas'};
- if(x.phases&&!v.fasa?.length)return {k:'fasa',text:'Pilih fasa yang diuji.',l:'Fasa'};
+ if(x.phases&&!v.fasa?.length)return {k:'fasa',text:'Pilih minimal satu fasa: R, S atau T.',l:'Fasa'};
  for(const f of x.before){const text=prepCheck(f,v[f.k]);if(text)return {k:f.k,text,l:f.l}}
  if(x.relay&&v.basis==='Primer')for(const k of ['ct','vt']){const f=x.before.find(y=>y.k===k);if(f&&!String(v[k]??'').trim())return {k,text:f.l+' diperlukan untuk setting basis primer.',l:f.l}}
  if(profile==='oc'&&String(v.isetN??'').trim())for(const k of ['kurvaN','tmsN'])if(!String(v[k]??'').trim())return {k,text:'Lengkapi kurva dan TMS ground.',l:'Setting ground'};
@@ -5939,11 +5937,15 @@ function prepDuringHtml(key,profile,readonly=false,data){
 function bindPrep(){
  main.querySelectorAll('[data-prep-key]').forEach(box=>{
    const key=box.dataset.prepKey,profile=box.dataset.profile,find=k=>k==='kendala'?box.querySelector('[data-prep-obstacle]'):k==='fasa'?box.querySelector('[data-prep-phase]'):box.querySelector(`[data-prep-k="${k}"]`);
-   const error=text=>{const e=box.querySelector('[data-prep-error]');if(e&&text){e.textContent=text;e.hidden=false}else if(text)toast(text,'bad')};
+   const error=text=>{const e=box.querySelector('[data-prep-error]');if(e&&text){e.style.visibility='';e.textContent=text;e.hidden=false}else if(text)toast(text,'bad')};
    const focus=k=>{const el=find(k);if(!el)return;if(k==='kendala')el.closest('details').open=true;el.focus();el.scrollIntoView({block:'center'})};
+   /* Pesan ditempatkan pada kolom yang perlu dilengkapi, bukan di kaki formulir. */
+   const point=k=>{const e=box.querySelector('[data-prep-error]'),el=find(k),host=el?.closest('.prepPhase')||el?.closest('label');if(!e||!host)return;clear();host.classList.add('prepBad');if(k==='sesuai')host.after(e);else host.append(e)};
+   const clear=()=>box.querySelectorAll('.prepBad').forEach(x=>x.classList.remove('prepBad'));
    const done=(problem,message)=>{if(problem)return error(problem);toast(message,'ok');renderAndFocusTemplate(`[data-prep-key="${CSS.escape(key)}"] h3`)};
    const read=()=>({...Object.fromEntries([...box.querySelectorAll('[data-prep-k]')].map(e=>[e.dataset.prepK,e.type==='checkbox'?e.checked:e.value.trim()])),...(PREP[profile].phases?{fasa:[...box.querySelectorAll('[data-prep-phase]:checked')].map(e=>e.value)}:{})});
    box.querySelectorAll('[data-prep-k],[data-prep-phase]').forEach(e=>e.onchange=()=>{
+     if(e.closest('.prepBad')){/* Ruang pesan dipertahankan supaya tombol tidak bergeser saat ditekan. */clear();box.querySelector('[data-prep-error]').style.visibility='hidden'}
      const v=read(),problem=prepSave(key,v),why=box.querySelector('[data-rl-change]');
      if(problem)error(problem);
      if(!why)return;
@@ -5957,7 +5959,7 @@ function bindPrep(){
      const scope=box.closest('[data-prep-scope]')||main,filled=[...new Set([...scope.querySelectorAll('[data-phase]')].filter(e=>e.value?.trim()).map(e=>e.dataset.phase))];
      const problem=prepConfirm(key,profile,read(),filled);
      if(!problem)return done('','Persiapan dikonfirmasi.');
-     error(problem.text);if(problem.k)focus(problem.k);
+     error(problem.text);if(problem.k){point(problem.k);focus(problem.k)}
    });
    on('[data-prep-reopen]',()=>done(prepReopen(key),'Persiapan dapat diubah. Hasil yang sudah ada tetap tersimpan.'));
    on('[data-prep-reviewed]',()=>done(prepReviewed(key),'Evaluasi diperiksa ulang.'));
@@ -6167,7 +6169,7 @@ function bindSubmit(){
    if(!problem&&mWorkId()){mSyncSt=session.sync='idle';persist();toast('Hasil diajukan untuk verifikasi.','ok');render();return main.querySelector('.pscr')?.scrollTo(0,0)}
    if(!problem){toast('Sesi diajukan untuk verifikasi.','ok');return navigateTemplate('#/verifikasi/'+encodeURIComponent(id),'main h1')}
    const box=main.querySelector('[data-sr-error]');
-   if(box){box.textContent=problem;box.hidden=false}else toast(problem,'bad');
+   if(box){box.textContent=problem;box.hidden=false;if(mWorkId())main.querySelector('.pscr').scrollTo(0,0)}else toast(problem,'bad');
  });
  const x=routeState().path.startsWith('#/verifikasi/')?srOf(decodeSafe(routeState().path.split('/')[2])):null;
  if(!x)return;
