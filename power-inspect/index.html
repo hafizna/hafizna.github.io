@@ -780,7 +780,7 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cb
 .mid{margin:12px 0 0}.mid div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #edf0f2}.mid dt,.mres dt{color:#5b6b78;font-size:14px}.mid dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}.mres dl{margin:8px 0 0}.mres dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #edf0f2}.mres dd{margin:0;font-weight:600;text-align:right}.mres dd.dim{font-weight:400}.mres .mjobTop a{padding:4px 0 4px 12px;color:#127886;font-weight:600}
 .masset{display:flex;flex-direction:column;flex:1 0 auto!important}.masset .waMsg .btn{min-height:44px;display:block}.masset .waMsg small{display:block;margin-top:4px;color:#5b6b78}
 .pscr .mfoot{position:sticky;bottom:0;z-index:3;margin:auto -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-top:1px solid #e3e7eb}.pscr .mfoot :is(.mbtn,.mbtn2){flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;padding:6px 10px}.pscr .mfoot .mbtn{flex:2;color:#fff}.pscr .mact .mbtn2{background:#fff;border:1px solid #b8c4ca;color:#22373e}.prepBad :is(input,select){border-color:#b3261e!important}.prepPhase{flex-wrap:wrap}.prep [data-prep-error]{flex:1 0 100%;margin:2px 0 8px;font-size:13.5px;font-weight:400}.pscr .prepPhase.prepBad input[type=checkbox]{outline:2px solid #b3261e;outline-offset:1px}
-.mstep{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:0 0 12px;padding:0}.mstep :is(a,span){display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-bottom:3px solid #d9e0e4;color:#5b6b78;font-size:14px;text-decoration:none}.mstep i{font-style:normal;font-size:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#e3e9ec}.mstep .on>*{border-color:#127886;color:#0a434b;font-weight:600}.mstep .on i{background:#127886;color:#fff}
+.mstep{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:0 0 12px;padding:0}.mstep button{width:100%;background:none;border-width:0;font-family:inherit;padding:0}.mstateRow{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.mstateRow .mlink{background:none;border:0;padding:0 4px;font-size:14px}.mphase h2{font-size:17px;margin:12px 0 2px}.mstep :is(a,span,button){display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-bottom:3px solid #d9e0e4;color:#5b6b78;font-size:14px;text-decoration:none}.mstep i{font-style:normal;font-size:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#e3e9ec}.mstep .on>*{border-color:#127886;color:#0a434b;font-weight:600}.mstep .on i{background:#127886;color:#fff}
 .mtabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px}.mtabs a{flex:1 0 auto;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 9px;font-size:14.5px;border:1px solid #cbd5da;border-radius:10px;background:#fff;color:#33474f;text-decoration:none;white-space:nowrap}.mtabs a[aria-current]{background:#0a434b;border-color:#0a434b;color:#fff;font-weight:600}
 .pscr .prepSet{border:0;padding:0;margin:0;min-width:0}.mphase{border:1px solid #e3e7eb;border-radius:14px;background:#fff;padding:4px 14px 14px;margin:0 0 10px;min-width:0}.mphase[hidden],.mcheck[hidden]{display:none!important}.mphase legend{float:left;width:100%;font-size:17px;font-weight:600;padding:12px 0 2px}.mnumf{display:block;clear:both;padding-top:12px;font-weight:600;font-size:14.5px}.mnumf span{display:flex;align-items:center;gap:10px;margin-top:6px}.pscr .mnumf input{flex:1;min-width:0;min-height:56px;border:1px solid #9fb0b8;border-radius:10px;padding:8px 14px;font:600 22px Inter,sans-serif;background:#fff}.mnumf em{font-style:normal;color:#43545f;min-width:44px}.mnumf small{display:block;font-weight:400;color:#5b6b78;margin-top:5px}
 .mtext{display:block;font-weight:600;font-size:14px;margin:0 0 12px}.pscr .mtext :is(input,select){display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid #9fb0b8;border-radius:10px;padding:8px 12px;font:16px Inter,sans-serif;background:#fff}.mcheck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;min-height:44px}.mcheck input{width:22px;height:22px;flex:none}.mstate{font-size:13px;color:#5b6b78;margin:0 2px 10px;min-height:18px}
@@ -969,6 +969,7 @@ let role=JAB[jab].role;
 function setJab(k){
  if(!Object.hasOwn(JAB,k))return;
  jab=k;role=JAB[k].role;localStorage.setItem('pi-jab',k);localStorage.setItem('pi-role',role);
+ if(!localStorage.getItem('pi-unit'))userUnit=startUnit();
  if(['eng','eam'].includes(role))setPersp(role);
 }
 if(localStorage.getItem('pi-notes')==='1')document.body.classList.add('notes');
@@ -983,7 +984,9 @@ const navItems=()=>NAV.filter(([h])=>!ROLES[role][1]||ROLES[role][1].includes(h)
 const navGrouped=()=>{const v=navItems();return NAV_GROUPS.map(([g,hs])=>[g,v.filter(([h])=>hs.includes(h))]).filter(([,l])=>l.length)};
 let persp=localStorage.getItem('pi-persp')||(role==='eam'?'eam':'eng');
 const setPersp=v=>{persp=v==='eam'?'eam':'eng';localStorage.setItem('pi-persp',persp)};
-let userUnit=localStorage.getItem('pi-unit')||'ULTG CAKRAWALA';
+/* Petugas mulai di unit yang WO contohnya punya aset dan formulir. Unit yang dipilih sendiri tetap dipakai. */
+const startUnit=()=>localStorage.getItem('pi-unit')||(role==='lap'?'ULTG DEMO 1':'ULTG CAKRAWALA');
+let userUnit=startUnit();
 const GUARD_NOTE='Guard lokal = simulasi matriks akses; otorisasi server adalah kontrak terpisah.';
 const DECIDER_ROLES=['eng','all'],SUBMIT_ROLES=['lap','all'];
 /* Asumsi demo: unit sesi dan penugasan fixture; bukan data penempatan resmi. */
@@ -1030,7 +1033,7 @@ function resolveRoute(parts){
  if(parts[0]==='dashboard'&&(parts.length!==2||!['eng','eam'].includes(parts[1])))return guardPage('route','Halaman tidak ditemukan','Pilih perspektif Engineering atau EAM.',[home]);
  if(['mobile','m'].includes(parts[0])&&parts[1]==='work'){
    const id=decodeSafe(parts[2]);
-   if(parts.length!==3||!id||!MWO.some(w=>w.blk===id))return guardPage('wo','Pekerjaan (WO) tidak ditemukan',`Periksa alamat work block <b>${safe(id||'belum dipilih')}</b>. Buka pekerjaan dari daftar mobile.`,[['Daftar pekerjaan mobile','#/m','smartphone-line'],home]);
+   if(parts.length<3||parts.length>5||parts[3]!=null&&!['siap','ukur','tinjau'].includes(parts[3])||!id||!MWO.some(w=>w.blk===id))return guardPage('wo','Pekerjaan (WO) tidak ditemukan',`Periksa alamat work block <b>${safe(id||'belum dipilih')}</b>. Buka pekerjaan dari daftar mobile.`,[['Daftar pekerjaan mobile','#/m','smartphone-line'],home]);
  }
  if(['mobile','m'].includes(parts[0])&&parts.length>1&&parts[1]!=='work'&&!(['wo','aset','isi'].includes(parts[1])?parts.length===({wo:3,aset:4}[parts[1]]||Math.min(6,Math.max(4,parts.length))):parts.length===2&&['form','ats','temuan','sinkron','akun'].includes(parts[1]))){
    return guardPage('route','Halaman mobile tidak ditemukan','Buka pekerjaan atau formulir dari daftar mobile.',[['Daftar pekerjaan mobile','#/m','smartphone-line'],home]);
@@ -3353,17 +3356,37 @@ function mTaskContext(work,subtitle,status){
  ${schedule?`<a class="btn s" href="${safe(workHistoryHref(schedule))}">Riwayat teknis</a>`:''}
  </section>`;
 }
-function mBlock(){const b=BLOCKS[mBlk],w=MWO.find(x=>x.blk===mBlk)||{};const CI=b.cols.map((c,i)=>i).filter(i=>i!==b.historyColumn);const cells=b.rows.length*CI.length;const done=Object.keys(mBV).filter(k=>k.startsWith(mBlk+'|')&&mBV[k]!=='').length+Object.keys(mBNT).filter(k=>k.startsWith(mBlk+'|')).length;
- const st=(r,c)=>{const k=`${mBlk}|${r}|${c}`,v=mBV[k];if(mBNT[k])return mBadge('na','Tidak diuji');if(v==null||v==='')return mBadge('na','Belum diisi');if(cellType(b,0,c)==='text')return mBadge('na','Tercatat');const x=+String(v).replace(',','.');if(!Number.isFinite(x)||(['pmsrk','lalcm'].includes(mBlk)&&x<0))return mBadge('bad','Tidak valid');
-  if(mBlk==='pmsrk'&&c===0)return x<100?mBadge('ok','< 100 µΩ'):mBadge('warn','≥ 100 µΩ · cek rasio');if(mBlk==='lalcm'&&c===0)return x<=150?mBadge('ok',fx(x/150*100,0)+'% batas'):mBadge('bad','> batas');return mBadge('na','Not Assessed');};
- const profile=PREP_BLOCK[mBlk],key='blok:'+mBlk,open=!profile||prepOpen(key);
- return `<div class="mhd"><button class="mlink" data-ms="wo"><i class="ri-arrow-left-line"></i> Pekerjaan</button><b>Entri hasil</b></div>
- ${mTaskContext(w,b.name,mBadge('warn','Draf lokal'))}
- <div class="mcard"><div class="mbar"><i style="width:${done/cells*100}%"></i></div><div class="msub">${done}/${cells} sel terisi atau ditandai tidak diuji</div></div>
- ${profile?`<div class="mcard">${prepHtml(key,profile,w.aset)}${prepDuringHtml(key,profile)}</div>`:''}<fieldset class="prepSet" ${open?'':'disabled'}><div class="mcard"><div class="msub" style="margin:0 0 4px">Kondisi uji</div>${b.cond.map(c=>`<input class="in" style="width:100%;text-align:left;margin:2px 0" data-condition="${mBlk}|${c}" value="${safe(blockMeta[mBlk+'|'+c])}" placeholder="${c}">`).join('')}</div>
- ${b.rows.map(r=>`<div class="mcard"><b>${r}</b>${CI.map(ci=>{const c=b.cols[ci];const k=`${mBlk}|${r}|${ci}`,unit=cellType(b,0,ci);return `<div class="shot"><label>${c}<small>${unit==='text'?'':unit}</small></label><input class="in" data-mbv="${k}" value="${safe(mBV[k])}" inputmode="${unit==='text'?'text':'decimal'}" placeholder="${unit==='text'?'Keterangan':unit}"><button class="mlink" data-mbnt="${k}">${mBNT[k]?'Batal':'Tidak diuji'}</button></div><div style="margin:-2px 0 6px">${st(r,ci)}</div>`}).join('')}</div>`).join('')}
- </fieldset><div class="mcard msub" style="background:#eef4ff">Nilai kosong tetap kosong, bukan nol. Pilih "Tidak diuji" untuk titik yang dilewati.</div>
- ${mFoot(open?'<button type="button" class="mbtn" data-m-save>Simpan</button>':mobileBlockReason()||prepOf(key).obstacle?'<button type="button" class="mbtn" data-ms="wo">Kembali ke pekerjaan</button>':M_PREP)}`;}
+const mBlkCols=b=>b.cols.map((c,i)=>i).filter(i=>i!==b.historyColumn);
+function mBlkState(k){
+ const [blk,,col]=k.split('|'),c=+col,b=BLOCKS[blk],v=mBV[k];
+ if(mBNT[k])return mBadge('na','Tidak diuji');
+ if(v==null||v==='')return mBadge('na','Belum diisi');
+ if(cellType(b,0,c)==='text')return mBadge('na','Tercatat');
+ const x=+String(v).replace(',','.');
+ if(!Number.isFinite(x)||(['pmsrk','lalcm'].includes(blk)&&x<0))return mBadge('bad','Tidak valid');
+ if(blk==='pmsrk'&&c===0)return x<100?mBadge('ok','< 100 µΩ'):mBadge('warn','≥ 100 µΩ · cek rasio');
+ if(blk==='lalcm'&&c===0)return x<=150?mBadge('ok',fx(x/150*100,0)+'% batas'):mBadge('bad','> batas');
+ return mBadge('na','Not Assessed');
+}
+/* Blok uji PMS, LA dan DEF: persiapan, ukur per titik, tinjau. */
+function mBlock(){
+ const b=BLOCKS[mBlk],w=MWO.find(x=>x.blk===mBlk),CI=mBlkCols(b),profile=PREP_BLOCK[mBlk],key='blok:'+mBlk,open=!profile||prepOpen(key),p=mParts();
+ const started=profile||b.cond.some(c=>blockMeta[mBlk+'|'+c])||mDone(mBlk)[0],step=!open?'siap':p[3]||(started?'ukur':'siap'),to=(...x)=>mTo('work',mBlk,...x);
+ const tabs=[...(profile?['Kondisi']:[]),...b.rows],want=decodeSafe(p[4]),cur=tabs.includes(want)?want:tabs[0],at=tabs.indexOf(cur),[done,all]=mDone(mBlk),kunci=(r,c)=>`${mBlk}|${r}|${c}`;
+ const cond=`<div class="mcard">${b.cond.map(c=>`<label class="mtext">${c}<input data-condition="${mBlk}|${c}" value="${safe(blockMeta[mBlk+'|'+c])}"></label>`).join('')}</div>`;
+ const top=`${mHead(safe(w.aset),mBase(),`${safe(w.wo)} · ${safe(w.gi)}`)}${mStepBar(step,open,k=>to(k))}`;
+ if(step==='siap')return `${top}${mTaskContext(w,b.name,mBadge('warn','Draf lokal'))}${profile?`<div class="mcard">${prepHtml(key,profile,w.aset)}</div>`:cond}
+  ${mFoot(open?`<a class="mbtn" href="${to('ukur')}">Lanjut mengukur</a>`:mobileBlockReason()||prepOf(key).obstacle?'<button type="button" class="mbtn" data-ms="wo">Kembali ke pekerjaan</button>':M_PREP)}`;
+ if(step==='ukur'){
+  const next=tabs[at+1],full=t=>t==='Kondisi'?b.cond.every(c=>blockMeta[mBlk+'|'+c]):CI.every(c=>mBNT[kunci(t,c)]||(mBV[kunci(t,c)]??'')!=='');
+  return `${top}${mTabs(tabs.map(t=>[t,safe(t),to('ukur',t),full(t)]),cur)}${cur==='Kondisi'?cond+prepDuringHtml(key,profile):`<div class="mphase"><h2>${safe(cur)}</h2>${CI.map(c=>{const k=kunci(cur,c),unit=cellType(b,0,c),text=unit==='text';return `<div class="mnumf"><label for="mb-${c}">${safe(b.cols[c])}</label><span><input id="mb-${c}" data-mbv="${k}" value="${safe(mBV[k])}" autocomplete="off" inputmode="${text?'text':'decimal'}">${text?'':`<em>${safe(unit)}</em>`}</span><div class="mstateRow"><span data-mb-state="${k}">${mBlkState(k)}</span><button type="button" class="mlink" data-mbnt="${k}">${mBNT[k]?'Batalkan tidak diuji':'Tidak diuji'}</button></div></div>`}).join('')}</div>`}
+  <p class="mnote" data-mb-done>${done} dari ${all} titik terisi. Nilai kosong tetap kosong, bukan nol.</p>
+  ${mFoot(`${at?`<a class="mbtn2" href="${to('ukur',tabs[at-1])}">Sebelumnya</a>`:''}<a class="mbtn" href="${next?to('ukur',next):to('tinjau')}">${next?'Lanjut '+safe(next):'Tinjau hasil'}</a>`)}`;
+ }
+ const rows=[...b.cond.map(c=>['Kondisi',c,safe(blockMeta[mBlk+'|'+c])||'Belum diisi','']),...b.rows.flatMap(r=>CI.map(c=>{const k=kunci(r,c),v=mBV[k],unit=cellType(b,0,c);return [r,b.cols[c],mBNT[k]?'Tidak diuji':(v??'')===''?'Belum diisi':`${safe(v)}${unit==='text'?'':' '+safe(unit)}${/Not Assessed|Tercatat/.test(mBlkState(k))?'':' '+mBlkState(k)}`,'']}))];
+ return `${top}<div class="mcard">${mBar(done,all,`${done} dari ${all} titik terisi`)}</div>${mResults(rows,g=>g==='Kondisi'&&!profile?to('siap'):to('ukur',g))}
+ ${mFoot('<button type="button" class="mbtn" data-m-save>Simpan</button>')}`;
+}
 const MFLD=[
  {id:'f1',g:'Relay Checks & Pickup',lbl:'Fungsi trip & alarm',t:'radio',opt:['Sesuai','Tidak sesuai'],prev:'Sesuai'},
  {id:'f2',g:'Relay Checks & Pickup',lbl:'Kurva terpasang',t:'sel',opt:['SI (IEC)','VI (IEC)','EI (IEC)','DT'],prev:'SI (IEC)',ref:'SI (IEC)',refsrc:'Setting terpasang v3'},
@@ -3388,21 +3411,22 @@ function mField(f){const v=mV[f.id],[c,t]=mEval(f),nt=mNT[f.id];
   <div class="msub">${mPrev?`Pengujian sebelumnya (12 Des 2024): <b>${f.prev}${f.u&&f.t==='num'?' '+f.u:''}</b> · `:''}${f.refsrc?'Acuan: '+f.refsrc:f.t==='num'?'Acuan: belum ada → Not Assessed':''}</div>
   <button class="mlink" data-mnt="${f.id}">${nt?'Batalkan "tidak diuji"':'Tandai tidak diuji'}</button></div>`;}
 let mobileLoop='R';
+const mOcrBar=cur=>`<ol class="mstep">${[['form','Periksa'],['timing','Waktu'],['sum','Tinjau']].map(([k,t],i)=>`<li${k===cur?' class="on" aria-current="step"':''}><button type="button" data-ms="${k}"><i>${i+1}</i>${t}</button></li>`).join('')}</ol>`;
 function mTiming(){
+ const loops=[...phaseLoops,...groundLoops],next=loops[loops.indexOf(mobileLoop)+1],before=loops[loops.indexOf(mobileLoop)-1];
  const p=mobileLoop,ref=loopSetting(p);
- return `<div class="mhd"><button class="mlink" data-ms="form">Kembali</button><b>Operating Time (s)</b></div>
- ${mTaskContext(MWO[0],'INS-DEMO-0142 · Operating Time dan High Set',badge())}
+ return `${mHead('OCR/GFR HV',mBase(),'WO-PI-DEMO-0142')}${mOcrBar('timing')}
  <div class="mcard"><div class="msub">Phase · OCR</div>
  ${[phaseLoops,groundLoops].map((group,i)=>`${i?'<div class="msub">Ground · GFR</div>':''}<div class="mseg">${group.map(k=>`<button data-mobile-loop="${k}" aria-pressed="${k===p}" class="${p===k?'on':''}">${k}</button>`).join('')}</div>`).join('')}
  <p>${p} · Iset ${ref.Is} A · TMS ${ref.TMS}</p>
  ${MULT.map((m,i)=>`<div class="shot"><label for="shot${i}">${m}× Iset<small>${fx(m*ref.Is,2)} A</small></label>
  <input id="shot${i}" class="in" data-in="${p}${i}" aria-label="${p} ${m}×Iset (s)" value="${TIMING[p][i]??''}" inputmode="decimal" placeholder="s"><button class="mlink" data-skip="${p}${i}">${TIMING[p][i]==null?'Alasan':'Skip test'}</button></div>${TIMING[p][i]==null?`<small>${safe(reasonFor({p,i}))||'Kosong'}</small>`:''}`).join('')}
  <p class="msub">Operating time (s) · Tolerance band ±${tol}%</p><div id="live" aria-live="polite"></div></div>
- <div class="mcard"><b>High Set · Phase (s)</b>${phaseLoops.map(k=>`<label class="shot">${k}<input class="in" data-high="${k}" aria-label="High Set ${k}" inputmode="decimal" value="${HIGHSET[k]??''}"><span data-delta="${k}">${HIGHSET[k]==null?'—':fx(HIGHSET[k]-SETTING.high.t)}</span></label>`).join('')}<small>Δt (s) terhadap setting ${SETTING.high.t} s · Not Assessed</small></div>
- <div class="mfoot formFoot"><button class="mbtn" data-ms="sum">Tinjau hasil</button></div>`;
+ ${phaseLoops.includes(p)?`<div class="mcard"><b>High set fasa ${p} (s)</b>${[p].map(k=>`<label class="shot">${k}<input class="in" data-high="${k}" aria-label="High Set ${k}" inputmode="decimal" value="${HIGHSET[k]??''}"><span data-delta="${k}">${HIGHSET[k]==null?'—':fx(HIGHSET[k]-SETTING.high.t)}</span></label>`).join('')}<small>Δt (s) terhadap setting ${SETTING.high.t} s · Not Assessed</small></div>`:''}
+ <div class="mfoot mact formFoot">${before?`<button class="mbtn2" data-mobile-loop="${before}">Sebelumnya</button>`:''}${next?`<button class="mbtn" data-mobile-loop="${next}">Lanjut ${next}</button>`:'<button class="mbtn" data-ms="sum">Tinjau hasil</button>'}</div>`;
 }
 function mForm(){const done=MFLD.filter(f=>(mV[f.id]!=null&&mV[f.id]!=='')||mNT[f.id]).length;const gs=[...new Set(MFLD.map(f=>f.g))];
- return `<div class="mhd"><button class="mlink" data-ms="wo"><i class="ri-arrow-left-line"></i> Pekerjaan</button><b>Entri hasil</b><button class="mlink" data-ms="sum">Ringkasan</button></div>
+ return `${mHead('OCR/GFR HV',mBase(),'WO-PI-DEMO-0142')}${mOcrBar('form')}
  ${mTaskContext(MWO[0],'INS-DEMO-0142 · Uji individu OCR',badge())}
  <div class="mcard">
  <div class="mkv" style="background:none;padding:8px 0 0">${[['Bay','Bay Trafo 1'],['Techidentno','DEMO-0001-OCR'],['Merk / Tipe',ASSETS[0].merk+' · '+ASSETS[0].tipe],['Phasa','R-S-T'],['Formulir','Form IL3 - Uji individu OCR - 2 Tahunan']].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}</div>
@@ -3410,12 +3434,11 @@ function mForm(){const done=MFLD.filter(f=>(mV[f.id]!=null&&mV[f.id]!=='')||mNT[
   <details class="msub"><summary>Riwayat kondisi (AHI terakhir 2 – Good) — info saja</summary>Parameter yang dulu di luar kriteria: tidak ada. AHI dihitung di server dari data sesi ini, bukan di HP.</details>
   <label class="msub"><input type="checkbox" data-mprev ${mPrev?'checked':''}> Tampilkan nilai pengujian sebelumnya (tidak diisikan otomatis)</label>
   ${locked()||session.missing?'<a class="btn" href="#/laporan/ats">Lihat laporan aset</a>':`<button class="reportAsset" data-ms="ats"><i class="ri-error-warning-line"></i><span>Laporkan aset tidak sesuai<small>Identitas berbeda, lokasi keliru, atau aset tidak ada</small></span><i class="ri-arrow-right-s-line"></i></button>`}</div>
- <button class="mbtn" data-ms="timing">Operating Time & High Set · ${coverage().filled}/${coverage().total} titik →</button>
  ${gs.map((g,gi)=>`<div class="mgrp"><span class="mnum">${gi+1}</span>${g}</div>${MFLD.filter(f=>f.g===g).map(mField).join('')}
   <div class="mphoto">📷 Foto uraian · ${g==='Relay Checks & Pickup'?'1 terlampir (sintetis)':'belum ada'}</div>`).join('')}
- <div class="mfoot formFoot"><button class="mbtn2" data-ms="wo">Kembali</button><button data-ms="sum" class="mbtn" style="margin:0">Simpan & tinjau</button></div>`;}
+ <div class="mfoot formFoot"><button data-ms="timing" class="mbtn">Lanjut waktu kerja</button></div>`;}
 function mSum(){const R=MFLD.map(f=>[f,...mEval(f)]);const kosong=R.filter(r=>r[2]==='Belum diisi'),bad=R.filter(r=>r[1]==='bad'),na=R.filter(r=>r[2]==='Not Assessed');
- return `<div class="mhd"><button class="mlink" data-ms="form">Kembali</button><b>Ringkasan sesi</b></div>
+ return `${mHead('OCR/GFR HV',mBase(),'WO-PI-DEMO-0142')}${mOcrBar('sum')}
  ${mTaskContext(MWO[0],'INS-DEMO-0142 · Uji individu OCR',badge())}
  <div class="mcard"><b>Operating Time</b><p>${coverage().filled}/${coverage().total} titik · ${coverage().skipped} tidak diuji</p>${ocrEvidence()}<button class="mbtn" data-ms="timing">Lihat pengukuran</button></div>
  <div class="mcard"><b>Kelengkapan parameter</b><div class="msub">${MFLD.length-kosong.length}/${MFLD.length} item · ${MFLD.filter(f=>mNT[f.id]).length} ditandai tidak diuji</div>
@@ -3510,7 +3533,8 @@ function mAsset(){
 }
 const M_PREP='<button type="button" class="mbtn" data-m-prep>Konfirmasi persiapan</button>';
 /* Langkah pengisian: siap, ukur, tinjau. Input dan kuncinya sama dengan form web. */
-const mSteps=(id,aid,cur,open)=>`<ol class="mstep">${[['siap','Persiapan'],['ukur','Ukur'],['tinjau','Tinjau']].map(([k,t],i)=>{const inner=`<i>${i+1}</i>${t}`;return `<li${k===cur?' class="on" aria-current="step"':''}>${open||k==='siap'?`<a href="${mTo('isi',id,aid,k)}">${inner}</a>`:`<span>${inner}</span>`}</li>`}).join('')}</ol>`;
+const mStepBar=(cur,open,href)=>`<ol class="mstep">${[['siap','Persiapan'],['ukur','Ukur'],['tinjau','Tinjau']].map(([k,t],i)=>{const inner=`<i>${i+1}</i>${t}`;return `<li${k===cur?' class="on" aria-current="step"':''}>${open||k==='siap'?`<a href="${href(k)}">${inner}</a>`:`<span>${inner}</span>`}</li>`}).join('')}</ol>`;
+const mTabs=(list,cur)=>`<nav class="mtabs" aria-label="Titik ukur">${list.map(([k,label,href,full])=>`<a href="${safe(href)}"${k===cur?' aria-current="true"':''}>${label}${full?' <i class="ri-check-line" aria-label="terisi"></i>':''}</a>`).join('')}</nav>`;
 function mEntryPage(){
  const p=mParts(),id=mWorkId(),w=waWork(id),a=demoFleet.find(y=>y.id===decodeSafe(p[3])&&w?.assets.some(z=>z.id===y.id));
  if(!a)return mMissing('Formulir tidak ditemukan','Buka formulir dari aset pada WO.');
@@ -3521,7 +3545,7 @@ function mEntryPage(){
    ${mFoot(next?`<a class="mbtn2" href="${mTo('wo',id)}">Ke WO</a><a class="mbtn" href="${mTo('aset',id,next.id)}">Aset berikutnya</a>`:`<a class="mbtn" href="${mTo('wo',id)}">Kembali ke WO</a>`)}`;
  }
  const m=a.method,draft=fleetDraft(a.id+'@'+id),profile=PREP_FLEET[a.code],key='aset:'+a.id+'@'+id,stop=waDenied(w)||crewAid(a.id)||waStop(waCheck(id,a.id)),open=!stop&&(!profile||prepOpen(key));
- const step=open&&['ukur','tinjau'].includes(p[4])?p[4]:'siap',top=head+mSteps(id,a.id,step,open)+mGuard(stop)+(sent?`<div class="mcard waMsg" data-sr-returned><b>Dikembalikan verifikator</b>${srMarks(sent)}</div>`:'');
+ const step=open&&['ukur','tinjau'].includes(p[4])?p[4]:'siap',top=head+mStepBar(step,open,k=>mTo('isi',id,a.id,k))+mGuard(stop)+(sent?`<div class="mcard waMsg" data-sr-returned><b>Dikembalikan verifikator</b>${srMarks(sent)}</div>`:'');
  const text=(name,label)=>`<label class="mtext">${label}<input name="${name}" maxlength="200" value="${safe(draft[name])}"></label>`;
  const phases=a.latest.points.filter(x=>!profile||prepPhase(key,profile,x.phase)),during=profile?PREP[profile].during:[],pv=prepOf(key).v,tabs=[...(during.length?['Kondisi']:[]),...phases.map(x=>x.phase),...(a.code==='OC'?['Waktu']:[])],cur=tabs.includes(decodeSafe(p[5]))?decodeSafe(p[5]):tabs[0],at=tabs.indexOf(cur);
  const full=x=>x==='Kondisi'?!prepDuring(key,profile):x==='Waktu'?Object.keys(draft).some(k=>k.startsWith('oc_')&&!/^oc_(m|r|hr)/.test(k)&&draft[k]):draft[x+'first']&&draft[x+'second'];
@@ -3538,7 +3562,7 @@ function mEntryPage(){
  }
  if(step==='ukur'){
    const next=tabs[at+1];
-   return `${top}<nav class="mtabs" data-m-tabs aria-label="Titik ukur">${tabs.map(t=>`<a href="${mTo('isi',id,a.id,'ukur',t)}"${t===cur?' aria-current="true"':''}>${tabName(t)}${full(t)?' <i class="ri-check-line" aria-label="terisi"></i>':''}</a>`).join('')}</nav>
+   return `${top}${mTabs(tabs.map(t=>[t,tabName(t),mTo('isi',id,a.id,'ukur',t),full(t)]),cur)}
    ${wrap(`${points(cur)}${a.code==='OC'?`<div${cur==='Waktu'?'':' hidden'}>${ocForm(draft,prepOf(key).v)}</div>`:''}${comparable(true)}`,hiddenPreview)}${cur==='Kondisi'?prepDuringHtml(key,profile):''}
    ${mFoot(`${at?`<a class="mbtn2" href="${mTo('isi',id,a.id,'ukur',tabs[at-1])}">Sebelumnya</a>`:''}<a class="mbtn" href="${next?mTo('isi',id,a.id,'ukur',next):mTo('isi',id,a.id,'tinjau')}">${next?'Lanjut '+tabName(next).toLowerCase().replace(/ ([rst])$/,(m,x)=>' '+x.toUpperCase()):'Tinjau hasil'}</a>`)}`;
  }
@@ -3583,7 +3607,7 @@ function mAccount(){
  return `${mHead('Akun demo',mBase())}<div class="mcard"><label class="mtext">Peran<select data-m-jab>${Object.entries(JAB_LVL).map(([lv,name])=>`<optgroup label="${name}">${Object.entries(JAB).filter(([,x])=>x.lvl===lv).map(([k,x])=>`<option value="${k}" ${k===jab?'selected':''}>${x.l}</option>`).join('')}</optgroup>`).join('')}</select></label><label class="mtext">Unit<select data-m-unit>${simUnits().map(u=>`<option ${u===userUnit?'selected':''}>${u}</option>`).join('')}</select></label></div>
  <p class="mnote">Aplikasi ini untuk petugas lapangan. Peran lain memakai tampilan web.</p><a class="btn" href="#/" data-m-web>Buka tampilan web</a>`;
 }
-const mobileTaskPath=()=>mScr==='blk'?'/work/'+encodeURIComponent(mBlk):
+const mobileTaskPath=()=>
   ['ats','saved'].includes(mScr)?'/ats':['form','timing','sum'].includes(mScr)?'/form':mScr==='wo'?'':routeState().path.slice(mBase().length);
 const mScreen=()=>({blk:mBlock,wo:mWO,form:mForm,timing:mTiming,saved:mSaved,ats:mATS,job:mWork,asset:mAsset,entry:mEntryPage,finds:mFinds,sync:mSync,akun:mAccount}[mScr]||mSum)();
 function mFrame(){
@@ -3610,7 +3634,7 @@ function bindMobile(){
  on('[data-m-prep]',e=>e.onclick=()=>{
    const box=main.querySelector('.pscr [data-prep-key]'),key=box.dataset.prepKey;
    box.querySelector('[data-prep-confirm]').click();
-   if(prepOpen(key)&&mScr==='entry')location.hash=mTo(...mParts().slice(1,4).map(decodeSafe),'ukur');
+   if(prepOpen(key))location.hash=mTo(...mParts().slice(1,mScr==='blk'?3:4).map(decodeSafe),'ukur');
  });
  on('[data-m-save]',e=>e.onclick=()=>{toast('Tersimpan di perangkat.','ok');location.hash=mBase()});
 }
@@ -5845,7 +5869,7 @@ const PH_READ=[{k:'sumber',l:'Sumber pembacaan setting',t:'sel',o:['Dibaca langs
 const PH_NUM=(k,l,u)=>({k,l,u,t:'num'});
 const PH_AIR=[{...PH_NUM('udara','Suhu udara','°C'),opt:true,sign:true},{...PH_NUM('rh','Kelembapan','%'),opt:true,max:100}];
 const PREP={
- bushing:{name:'Tan δ bushing trafo',phases:true,before:[{k:'objek',l:'Nomor seri atau posisi bushing',t:'text'},PH_MODE,PH_NUM('uji','Tegangan uji','kV'),PH_REF,...['R','S','T'].map(p=>({...PH_NUM('c1'+p,'C1 nameplate fasa '+p,'pF'),opt:true})),PH_TOOL],during:[{...PH_NUM('suhu','Suhu bushing','°C'),sign:true},...PH_AIR]},
+ bushing:{name:'Tan δ bushing trafo',phases:true,before:[{k:'objek',l:'Nomor seri atau posisi bushing',t:'text'},PH_MODE,PH_NUM('uji','Tegangan uji','kV'),PH_REF,...['R','S','T'].map(p=>({...PH_NUM('c1'+p,'C1 nameplate fasa '+p,'pF'),opt:true,phase:p})),PH_TOOL],during:[{...PH_NUM('suhu','Suhu bushing','°C'),sign:true},...PH_AIR]},
  pmt:{name:'Tahanan kontak dan opening time PMT',phases:true,before:[PH_NUM('arus','Arus uji','A'),PH_NUM('coil','Tegangan coil','V'),PH_REF,PH_TOOL],during:PH_AIR},
  ct:{name:'Tan δ CT',phases:true,before:[PH_MODE,PH_NUM('uji','Tegangan uji','kV'),PH_REF,PH_TOOL],during:[{...PH_NUM('suhu','Suhu CT','°C'),sign:true},...PH_AIR]},
  dif:{name:'Relai diferensial',relay:true,before:[...PH_READ,PH_NUM('pickup','Setting minimum pickup','A'),PH_NUM('slope','Setting slope 1','%'),PH_TOOL],during:[]},
@@ -5904,16 +5928,18 @@ const prepObstacle=(key,text)=>prepSet(key,p=>{if(!text?.trim())return 'Isi urai
 const prepResume=(key,reason)=>prepSet(key,p=>{if(!p.obstacle)return 'Tidak ada kendala aktif.';if(!reason?.trim())return 'Isi alasan.';p.obstacle=null;p.log.push(auditEntry('Kendala selesai',reason.trim()))});
 const prepTime=at=>new Date(at).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const prepValue=(f,v)=>{const text=String(v??'').trim();return !text?'<span class="dim">Belum dicatat</span>':f.t==='time'?prepTime(text):safe(text)+(f.u?' '+f.u:'')};
-function prepField(f,v,off){
+/* Nilai per fasa hanya diminta untuk fasa yang diuji dengan referensi nameplate; nilai yang sudah ada tetap terlihat. */
+const prepShown=(f,v)=>!f.phase||(v.fasa||[]).includes(f.phase)&&v.ref==='Nameplate'||!!String(v[f.k]??'').trim();
+function prepField(f,v,off,all){
  const attr=`data-prep-k="${f.k}" ${off}`,value=safe(v??'');
- return `<label>${f.l}${f.u?` (${f.u})`:''}${f.opt?' <small>opsional</small>':''}${f.t==='sel'?`<select ${attr}>${selectOptions([['','Pilih'],...simpleOptions(f.o)],v||'')}</select>`:`<input ${attr} ${f.t==='time'?'type="datetime-local"':`${f.t==='num'?'inputmode="decimal"':''} maxlength="${f.t==='num'?10:80}"`} value="${value}">`}</label>`;
+ return `<label${f.phase?` data-prep-of="${f.k}"${prepShown(f,all)?'':' hidden'}`:''}>${f.l}${f.u?` (${f.u})`:''}${f.opt&&!f.phase?' <small>opsional</small>':''}${f.t==='sel'?`<select ${attr}>${selectOptions([['','Pilih'],...simpleOptions(f.o)],v||'')}</select>`:`<input ${attr} ${f.t==='time'?'type="datetime-local"':`${f.t==='num'?'inputmode="decimal"':''} maxlength="${f.t==='num'?10:80}"`} value="${value}">`}</label>`;
 }
 /* readonly: sesi tersimpan. Komponen ini dipakai form aset, sesi formulir dan blok mobile. */
 function prepHtml(key,profile,identity,{readonly=false,data}={}){
  const x=PREP[profile],p=data||prepOf(key),denied=prepDenied(key),off=denied?'disabled':'',gap=prepProblem(profile,p.v)||rlWhyProblem(key,profile,p.v);
  const wrap=(state,body)=>`<section class="prep" data-prep-key="${safe(key)}" data-profile="${profile}" aria-label="Persiapan ${x.name}"><header><h3>Persiapan · ${x.name}</h3>${state}</header>${body}</section>`;
  const log=p.log.length?`<details><summary>Riwayat persiapan (${p.log.length})</summary>${auditTable(p.log,'Riwayat persiapan')}</details>`:'';
- const facts=()=>`<dl class="waFacts">${[['Identitas',safe(identity)],...(x.phases?[['Fasa yang diuji',safe((p.v.fasa||[]).join(', '))]]:[]),...x.before.map(f=>[f.l,prepValue(f,p.v[f.k])])].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${p.v.ref==='Belum tersedia'?'<p class="tplHint">Tanpa nilai referensi, hasil dicatat sebagai Not Assessed.</p>':''}${rlNote(p.setting)}`;
+ const facts=()=>`<dl class="waFacts">${[['Identitas',safe(identity)],...(x.phases?[['Fasa yang diuji',safe((p.v.fasa||[]).join(', '))]]:[]),...x.before.filter(f=>prepShown(f,p.v)).map(f=>[f.l,prepValue(f,p.v[f.k])])].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${p.v.ref==='Belum tersedia'?'<p class="tplHint">Tanpa nilai referensi, hasil dicatat sebagai Not Assessed.</p>':''}${rlNote(p.setting)}`;
  if(readonly)return p.confirmed?wrap('<span class="b ok">Dikonfirmasi</span>',`${facts()}${prepDuringHtml(key,profile,true,p)}<p class="tplHint">${safe(p.confirmed.by)} · ${prepTime(p.confirmed.at)}</p>`):'<p class="tplHint" data-prep-legacy>Sesi ini dibuat sebelum data persiapan dicatat.</p>';
  if(p.obstacle)return wrap('<span class="b warn">Terkendala</span>',`<div class="waMsg"><b>Kendala</b> · ${safe(p.obstacle.text)}<small>${safe(p.obstacle.by)} · ${prepTime(p.obstacle.at)}. Hasil ukur tetap kosong atau seperti terakhir disimpan.</small>${denied?'':'<button type="button" class="btn s" data-prep-resume>Kendala selesai</button>'}</div>${log}`);
  const obstacle=denied?'':`<details data-prep-stop><summary>Catat kendala</summary><div class="templateFieldGrid"><label>Uraian kendala<input data-prep-obstacle maxlength="200"></label></div><div class="templateActions"><button type="button" class="btn" data-prep-stop-save>Simpan kendala</button></div></details>`;
@@ -5921,7 +5947,7 @@ function prepHtml(key,profile,identity,{readonly=false,data}={}){
  return wrap('<span class="b warn">Belum lengkap</span>',`${denied?`<p class="tplWhy">${safe(denied)}</p>`:''}
  <label class="prepCheck"><input type="checkbox" data-prep-k="sesuai" ${p.v.sesuai?'checked':''} ${off}><span>Identitas di lapangan sesuai: <b>${safe(identity)}</b></span></label>
  ${x.phases?`<fieldset class="prepPhase"><legend>Fasa yang diuji</legend>${['R','S','T'].map(f=>`<label><input type="checkbox" data-prep-phase value="${f}" ${p.v.fasa?.includes(f)?'checked':''} ${off}> ${f}</label>`).join('')}</fieldset>`:''}
- <div class="templateFieldGrid">${x.before.map(f=>prepField(f,p.v[f.k],off)).join('')}</div>
+ <div class="templateFieldGrid">${x.before.map(f=>prepField(f,p.v[f.k],off,p.v)).join('')}</div>
  ${x.relay?'<p class="tplHint">Isi setting yang terbaca pada relai saat ini. Riwayat tidak diisikan otomatis.</p>'+rlWhy(key,profile,p.v,off)+rlCompare(key,profile,p.v):''}
  <p class="templateError" role="alert" data-prep-error hidden></p>
  ${denied?'':'<div class="templateActions"><button type="button" class="btn p" data-prep-confirm>Konfirmasi persiapan</button></div>'}${obstacle}${log}
@@ -5948,6 +5974,7 @@ function bindPrep(){
      if(e.closest('.prepBad')){/* Ruang pesan dipertahankan supaya tombol tidak bergeser saat ditekan. */clear();box.querySelector('[data-prep-error]').style.visibility='hidden'}
      const v=read(),problem=prepSave(key,v),why=box.querySelector('[data-rl-change]');
      if(problem)error(problem);
+     PREP[profile].before.filter(f=>f.phase).forEach(f=>{box.querySelector(`[data-prep-of="${f.k}"]`).hidden=!prepShown(f,v)});
      if(!why)return;
      const list=rlChanges(key,profile,v);
      why.hidden=!list.length;why.querySelector('[data-rl-list]').innerHTML=list.map(x=>`<li>${safe(x)}</li>`).join('');
@@ -7348,9 +7375,10 @@ function bind(){
  }
  main.querySelectorAll('.grp').forEach(g=>{const ok=g.dataset.show.split(',');g.querySelectorAll('section.panel').forEach(p=>{const m=(p.querySelector('h3')?.textContent||'').trim().match(/^(\d+[a-z]?)\./);if(m&&!ok.includes(m[1]))p.style.display='none'});g.querySelectorAll('.g.g2').forEach(x=>{const v=[...x.children].filter(c=>c.style.display!=='none');if(v.length===1)x.style.gridTemplateColumns='1fr'})});main.querySelectorAll('[data-msync]').forEach(e=>e.onclick=()=>{mSyncSt=session.sync=e.dataset.msync;persist();render();});main.querySelectorAll('[data-atsk]').forEach(e=>e.onchange=()=>{const note=main.querySelector('.pscr textarea').value;
  mAtsK=e.dataset.atsk;render();main.querySelector('.pscr textarea').value=note;});main.querySelectorAll('[data-condition]').forEach(e=>e.oninput=()=>{blockMeta[e.dataset.condition]=e.value;persist()});
- main.querySelectorAll('[data-mbv]').forEach(e=>e.onchange=()=>{mBV[e.dataset.mbv]=e.value;delete mBNT[e.dataset.mbv];persist();render()});main.querySelectorAll('[data-mbnt]').forEach(e=>e.onclick=()=>{const k=e.dataset.mbnt;if(mBNT[k])delete mBNT[k];else{mBNT[k]=1;mBV[k]='';}persist();render()});main.querySelectorAll('[data-ms]:not(a[href])').forEach(e=>e.onclick=()=>{mScr=e.dataset.ms;if(mScr==='wo')history.replaceState(null,'',mBase());if(e.dataset.mb)mBlk=e.dataset.mb;if(location.hash.includes('/work/')&&mScr!=='blk')history.replaceState(null,'',location.hash.split('/work/')[0]);
+ main.querySelectorAll('[data-mbv]').forEach(e=>e.onchange=()=>{const k=e.dataset.mbv;mBV[k]=e.value;delete mBNT[k];persist();/* Tanpa render ulang supaya tombol di kaki layar tetap terbaca saat ditekan. */
+ main.querySelector(`[data-mb-state="${CSS.escape(k)}"]`).innerHTML=mBlkState(k);main.querySelector(`[data-mbnt="${CSS.escape(k)}"]`).textContent='Tidak diuji';const [n,all]=mDone(mBlk);main.querySelector('[data-mb-done]').textContent=`${n} dari ${all} titik terisi. Nilai kosong tetap kosong, bukan nol.`});main.querySelectorAll('[data-mbnt]').forEach(e=>e.onclick=()=>{const k=e.dataset.mbnt;if(mBNT[k])delete mBNT[k];else{mBNT[k]=1;mBV[k]='';}persist();render()});main.querySelectorAll('[data-ms]:not(a[href])').forEach(e=>e.onclick=()=>{mScr=e.dataset.ms;if(mScr==='wo')history.replaceState(null,'',mBase());if(e.dataset.mb)mBlk=e.dataset.mb;if(location.hash.includes('/work/')&&mScr!=='blk')history.replaceState(null,'',location.hash.split('/work/')[0]);
  if(location.hash==='#/mobile/ats'&&mScr!=='ats')history.replaceState(null,'','#/mobile');render();document.querySelector('.pscr')?.scrollTo(0,0)});
- main.querySelectorAll('[data-mobile-loop]').forEach(b=>b.onclick=()=>{mobileLoop=b.dataset.mobileLoop;render()});
+ main.querySelectorAll('[data-mobile-loop]').forEach(b=>b.onclick=()=>{mobileLoop=b.dataset.mobileLoop;render();document.querySelector('.pscr')?.scrollTo(0,0)});
  main.querySelectorAll('[data-mf]').forEach(e=>e.onclick=()=>{mF=e.dataset.mf;render()});
  const mkeep=fn=>{if(ocrFieldReason())return;const sc=document.querySelector('.pscr')?.scrollTop||0,y=scrollY;fn();
  revise();render();scrollTo(0,y);const p=document.querySelector('.pscr');if(p)p.scrollTop=sc};
