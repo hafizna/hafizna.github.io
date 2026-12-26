@@ -864,6 +864,7 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cb
 .popNone{display:block;height:28px}.popMini{display:inline-flex;width:64px;height:16px;gap:1px;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:6px}.popMap td small{color:var(--mut)}
 #popTip{position:fixed;z-index:60;background:#1f2d33;color:#fff;border-radius:9px;padding:10px 12px;font-size:12.5px;max-width:280px;pointer-events:none;box-shadow:0 6px 20px #0003}#popTip small{display:block;color:#c4d0d4;margin:2px 0 7px}#popTip dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}#popTip dt{color:#c4d0d4}#popTip dd{margin:0}
 .popPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:stretch}.popHist{display:flex;gap:14px;align-items:flex-end;height:330px}.popHist>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px}.popHist span{display:flex;flex-direction:column-reverse;gap:1px;width:100%;max-width:72px;border-radius:6px 6px 0 0;overflow:hidden}.popHist small{color:var(--mut);white-space:nowrap}
+.bayAssets{display:flex;flex-wrap:wrap;gap:6px}.bayAssets a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:13px;text-decoration:none}.bayAssets a:hover{border-color:currentColor}.bayDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ee8136;flex:none}.bayKey{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}@media(min-width:721px){.bayRows{table-layout:fixed}.bayRows th:nth-child(1){width:30%}.bayRows th:nth-child(2){width:14%}.bayRows th:nth-child(3){width:20%}.bayRows th:last-child{width:120px}}@media(max-width:720px){.panel table.bayTable:not(.strip) td.none{display:none}.bayTable [data-label]{grid-column:1/-1}.bayAssets a{min-height:44px}}
 .popKinds{display:grid;gap:7px;font-size:13px}.popKinds>div{display:grid;grid-template-columns:76px 1fr 22px;gap:10px;align-items:center}.popKinds>div>b{text-align:right}.popTrack>span{display:flex;gap:1px;height:22px;border-radius:5px;overflow:hidden}.popTrack i{display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;min-width:0}
 @media(min-width:1001px){.panel .gridScroll:has(>.assetList){max-height:680px}.assetList tr:first-child th{position:sticky;top:0;z-index:1}}
 @media(max-width:620px){.popPick{flex-wrap:wrap;gap:8px 3px}.popMap tbody th small{display:block;margin:0}.popHist{gap:6px}.popHist small{font-size:11px}.popBar{height:38px}}
@@ -982,8 +983,8 @@ function sparkHist(ph=focusPh()){ // bukan tren kontinu: perbandingan sesi diskr
  return s+'</svg>';}
 
 /* ======================= SHELL & ROUTER ======================= */
-const NAV=[['#/','ri-bar-chart-box-line','Dashboard'],['#/master','ri-database-2-line','Master Data & Parameter Inspeksi'],['#/jadwal','ri-calendar-line','Perencanaan & Jadwal Inspeksi'],['#/pelaksanaan','ri-scan-2-line','Pelaksanaan Inspeksi'],['#/il12','ri-eye-line','Inspeksi IL1/IL2 GI'],['#/mobile','ri-smartphone-line','Mockup Mobile'],['#/verifikasi','ri-checkbox-circle-line','Verifikasi'],['#/eam','ri-node-tree','Populasi aset'],['#/eng','ri-flask-line','Engineering · Fungsi Setara'],['#/ahi','ri-heart-pulse-line','Monitoring AHI & Kualitas Data'],['#/peta','ri-map-2-line','Konteks bay & aset'],['#/hasil','ri-line-chart-line','Detail Hasil Inspeksi (Engineering)'],['#/penghantar','ri-git-commit-line','Hasil IL3 Bay Penghantar'],['#/hv','ri-flashlight-fill','Hasil IL3 HV Apparatus'],['#/temuan','ri-flag-line','Temuan & Tindak Lanjut'],['#/gangguan','ri-flashlight-line','Event Gangguan & Pre-energize'],['#/laporan','ri-file-list-3-line','Monitoring & Laporan'],['#/ffe','ri-lightbulb-flash-line','FFE — Knowledge Gangguan & Temuan'],['#/skenario','ri-route-line','End-to-End Scenario'],['#/arsitektur','ri-share-line','Peta Halaman & Integrasi']];
-const ROLES={lap:['Petugas lapangan',['#/','#/jadwal','#/pelaksanaan','#/il12','#/mobile','#/temuan','#/gangguan','#/skenario']],eng:['Verifikator / Engineer',['#/','#/eng','#/eam','#/verifikasi','#/il12','#/ahi','#/hasil','#/penghantar','#/hv','#/temuan','#/gangguan','#/ffe','#/peta','#/laporan','#/skenario']],eam:['Enterprise Asset Management',['#/','#/eam','#/eng','#/ahi','#/jadwal','#/verifikasi','#/hv','#/penghantar','#/hasil','#/temuan','#/laporan','#/ffe','#/peta']],man:['Manajer',['#/','#/jadwal','#/ahi','#/temuan','#/laporan','#/ffe','#/skenario']],pln:['Perencana inspeksi',['#/','#/jadwal','#/ahi','#/gangguan','#/ffe','#/master','#/laporan','#/skenario']],all:['Semua menu',null]};
+const NAV=[['#/','ri-bar-chart-box-line','Dashboard'],['#/master','ri-database-2-line','Master Data & Parameter Inspeksi'],['#/jadwal','ri-calendar-line','Perencanaan & Jadwal Inspeksi'],['#/pelaksanaan','ri-scan-2-line','Pelaksanaan Inspeksi'],['#/il12','ri-eye-line','Inspeksi IL1/IL2 GI'],['#/mobile','ri-smartphone-line','Mockup Mobile'],['#/verifikasi','ri-checkbox-circle-line','Verifikasi'],['#/eam','ri-node-tree','Populasi aset'],['#/eng','ri-flask-line','Engineering · Fungsi Setara'],['#/ahi','ri-heart-pulse-line','Monitoring AHI & Kualitas Data'],['#/peta','ri-map-2-line','Konteks bay & aset'],['#/inspeksi','ri-line-chart-line','Hasil Inspeksi per Bay'],['#/temuan','ri-flag-line','Temuan & Tindak Lanjut'],['#/gangguan','ri-flashlight-line','Event Gangguan & Pre-energize'],['#/laporan','ri-file-list-3-line','Monitoring & Laporan'],['#/ffe','ri-lightbulb-flash-line','FFE — Knowledge Gangguan & Temuan'],['#/skenario','ri-route-line','End-to-End Scenario'],['#/arsitektur','ri-share-line','Peta Halaman & Integrasi']];
+const ROLES={lap:['Petugas lapangan',['#/','#/jadwal','#/pelaksanaan','#/il12','#/mobile','#/temuan','#/gangguan','#/skenario']],eng:['Verifikator / Engineer',['#/','#/eng','#/eam','#/verifikasi','#/il12','#/ahi','#/inspeksi','#/temuan','#/gangguan','#/ffe','#/peta','#/laporan','#/skenario']],eam:['Enterprise Asset Management',['#/','#/eam','#/eng','#/ahi','#/jadwal','#/verifikasi','#/inspeksi','#/temuan','#/laporan','#/ffe','#/peta']],man:['Manajer',['#/','#/jadwal','#/ahi','#/temuan','#/laporan','#/ffe','#/skenario']],pln:['Perencana inspeksi',['#/','#/jadwal','#/ahi','#/gangguan','#/ffe','#/master','#/laporan','#/skenario']],all:['Semua menu',null]};
 /* Peran kerja di atas kemampuan dasar (ROLES): level, bidang, dan level WO yang boleh disetujui.
    src: 'BPR' dan 'BRS' punya rujukan; 'Asumsi' menunggu matriks pengguna dari BPO. */
 const JAB={
@@ -1012,9 +1013,9 @@ function setJab(k){
 if(localStorage.getItem('pi-notes')==='1')document.body.classList.add('notes');
 
 /* ===== M8.1 · grup menu, perspektif, unit simulasi, resolusi identitas dan guard lokal ===== */
-const NAV_GROUPS=[['Ringkasan',['#/']],['Perencanaan',['#/jadwal']],['Pelaksanaan',['#/pelaksanaan','#/il12','#/mobile','#/gangguan']],['Review',['#/verifikasi','#/temuan']],['Analisis',['#/eam','#/eng','#/ahi','#/peta','#/hasil','#/penghantar','#/hv','#/ffe']],['Master & laporan',['#/master','#/laporan']],['Demo & dokumentasi',['#/skenario','#/arsitektur']]];
+const NAV_GROUPS=[['Ringkasan',['#/']],['Perencanaan',['#/jadwal']],['Pelaksanaan',['#/pelaksanaan','#/il12','#/mobile','#/gangguan']],['Review',['#/verifikasi','#/temuan']],['Analisis',['#/eam','#/eng','#/ahi','#/peta','#/inspeksi','#/ffe']],['Master & laporan',['#/master','#/laporan']],['Demo & dokumentasi',['#/skenario','#/arsitektur']]];
 const NAV_GROUP=Object.fromEntries(NAV_GROUPS.flatMap(([g,l])=>l.map(h=>[h,g])));
-const NAV_ALIAS={'/dashboard':'#/','/riwayat':'#/eng','/aset':'#/ahi','/jejak':'#/ahi','/isian':'#/pelaksanaan','/m':'#/mobile'};
+const NAV_ALIAS={'/dashboard':'#/','/riwayat':'#/eng','/aset':'#/ahi','/hasil':'#/inspeksi','/penghantar':'#/inspeksi','/hv':'#/inspeksi','/jejak':'#/ahi','/isian':'#/pelaksanaan','/m':'#/mobile'};
 const navCur=key=>key==='/populasi'?(/^#\/populasi\/./.test(routeState().path)?'#/':'#/eam'):key==='/riwayat'&&routeState().path.startsWith('#/riwayat/wo/')?
   '#/jadwal':NAV_GROUP['#'+key]?'#'+key:(NAV_ALIAS[key]||'');
 const navItems=()=>NAV.filter(([h])=>!ROLES[role][1]||ROLES[role][1].includes(h));
@@ -1148,6 +1149,7 @@ const SCHED=(()=>{const cats=[['Relai OCR/GFR','IL3'],['Trafo Tenaga','IL2'],['P
  out.push({id:'JDW-0302',wo:'WO-PI-DEMO-0302',unit:'ULTG CAKRAWALA',gi:ORG.gi,bay:ORG.bay,asset:'Bay Trafo 1 · trafo dan diferensial',assetIds:['A-TRF','A-DIFF'],level:'IL3',kind:'Periodik',due:'2027-01-20',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
  out.push({id:'JDW-0303',wo:'WO-PI-DEMO-0303',unit:'ULTG DEMO 1',gi:'GI DEMO 1',bay:'Bay Trafo · GI DEMO 1',asset:'Bay Trafo · PMT dan diferensial',assetIds:['F-001','F-007'],level:'IL3',kind:'Periodik',due:'2027-01-22',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
  out.push({id:'JDW-0304',wo:'WO-PI-DEMO-0304',unit:'ULTG DEMO 1',gi:'GI DEMO 1',bay:'Bay Trafo · GI DEMO 1',asset:'Bay Trafo · trafo, CT dan diferensial',assetIds:['F-006','F-002','F-007'],level:'IL3',kind:'Periodik',due:'2027-01-25',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
+ out.push({id:'JDW-0305',wo:'WO-PI-DEMO-0305',unit:'ULTG CAKRAWALA',gi:ORG.gi,bay:'Catu daya DC',asset:'Bank Baterai 110 V',assetIds:['A-BAT'],level:'IL3',kind:'Kondisional',due:'2027-01-28',st:'Terbit',outage:false,conflict:false,verif:'—',resched:false});
  // Fixture penerimaan. Enam jadwal berbagi cakupan Uji B pada Desember.
  const checks=[
   ['01','2026-12-02','Terealisasi'],['02','2026-12-11','Terealisasi'],
@@ -1724,7 +1726,7 @@ const dashBadge=([c,t])=>`<span class="b ${c}">${t}</span>`;
 const dashPlace=x=>`${safe(x.unit)} · ${safe(x.gi)}${x.bay?' · '+safe(x.bay):''}`;
 
 /* WO bidang sendiri. Tanpa daftar aset, bidang dibaca dari nama pekerjaan; yang tidak pasti tetap tampil. */
-const wfMine=x=>{const list=waWork(x.id)?.assets||[];return list.length?list.some(a=>!crewAid(a.id)):!crewReason(/relai|ocr|def\b|diferensial|distance/i.test(x.asset)?'proteksi':/bater/i.test(x.asset)?'':'hv')};
+const wfMine=x=>{const list=waWork(x.id)?.assets||[];return list.length?list.some(a=>!crewAid(a.id)):!crewReason(/relai|ocr|def\b|diferensial|distance|bater/i.test(x.asset)?'proteksi':'hv')};
 /* Petugas lapangan: WO milik unitnya, yang terlambat dan terdekat lebih dulu. */
 function dashField(){
  const mine=SCHED.filter(x=>x.unit===userUnit&&wfActive(x)&&wfMine(x)).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));
@@ -2389,7 +2391,7 @@ function fleetDetail(a,tab){
  ${preview?kv([...(profile&&!draft.instrument?[]:[['Alat uji',safe(draft.instrument)||'—']]),['Referensi bukti',safe(draft.evidence)||'—'],...(profile&&!draft.condition?[]:[[m[7],safe(draft.condition)||'—']]),['Kendala',safe(prepOf(key).obstacle?.text||draft.obstacle)||'—'],['Catatan',safe(draft.note)||'—']]):''}
  ${edit||preview?form:fleetResult(a,t.points,a.previous)}`)+(edit||preview?'':assetBay(a.id)+sessionPanel(a)+ffAssetPanel(a.id))+reviewLinks(a.id)+runLinks(a.id)+srPanel(a.id));
 }
-const srPanel=aid=>{const rows=session.submits.filter(x=>x.aid===aid&&x.src==='aset');return rows.length?P('Sesi diajukan dari WO',`<ul>${rows.map(x=>`<li><a href="${safe(srHref(x))}">${safe(x.id)}</a> · ${safe(x.wo)} · ${stBadge(x.status)}</li>`).join('')}</ul>`):''};
+const srPanel=aid=>{const rows=session.submits.filter(x=>x.aid===aid&&x.src!=='formulir');return rows.length?P('Sesi diajukan dari WO',`<ul>${rows.map(x=>`<li><a href="${safe(srHref(x))}">${safe(x.id)}</a> · ${safe(x.wo)} · ${stBadge(x.status)}</li>`).join('')}</ul>`):''};
 function bindFleet(){
  const form=main.querySelector('#fleetForm');
  if(!form)return;
@@ -2452,7 +2454,7 @@ R['/ahi']=()=>page('Monitoring AHI & Kualitas Data',[['Monitoring','#/'],['Monit
 
 
 const EVQ=(F,C,H,M)=>{const L=(t,ic,a)=>`<div class="interp"><h4><i class="ri-${ic}"></i>${t}</h4><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;return P('Interpretasi engineering',L('Fakta teramati','eye-line',F)+L('Perhitungan','calculator-line',C)+L('Hipotesis (perlu verifikasi)','question-line',H)+L('Data yang belum ada','error-warning-line',M))};
-const batEval=()=>{const S=BAT.sessions,L=S[S.length-1];return EVQ([`Kapasitas ${S.map(x=>x.cap+'%').join(' → ')} (${S.map(x=>x.date.slice(0,4)).join(', ')}).`,'Sel 25 rendah di semua pembacaan; sel 61 turun pada Jam 4 dan Akhir.','P–G +47 V, N–G −58 V saat float.'],[`Durasi ${L.min} menit ÷ 300 menit rating = ${L.cap}%.`,`Laju penurunan ≈ ${fx((S[0].cap-L.cap)/2,1)} poin per sesi.`],['Sel 25 menjadi penentu kapasitas akhir; penggantian sel diproses terpisah dari BA inspeksi.','Ketidakseimbangan P–G/N–G mengarah ke kebocoran ke tanah sisi positif.'],['Suhu ruang saat discharge belum dicatat untuk semua sesi; koreksi suhu belum bisa diterapkan.'])};
+const batEval=()=>{const D=batNow(),S=batSets(D),L=S.at(-1),known=S.filter(x=>x.cap!=null),low=batLow(D);return EVQ([`Kapasitas ${known.map(x=>x.cap+'%').join(' → ')} (${known.map(x=>x.date||D.date).map(d=>d.slice(0,4)).join(', ')}).`,'Sel lemah: '+batLowText(D),`P–G / N–G saat float: ${batGround(D.pgB,D.ngB)}.`],L.cap==null?['Kapasitas tidak dihitung.']:[`Durasi ${L.min} menit ÷ ${BAT.rate*60} menit rating = ${L.cap}%.`,...(known.length>1?[`Perubahan rata-rata ${fx((L.cap-known[0].cap)/(known.length-1),1)} poin per sesi.`]:[])],[...(low.includes(25)?['Sel 25 menjadi penentu kapasitas akhir; penggantian sel diproses terpisah dari BA inspeksi.']:[]),...(D.pgB!=null&&D.ngB!=null&&Math.abs(Math.abs(D.pgB)-Math.abs(D.ngB))>5?['Ketidakseimbangan P–G/N–G mengarah ke kebocoran ke tanah.']:[])],['Suhu ruang saat discharge belum dicatat untuk semua sesi; koreksi suhu belum bisa diterapkan.'])};
 const pmtEval=()=>{const S=PMT.ses,L=S[S.length-1];const lim=PMT.ref*1.2;return EVQ([`Tahanan kontak fasa S ${S.map(x=>x.S.rc).join(' → ')} µΩ; R/T stabil.`,`Waktu buka fasa S ${L.S.o} ms (paling lambat).`,'Tegangan minimum trip coil 68% Vn.'],[`Batas contoh 120% × ${PMT.ref} µΩ = ${fx(lim,0)} µΩ → fasa S ${L.S.rc} µΩ di atas batas.`,`Δt buka = ${fx(Math.max(L.R.o,L.S.o,L.T.o)-Math.min(L.R.o,L.S.o,L.T.o),1)} ms (< 10 ms).`],['Keausan kontak kutub S; tahanan kontak dan waktu buka konsisten sebagai satu temuan gabungan.'],['Acuan tahanan kontak pabrikan masih contoh; perlu nilai dari dokumen pabrikan.'])};
 const ibtEval=()=>EVQ([`NVDR stage 1 & 2: ${NVDR.st.reduce((a,x)=>a+x.T.length,0)} shot waktu tercatat.`,'Main 1 dan Main 2 dari pabrikan berbeda.'],[`Deviasi waktu maks. ${fx(Math.max(...NVDR.st.flatMap(x=>x.T.map(t=>Math.abs(t/x.t-1)*100))),2)}% terhadap setting definite time.`],['Tidak ada indikasi penyimpangan fungsi.'],['Hasil uji Diff 87T Main 1, CCP dan REF belum dimasukkan per shot.']);
 const PROT={
@@ -2461,7 +2463,7 @@ const PROT={
  'A-OCR-LV':{hasil:()=>tocPage('A-OCR-LV'),eval:()=>tocEvalPanel('A-OCR-LV')+P('Kualitas data',`<ul><li>Kalibrasi alat uji kedaluwarsa saat pengujian (register evidence): hasil tetap tersimpan, kualitas data diturunkan; bukan kinerja relai.</li></ul>`),ev:'ocrlv',evid:'OCR-GFR LV',lt:'#/laporan/laptek/A-OCR-LV'},
  'A-SBEF':{hasil:()=>sbefPage(),eval:()=>tocEvalPanel('A-SBEF'),ev:'sbef',evid:'SBEF',lt:'#/laporan/laptek/A-SBEF'},
  'A-OCR-PHT':{hasil:()=>tocPage('A-OCR-PHT'),eval:()=>tocEvalPanel('A-OCR-PHT'),ev:'ocrpht',evid:'OCR-GFR Penghantar',lt:'#/laporan/laptek/A-OCR-PHT'},
- 'A-BAT':{hasil:()=>batWorkspace(),eval:batEval,ev:'bat',evid:'Baterai',lt:'#/laporan/laptek/A-BAT'},
+ 'A-BAT':{hasil:()=>batWorkspace(batNow()),eval:batEval,ev:'bat',evid:'Baterai',lt:'#/laporan/laptek/A-BAT'},
  'A-PMT':{hasil:()=>pmtWorkspace(),eval:pmtEval,ev:'pmt',evid:'PMT',lt:'#/laporan/laptek/A-PMT'},
  'A-TRF':{hasil:sub=>trafoSub(sub||'ringkasan','hasil'),eval:()=>EVQ([`DGA main tank: ${OIL_SAMPLES.maintank.filter(x=>x.g).length} sampel tercatat; 1 sampel menunggu hasil lab.`,'PI 1,62 pada sesi 2026; sesi 2024 tidak diuji (bukan nol).'],['Zona Duval dan laju gas dihitung dari sampel terakhir vs sebelumnya (lihat Hasil Pengujian › Insulasi Minyak).'],['Kenaikan gas dan penurunan PI dapat terkait penuaan insulasi — perlu verifikasi engineer.'],['Hasil uji proteksi bay trafo ada di Laptek Bay Trafo; AHI subsistem dihitung terpisah.']),ev:'trf',evid:'Trafo',lt:'#/laporan/laptek/bay'},
  'A-IBT':{hasil:()=>ibtWorkspace(),eval:ibtEval,ev:'ibt',evid:'IBT'},
@@ -2493,7 +2495,7 @@ function protTab(a,tab,sub){const X=PROT[a.id];
  if(tab==='evaluasi')return X.eval();
  if(tab==='evidence'){gF=X.ev;const R=EVID.filter(e=>e[0]===X.evid);return gallery()+P('Register evidence alat uji',R.length?`<table><tr><th>Blok</th><th>Sumber</th><th>Alat</th><th>Kalibrasi s.d.</th><th>Status</th><th>Catatan</th></tr>${R.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]||'—'}</td><td>${e[4]?'<span class="b ok">Valid</span>':'<span class="b bad">Perlu tinjauan</span>'}</td><td>${e[5]}</td></tr>`).join('')}</table>`:'<p class="note">Belum ada berkas alat uji terdaftar untuk aset ini.</p>')}
  if(tab==='laptek')return P('Laptek',X.lt?`${kv([['Dokumen',{'A-DIFF':'LT-DEMO-2026-0142-87T','A-DIST':'LT-DEMO-2026-0142-21','A-SBEF':'LT-DEMO-2026-0142-51N','A-OCR-LV':'LT-DEMO-2026-0142-51LV','A-OCR-PHT':'LT-DEMO-2026-0163-51PHT','A-BAT':'LT-DEMO-2026-0188-BAT','A-PMT':'LT-DEMO-2026-0171-PMT','A-TRF':'LT-DEMO-2026-0142-BAY'}[a.id]||'LT-DEMO-2026-0142'],['Sumber','Dataset sesi INS-DEMO-0142'],['Status',badge()]])}<p><a class="btn p" href="${X.lt}">Buka Laptek (A4)</a> <a class="btn" href="#/laporan/ba">BA Inspeksi</a></p>`:`<p>Laptek untuk ${a.jenis} akan dihasilkan dari dataset sesi yang sama dengan pola OCR (11 bagian: referensi, identitas, alat uji, setting, metode, hasil, karakteristik, penilaian, observasi, evidence, riwayat verifikasi).</p><p><span class="b na">Belum tersedia</span> templat bagian hasil untuk blok ${a.jenis} di prototipe.</p><p><a class="btn" href="#/laporan/laptek">Lihat contoh Laptek OCR</a></p>`)}
-R['/aset']=(id,tab,sub)=>{if(id==='A-BAT'&&tab==='form')return batFormPage(sub);const sample=assetRows.find(x=>x.id===id&&x.latest);if(sample)return fleetDetail(sample,tab);if(id==='A-OCR')id='A-OCR-HV';const a=ASSETS.find(x=>x.id===id);if(!a)return page('Aset tidak ditemukan',[['Monitoring AHI','#/ahi'],['Detail']],'<a href="#/ahi">Kembali ke register</a>');const ENGW={'A-DIFF':diffPage,'A-BAT':batWorkspace,'A-PMT':pmtWorkspace,'A-DIST':distWorkspace,'A-IBT':ibtWorkspace};tab=tab||(a.id==='A-TRF'?'hasil':ENGW[a.id]?'engineering':'inspeksi');const ex=exc();
+R['/aset']=(id,tab,sub)=>{if(id==='A-BAT'&&tab==='form')return batFormPage(sub);const sample=assetRows.find(x=>x.id===id&&x.latest);if(sample)return fleetDetail(sample,tab);if(id==='A-OCR')id='A-OCR-HV';const a=ASSETS.find(x=>x.id===id);if(!a)return page('Aset tidak ditemukan',[['Monitoring AHI','#/ahi'],['Detail']],'<a href="#/ahi">Kembali ke register</a>');const ENGW={'A-DIFF':diffPage,'A-BAT':()=>batWorkspace(batNow()),'A-PMT':pmtWorkspace,'A-DIST':distWorkspace,'A-IBT':ibtWorkspace};tab=tab||(a.id==='A-TRF'?'hasil':ENGW[a.id]?'engineering':'inspeksi');const ex=exc();
  const isP=PROT[a.id];if(isP&&tab==='engineering')tab='hasil';
  const T=isP?[['inspeksi','Inspeksi Terakhir',0],['hasil','Hasil Pengujian',0],['evaluasi','Evaluasi',1],['riwayat','Riwayat Sesi',0],['temuan','Temuan',0],['evidence','Evidence',1],['laptek','Laptek',1],['ahi','AHI',0],['parameter','Detail Parameter Inspeksi',0],['trending','Trending',0]]:[['inspeksi','Inspeksi Terakhir',1],['engineering','Engineering',1],['riwayat','Riwayat Sesi',1],['trending','Trending',0],['ahi','AHI',0],['parameter','Detail Parameter Inspeksi',0],['temuan','Temuan',1]];
  const tabs=`<div class="tabs assetTabs">${T.map(([k,l,n])=>`<a href="#/aset/${a.id}/${k}" class="${k===tab?'on':''}">${l}${n?'<span class="new">baru</span>':''}</a>`).join('')}</div>`;
@@ -2531,7 +2533,7 @@ R['/aset']=(id,tab,sub)=>{if(id==='A-BAT'&&tab==='form')return batFormPage(sub);
  if(isP&&(['hasil','evaluasi','evidence','laptek'].includes(tab)||(a.id!=='A-OCR-HV'&&['riwayat','temuan'].includes(tab))))body=protTab(a,tab,sub);
  const O=a.loc?{...ORG,...a.loc}:ORG;return page(`Detail Aset ( ${O.gi} )`,[['Monitoring AHI & Kualitas Data','#/ahi'],['Detail Aset']],`
  ${assetBay(a.id)}<div class="g g4">${P('Lokasi Aset',kv([['UIT',O.uit],['UPT',O.upt],['ULTG',O.ultg],['Gardu Induk',O.gi],['Bay',O.bay]]))}${P('Identitas Aset',kv([['Jenis',a.jenis],['Fungsi',a.fn],['Merk',a.merk],['Tipe',a.tipe],['Serial',a.sn],['Techidentno',a.tid]]))}${P('Usia & Jadwal',kv([['Tahun operasi',a.thn],['Usia aset',`${2026-a.thn} tahun`],['Definisi usia','<span class="b na">aturan pemetaan belum dikonfirmasi</span>'],['Inspeksi berikutnya',`<a href="#/jadwal">${a.next} (IL3)</a>`]]))}<div>${ahiBox(a.ahi)}<div class="panel pb" style="margin-top:8px">Kualitas data: <b>${a.dq}%</b> <span class="note">(bukan kesehatan aset)</span></div></div></div>
- <section class="panel"><div class="pb" style="padding-top:20px">${assetMedia(a)}</div></section>${runLinks(a.id)}<div class="assetBar"><div class="deskLinks">${a.id==='A-BAT'?'<a class="btn p s" href="#/aset/A-BAT/form"><i class="ri-edit-box-line"></i> Form inspeksi</a>':''}<a class="btn s" href="${safe(assetHistoryHref(a.id))}"><i class="ri-history-line"></i> Riwayat teknis</a><a class="btn s" href="#/master/form/pilih?objek=${a.id}"><i class="ri-file-list-3-line"></i> Formulir yang berlaku</a><a class="btn s" href="#/jejak/${a.id}"><i class="ri-route-line"></i> Jejak temuan dan bukti</a>
+ <section class="panel"><div class="pb" style="padding-top:20px">${assetMedia(a)}</div></section>${runLinks(a.id)}${a.id===BAT.id?srPanel(a.id):''}<div class="assetBar"><div class="deskLinks">${a.id==='A-BAT'?'<a class="btn p s" href="#/aset/A-BAT/form"><i class="ri-edit-box-line"></i> Form inspeksi</a>':''}<a class="btn s" href="${safe(assetHistoryHref(a.id))}"><i class="ri-history-line"></i> Riwayat teknis</a><a class="btn s" href="#/master/form/pilih?objek=${a.id}"><i class="ri-file-list-3-line"></i> Formulir yang berlaku</a><a class="btn s" href="#/jejak/${a.id}"><i class="ri-route-line"></i> Jejak temuan dan bukti</a>
  ${['A-OCR-HV','A-OCR-LV','A-TRF','A-DIFF'].includes(a.id)?'<a class="btn s" href="#/peta"><i class="ri-node-tree"></i> Lihat diagram bay</a>':''}</div>${reviewLinks(a.id)}</div>
  ${tabs}${body}${tab==='temuan'?ffAssetPanel(a.id):''}${a.id==='A-OCR-HV'&&tab==='inspeksi'?gallery():''}
  ${(session.assetNotes?.[a.id]||[]).map(n=>`<div class="reviewbox">${safe(n)}</div>`).join('')}`,a.id==='A-OCR-HV'?`<button class="btn" data-add-note><i class="ri-add-line"></i> Tambah Note</button> <a class="btn p" href="#/pelaksanaan"><i class="ri-edit-box-line"></i> ${locked()?"Lihat isian":"Buka inspeksi"}</a>`:'<a class="btn" href="#/ahi"><i class="ri-list-check"></i> Daftar aset</a>')};
@@ -2770,7 +2772,7 @@ R['/hasil']=(sub='ocr',t='overview')=>{if(sub==='uji')return rsPage(decodeSafe(t
  dukung:()=>dukungPage(),
  check:()=>P('Checklist pekerjaan',`<table><tr><th>Grup</th><th>Item</th><th>Kondisi teramati</th><th></th></tr>${CHECK.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]==='ok'?'<span class="b ok">✓</span>':'<span class="b na">Tidak dikerjakan</span>'}</td></tr>`).join('')}</table><p style="font-size:13px">Workbook lama memakai kolom Kondisi Awal / Kondisi Akhir. Di formulir baru hanya ada satu <b>Kondisi teramati</b> per item; pekerjaan seperti pengencangan atau pembersihan dicatat sebagai pekerjaan yang dilakukan, bukan kondisi kedua.</p><p class="note">Checklist hanya mencatat satu kondisi hasil observasi per sesi. Penggantian/perbaikan adalah proses terpisah dengan BA penggantian sendiri.</p>`),
  evidence:()=>gallery()+P('Evidence',`<table><tr><th>Berkas</th><th>Jenis</th><th>Terkait</th><th>Diunggah</th></tr><tr><td>ocr_hv_test_export.xml (sintetis)</td><td>Ekspor alat uji</td><td>Tabel karakteristik OCR HV</td><td>2026-04-20 15:30</td></tr><tr><td>laptek_bay_trf1.xlsx (templat)</td><td>Workbook laptek</td><td>Semua lembar → diimpor ke dataset</td><td>2026-04-20 16:02</td></tr><tr><td>foto_panel_proteksi_01.jpg</td><td>Foto</td><td>Checklist</td><td>2026-04-20 09:12</td></tr></table>`)}[sub]();
- return page('Detail Hasil Inspeksi',[['Monitoring Inspeksi','#/laporan'],['Detail Monitoring Inspeksi','#/laporan'],['Detail Hasil Inspeksi']],`
+ return page('Detail Hasil Inspeksi',[['Analisis'],['Hasil inspeksi','#/inspeksi'],[ORG.bay,bayHref(assetRows.find(a=>a.id==='A-OCR-HV'))],['Lembar proteksi']],`
  ${statusLine()}${P('INS-DEMO-0142 · Form IL3 - Pemeliharaan Sistem Proteksi Bay Trafo - 2 Tahunan',`<div class="g g4">${kv([['Gardu Induk',ORG.gi],['Bay',ORG.bay]])}${kv([['Waktu mulai','20 Apr 2026 08:10'],['Waktu selesai','20 Apr 2026 15:42']])}${kv([['Petugas','Tim Har Proteksi ULTG'],['Alat uji','Injektor 3-fasa']])}${kv([['Kelengkapan',coverage().filled+' terisi · '+coverage().empty+' kosong'],['Status',badge()]])}</div>`)}
  ${['ocr','diff','ref','ocrlv','sbef'].includes(sub)?reviewLinks(({ocr:'A-OCR-HV',diff:'A-DIFF',ref:'A-DIFF',ocrlv:'A-OCR-LV',sbef:'A-SBEF'})[sub]):''}
  <div class="tabs">${S.map(([k,l])=>`<a href="#/hasil/${k}" class="${k===sub?'on':''}">${l}</a>`).join('')}</div>${body}`,`<button class="btn r" data-obstacle ${locked()?"disabled":""}>⚑ Kendala Inspeksi</button> <a class="btn" href="#/laporan/laptek">Laptek</a> <a class="btn" href="#/laporan/ba">BA</a> <a class="btn p" href="#/verifikasi">Verifikasi</a>`)};
@@ -2985,11 +2987,44 @@ function hvLA(){const C=HV.la;
  +P('Counter',`<table><tr><th>Fasa</th><th class="n">Pengujian sebelumnya</th><th class="n">Pengujian saat ini</th><th class="n">Kerja</th></tr>${C.cnt.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[2]-r[1]}</td></tr>`).join('')}</table>`)
  +P('Tahanan pentanahan',hvGnd(C.gnd));}
 const HV_T=[['ct','Trafo arus (CT)',hvCT],['pt','Trafo tegangan (PT/CVT)',hvPT],['pms','Pemisah (PMS)',hvPMS],['la','Lightning arrester (LA)',hvLA]];
-R['/hv']=(sub='ct')=>{const t=HV_T.find(x=>x[0]===sub)||HV_T[0];return page('Hasil IL3 · HV Apparatus',[['Detail Hasil Inspeksi','#/hasil'],['HV Apparatus']],`<div class="banner"><span class="b">DATA SINTETIS</span><span>${HV.bay} · ${HV.ins} · item uji dan batas dari tabel shutdown testing Pedoman 520 rev. 2024 (CT, PT, Pemisah, LA). Satu sesi = satu dataset; temuan dari hasil di luar batas, penggantian lewat BA terpisah.</span></div>`+reviewLinks('hv-'+t[0])+STABS('#/hv',HV_T.map(x=>[x[0],x[1]]),t[0])+hvSld(HV_BAY_ASSET,SLD_TAB[t[0]])+t[2](),`<a class="btn p" href="#/laporan/laptek/hv">Laptek HV Apparatus</a>`)};
+R['/hv']=(sub='ct')=>{const t=HV_T.find(x=>x[0]===sub)||HV_T[0];return page('Hasil IL3 · HV Apparatus',[['Analisis'],['Hasil inspeksi','#/inspeksi'],[HV.bay,bayHref(assetRows.find(a=>a.bay===HV.bay))],['HV Apparatus']],`<div class="banner"><span class="b">DATA SINTETIS</span><span>${HV.bay} · ${HV.ins} · item uji dan batas dari tabel shutdown testing Pedoman 520 rev. 2024 (CT, PT, Pemisah, LA). Satu sesi = satu dataset; temuan dari hasil di luar batas, penggantian lewat BA terpisah.</span></div>`+reviewLinks('hv-'+t[0])+STABS('#/hv',HV_T.map(x=>[x[0],x[1]]),t[0])+hvSld(HV_BAY_ASSET,SLD_TAB[t[0]])+t[2](),`<a class="btn p" href="#/laporan/laptek/hv">Laptek HV Apparatus</a>`)};
+/* Hasil inspeksi: satu pintu untuk semua jenis bay. Jenis dibaca dari nama bay di register. */
+const BAY_KINDS=[['Trafo',/trafo/i],['IBT',/\bIBT/i],['Penghantar',/penghantar/i],['Kapasitor',/kapasitor/i],['Reaktor',/reaktor/i],['Kopel',/kopel/i],['Catu daya DC',/catu daya/i]];
+const bayKind=a=>BAY_KINDS.find(([,re])=>re.test(a.bay))?.[0]||'Lainnya';
+const bayHref=a=>'#/inspeksi/'+encodeURIComponent(bayName(a));
+const BAY_GRP=['HV Apparatus','Proteksi','DC','Lainnya'];
+/* Lembar uji satu bay penuh yang sudah tersedia. */
+const baySheets=bay=>bay===ORG.bay?[['Proteksi','Lembar proteksi bay trafo','#/hasil']]:bay===PHT.bay?[['Proteksi','Lembar proteksi bay penghantar','#/penghantar']]:bay===HV.bay?[['HV Apparatus','Lembar CT, PT, PMS dan LA','#/hv']]:[];
+const bayDot=r=>r.issues.some(i=>!isDataIssue(i))?'<i class="bayDot" role="img" aria-label="Ada indikasi teknis"></i>':'';
+function bayList(){
+ const rows=popRows(),q=routeState().params,gis=[...new Set(rows.map(r=>r.gi))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true})),gi=gis.includes(q.get('gi'))?q.get('gi'):'',scope=gi?rows.filter(r=>r.gi===gi):rows;
+ const bays=l=>[...Map.groupBy(l,bayName).values()].sort((a,b)=>bayName(a[0]).localeCompare(bayName(b[0]),'id',{numeric:true}));
+ const kinds=[...BAY_KINDS.map(x=>x[0]),...(rows.some(r=>bayKind(r)==='Lainnya')?['Lainnya']:[])],kind=kinds.includes(q.get('jenis'))?q.get('jenis'):'';
+ const list=bays(kind?scope.filter(r=>bayKind(r)===kind):scope),count=k=>bays(scope.filter(r=>bayKind(r)===k)).length,cell=(l,g)=>l.filter(r=>popGrp(r)===g).map(r=>`<a data-bay-asset="${safe(r.id)}" href="${r.url}" title="${safe(r.fn)}">${safe(l.filter(x=>popCol(x)[0]===popCol(r)[0]).length>1?r.fn:popCol(r)[0])}${bayDot(r)}</a>`).join('')||'<span class="dim">—</span>';
+ const extra=BAY_GRP.slice(2).filter(g=>list.some(l=>l.some(r=>popGrp(r)===g))),cols=[...BAY_GRP.slice(0,2),...extra].filter(g=>list.some(l=>l.some(r=>popGrp(r)===g)));
+ const gap={Kapasitor:'Bank kapasitor',Reaktor:'Reaktor'}[kind];
+ return page('Hasil inspeksi',[['Hasil inspeksi']],P('Bay · '+list.length,`<div class="popGroups" role="group" aria-label="Jenis bay">${['',...kinds].map(k=>`<button type="button" data-bay-kind="${k}" aria-pressed="${k===kind}">${k||'Semua'} <span>${k?count(k):bays(scope).length}</span></button>`).join('')}</div>
+ <div class="flt"><label>GI <select data-bay-gi>${selectOptions([['','Semua GI'],...gis.map(g=>[g,g])],gi)}</select></label>${list.some(l=>l.some(bayDot))?'<span class="bayKey"><i class="bayDot"></i> Ada indikasi teknis</span>':''}</div>
+ ${list.length?`<table class="sdTable bayTable" data-bay-list><thead><tr><th>Bay</th>${cols.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${list.map(l=>`<tr data-bay="${safe(bayName(l[0]))}"><td><a href="${safe(bayHref(l[0]))}"><b>${safe(l[0].bay)}</b></a><small>${safe(l[0].gi)}</small></td>${cols.map(g=>`<td data-label="${g}"${l.some(r=>popGrp(r)===g)?'':' class="none"'}><div class="bayAssets">${cell(l,g)}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="empty" data-bay-empty>Belum ada aset bay ${safe(kind.toLowerCase())} pada register${gi?' '+safe(gi):''}.${gap?' '+templateGap({type:gap}):''}</p>`}`));
+}
+function bayPage(name){
+ const rows=popRows().filter(r=>bayName(r)===name),f=rows[0];
+ if(!f)return page('Bay tidak ditemukan',[['Analisis'],['Hasil inspeksi','#/inspeksi'],['Bay']],P('Bay tidak ada pada register','<a class="btn" href="#/inspeksi">Semua bay</a>'));
+ const sheets=baySheets(f.bay),last=r=>{const v=popVer(r),x=session.submits.filter(y=>y.aid===r.id),ok=x.filter(y=>y.status==='verified').at(-1),wait=x.filter(y=>y.status==='submitted').length,at=[v?.date||v?.measuredAt?.slice(0,10),ok&&(ok.measuredAt||ok.at).slice(0,10)].filter(Boolean).sort().at(-1);return (at?fmtD(at):'<span class="dim">Belum ada</span>')+(wait?`<small>${wait} menunggu verifikasi</small>`:'')};
+ const table=l=>`<table class="sdTable bayRows"><thead><tr><th>Aset</th><th>AHI</th><th>Uji terverifikasi terakhir</th><th>Indikasi teknis</th><th></th></tr></thead><tbody>${l.map(r=>{const i=r.issues.filter(i=>!isDataIssue(i));return `<tr data-bay-row="${safe(r.id)}"><td><b>${safe(r.fn)}</b><small>${safe([r.merk,r.tipe].filter(Boolean).join(' · '))}</small></td><td data-label="AHI">${r.ahi?r.ahi+' '+AHI_LBL[r.ahi]:'Belum dinilai'}</td><td data-label="Uji terverifikasi terakhir">${last(r)}</td><td data-label="Indikasi teknis">${i.length?safe(i[0].label)+(i.length>1?`<small>+${i.length-1} lainnya</small>`:''):'—'}</td><td><a class="btn s" href="${r.url}">Buka hasil</a></td></tr>`}).join('')}</tbody></table>`;
+ const groups=BAY_GRP.map(g=>[g,rows.filter(r=>popGrp(r)===g),sheets.filter(x=>x[0]===g)]).filter(x=>x[1].length||x[2].length);
+ return page(safe(f.bay),[['Analisis'],['Hasil inspeksi','#/inspeksi'],[f.bay]],P('Bay',kv([['GI',safe(f.gi)],['Unit',safe(f.ultg)],['Jenis bay',bayKind(f)],['Aset',rows.length]]))+groups.map(([g,l,sh])=>P(`${g} · ${l.length}`,(l.length?table(l):'')+(sh.length?`<div class="deskLinks">${sh.map(x=>`<a class="btn" data-bay-sheet href="${x[2]}">${x[1]}</a>`).join('')}</div>`:''))).join(''),`<a class="btn" href="${safe(filterHref('#/inspeksi',{jenis:bayKind(f),gi:f.gi}))}">Bay lain di GI ini</a>`);
+}
+R['/inspeksi']=name=>name?bayPage(decodeSafe(name)):bayList();
+function bindBay(){
+ const go=c=>{const y=scrollY;history.replaceState(null,'',filterHref('#/inspeksi',c));render();scrollTo(0,y)};
+ main.querySelectorAll('[data-bay-kind]').forEach(b=>b.onclick=()=>{const k=b.dataset.bayKind;go({jenis:k});main.querySelector(`[data-bay-kind="${k}"]`)?.focus({preventScroll:true})});
+ const gi=main.querySelector('[data-bay-gi]');if(gi)gi.onchange=()=>{go({gi:gi.value});main.querySelector('[data-bay-gi]').focus({preventScroll:true})};
+}
 function laptekHV(){return a4Doc({title:'HV Apparatus',doc:'LT-DEMO-2026-0171-HV',date:fmtD(HV.date),ins:HV.ins,sub:'Pengujian CT, PT, PMS dan LA bay 150 kV · Inspeksi Level 3',secs:HV_T.map(x=>[x[1],stripUI(x[2]())])});}
 R['/penghantar']=(sub='distance')=>{const S=[['lcd','1.1 LCD'],['distance','1.2 Distance'],['logic','1.3a Logika LCD–Distance'],['ar','1.3b PMT & AR'],['tele','1.3c PUTT/POTT'],['ocr','1.4 OCR-GFR'],['fungsi','1.5 Uji fungsi & pendukung'],['def','1.6 DEF'],['meter','1.8 Metering'],['rct','1.7 RCT & grounding'],['sync','1.9 Synchrocheck'],['lain','Fungsi lain']];
  const body={distance:()=>distWorkspace(true),ocr:()=>tocPage('A-OCR-PHT'),fungsi:phtFuncPage,meter:phtMeter,logic:phtLogic,ar:phtAR,tele:phtTele,def:phtDEF,sync:phtSync,lcd:phtLCD,rct:phtRCT,lain:phtMiss}[sub]||(()=>distWorkspace(true));
- return page('Hasil IL3 · Bay Penghantar',[['Detail Hasil Inspeksi','#/hasil'],['Bay Penghantar']],`<div class="banner"><span class="b">DATA SINTETIS</span><span>${PHT.bay} · ${PHT.ins} · struktur lembar mengikuti blangko HAR proteksi bay penghantar.</span></div>`+(sub==='ocr'||sub==='distance'?reviewLinks(sub==='ocr'?'A-OCR-PHT':'A-DIST'):'')+STABS('#/penghantar',S,sub)+body(),`<a class="btn p" href="#/laporan/laptek/pht">Laptek Bay Penghantar</a>`)};
+ return page('Hasil IL3 · Bay Penghantar',[['Analisis'],['Hasil inspeksi','#/inspeksi'],[PHT.bay,bayHref(assetRows.find(a=>a.bay===PHT.bay))],['Lembar proteksi']],`<div class="banner"><span class="b">DATA SINTETIS</span><span>${PHT.bay} · ${PHT.ins} · struktur lembar mengikuti blangko HAR proteksi bay penghantar.</span></div>`+(sub==='ocr'||sub==='distance'?reviewLinks(sub==='ocr'?'A-OCR-PHT':'A-DIST'):'')+STABS('#/penghantar',S,sub)+body(),`<a class="btn p" href="#/laporan/laptek/pht">Laptek Bay Penghantar</a>`)};
 function laptekPht(){const rev=locked()?'Rev. 0 · terbit':'Draf';A4DOC='LT-DEMO-2026-0163-PHT';const sec=a4Sec;
  const CH=[['1.1','LCD',()=>sec('1.1','LCD',stripUI(phtLCD()))],['1.2','Distance',()=>boxify(laptekGen('A-DIST'),'1.2','Distance')],['1.3a','Logika LCD–Distance',()=>sec('1.3a','Logika LCD–Distance',stripUI(phtLogic()))],['1.3b','PMT & auto-reclose',()=>sec('1.3b','PMT & auto-reclose',stripUI(phtAR()))],['1.3c','Teleproteksi PUTT/POTT',()=>sec('1.3c','Teleproteksi PUTT/POTT',stripUI(phtTele()))],['1.4','OCR-GFR Penghantar',()=>boxify(tocLaptek('A-OCR-PHT'),'1.4','OCR-GFR Penghantar')],['1.5','Uji fungsi rele & peralatan pendukung',()=>sec('1.5','Uji fungsi rele & peralatan pendukung',stripUI(phtFuncPage()))],['1.6','DEF',()=>sec('1.6','DEF',stripUI(phtDEF()))],['1.7','RCT & grounding',()=>sec('1.7','RCT & grounding',stripUI(phtRCT()))],['1.8','Metering',()=>sec('1.8','Metering',stripUI(phtMeter()))],['1.9','Synchrocheck',()=>sec('1.9','Synchrocheck',stripUI(phtSync()))],['—','Fungsi tanpa lembar sumber',()=>sec('L','Fungsi tanpa lembar sumber',stripUI(phtMiss()))]];
  const E=tocEval('A-OCR-PHT'),D=distFacts(),fb=PHT_FUNC.filter(f=>f[6]==='bad').length;
@@ -3483,9 +3518,16 @@ function batCells(D){
  return `<div data-bat-cells><div class="flt"><label>Sorot sel <select data-bat-cell><option value="">Tidak ada</option>${batIds.map(c=>`<option${c===+batView.c?' selected':''}>${c}</option>`).join('')}</select></label></div><h4>Tegangan tiap sel selama discharge</h4>${batPlot(svgBox(w,h1,a))}<h4>Selisih tiap sel dari median</h4><div class="chips">${ks.map(x=>`<button data-bat-hour="${x}" class="${x===k?'on':''}" aria-pressed="${x===k}">${BAT_SLOT[x]}</button>`).join('')}</div>${batPlot(svgBox(w,h2,b))}<div class="legend"><span><i style="background:#94a3b8"></i>${BAT.cells-on.length} sel lain</span><span>Disorot: lebih dari ${-BAT_MARK} mV di bawah median (batas demo)</span></div></div>`;
 }
 /* Sesi arsip hanya menyimpan durasi; bentuk kurvanya contoh yang diskalakan dari sesi terakhir. */
+/* Sesi dari WO yang sudah diverifikasi ikut deret kapasitas; yang belum diverifikasi tidak. */
+const batLive=()=>session.submits.filter(x=>x.src==='baterai'&&x.status==='verified').map(x=>({...batData(x.values),sid:x.id})).sort((a,b)=>a.date.localeCompare(b.date));
+const batNow=()=>{const D=batLive().at(-1);return D&&D.date>=BAT_LAST.date?D:BAT_LAST};
 const batShape=batSlots(BAT_LAST).map(k=>[batAt(BAT_LAST,k)/batMin(BAT_LAST),batTotal(batCol(BAT_LAST,k))]);
 const BAT_COLS=['#cbd5e1','#93c5fd','#2563eb','#d97706'];
-function batSets(D){const past=D===BAT_LAST?BAT.sessions.slice(0,-1):BAT.sessions,m=batMin(D);return [...past.map(S=>({label:fmtD(S.date),min:S.min,cap:S.cap,pts:batShape.map(([f,v])=>[f*S.min,v])})),{label:D===BAT_LAST?fmtD(D.date):'Draf',min:m,cap:batCap(D),cur:true,pts:batSlots(D).map(k=>[batAt(D,k),batTotal(batCol(D,k))]).filter(p=>p[1]!=null)}]}
+const batPoints=D=>batSlots(D).map(k=>[batAt(D,k),batTotal(batCol(D,k))]).filter(p=>p[1]!=null);
+function batSets(D){
+ const old=D===BAT_LAST?BAT.sessions.slice(0,-1):BAT.sessions,past=[...old.map(S=>({date:S.date,label:fmtD(S.date),min:S.min,cap:S.cap,pts:batShape.map(([f,v])=>[f*S.min,v])})),...(D===BAT_LAST?[]:batLive().filter(x=>x.sid!==D.sid).map(x=>({date:x.date,label:fmtD(x.date),min:batMin(x),cap:batCap(x),pts:batPoints(x)})))];
+ return [...past.filter(x=>!D.date||x.date<=D.date).slice(-3),{label:D===BAT_LAST||D.sid?fmtD(D.date):'Draf',min:batMin(D),cap:batCap(D),cur:true,pts:batPoints(D)}];
+}
 function batCurves(D){
  const sets=batSets(D),all=sets.flatMap(s=>s.pts.map(p=>p[1])),w=900,h=260,m={l:46,r:14,t:24,b:32},xm=Math.max(330,Math.ceil(Math.max(...sets.map(s=>s.min||0))/60)*60),y0=Math.min(98,Math.floor(Math.min(...all)/2)*2),y1=Math.max(106,Math.ceil(Math.max(...all)/2)*2);
  const A=axes(w,h,m,0,xm,y0,y1,'menit sejak mulai discharge','V total',6,Math.min(8,(y1-y0)/2),v=>v.toFixed(0),v=>v.toFixed(0));let s=A.s;
@@ -3510,16 +3552,21 @@ function batBoost(D){
 const batGround=(p,n)=>p==null&&n==null?'—':`${p==null?'—':fx(p,1)} V / ${n==null?'—':fx(n,1)} V`;
 function batWorkspace(D=BAT_LAST){
  const cap=batCap(D),first=BAT.sessions[0],low=batLow(D),weak=batWeak(D),st=(c,t)=>D===BAT_LAST?STATUS(c,t):`<span class="b ${c}">${t}</span>`,num=(v,u)=>v==null?'—':fx(v,1)+' '+u;
- return `<div class="banner"><span class="b">DATA SINTETIS</span><span>${D===BAT_LAST?'Sesi contoh. Isian yang sama tersedia di Form inspeksi.':'Pratinjau dari isian draf.'}</span></div>
+ return `<div class="banner"><span class="b">DATA SINTETIS</span><span>${D===BAT_LAST?'Sesi contoh. Isian yang sama tersedia di Form inspeksi.':D.sid?`Sesi <a href="#/verifikasi/${encodeURIComponent(D.sid)}">${safe(D.sid)}</a> dari WO.`:'Pratinjau dari isian draf.'}</span></div>
  <div class="g g73">${CARD(1,'Kapasitas antar sesi',[AHI_TAG,['IL3 2 Tahunan','na']],cap!=null?st(cap<first.cap?'warn':'ok',`${cap}% · ${cap===first.cap?'sama dengan':(cap<first.cap?'turun ':'naik ')+Math.abs(cap-first.cap)+' poin dari'} ${first.date.slice(0,4)}`):st('na',batMin(D)!=null&&!batSame(D)?'Kondisi uji berbeda, tidak dibandingkan':'Belum dapat dihitung'),batCapBars(D))}
  ${CARD(2,'Ringkasan sesi',[NOAHI],'',kv([['Tanggal',D.date?fmtD(D.date):'—'],['Jenis / sel',BAT.type+' · '+BAT.cells+' sel'],['Alat uji',safe(D.inst)||'—'],['Suhu ruang',num(D.temp,'°C')],['Arus discharge',num(D.idis,'A')],['Durasi sampai stop',batDur(batMin(D))],['Kapasitas',cap==null?'—':cap+'%'],['Sel lemah',batLowText(D)],['P–G / N–G sebelum',batGround(D.pgB,D.ngB)],['P–G / N–G sesudah',batGround(D.pgA,D.ngA)],...(D.note?[['Catatan',safe(D.note)]]:[])]))}</div>
  ${CARD(3,'Tegangan total selama discharge',[NOAHI],'',batCurves(D))}
  ${CARD(4,'Tegangan per sel',[NOAHI],batSlots(D).length?st(low.length?'bad':'ok',low.length?low.length+' sel di bawah median':'Tidak ada sel menyimpang'):'',batCells(D))}
  ${CARD(5,'Boosting per sel',[NOAHI],D.a.some(v=>v!=null)?st(weak.length?'warn':'ok',weak.length?weak.length+' sel tidak naik setara':'Kenaikan setara'):'',batBoost(D))}`;}
 /* Form uji kapasitas baterai: isian mentah disimpan sebagai teks supaya nilai salah ketik tetap terlihat. */
-const BAT_META=[['date','Tanggal uji','date'],['inst','Nomor seri alat uji','text'],['temp','Suhu ruang (°C)','num'],['idis','Arus discharge (A)','num'],['stopV','Tegangan stop (V)','num'],['start','Waktu mulai discharge','time'],['stop','Waktu tegangan stop tercapai','time'],['pgB','P–G sebelum boosting (V)','num'],['ngB','N–G sebelum boosting (V)','num'],['pgA','P–G sesudah boosting (V)','num'],['ngA','N–G sesudah boosting (V)','num']];
-const BAT_KEY='pi-draft-A-BAT',BAT_STEPS=[['kondisi','Kondisi uji'],['sel','Tegangan per sel'],['boosting','Boosting'],['pratinjau','Pratinjau hasil']];
-const batRaw=()=>{try{const d=JSON.parse(localStorage.getItem(BAT_KEY))||{};return {m:d.m||{},c:d.c||{}}}catch{return {m:{},c:{}}}};
+const BAT_META=[['date','Tanggal uji','date'],['inst','Nomor seri alat uji','text'],['temp','Suhu ruang (°C)','num'],['idis','Arus discharge (A)','num'],['stopV','Tegangan stop (V)','num'],['start','Waktu mulai discharge','time'],['stop','Waktu tegangan stop tercapai','time'],['pgB','P–G sebelum boosting (V)','num'],['ngB','N–G sebelum boosting (V)','num'],['pgA','P–G sesudah boosting (V)','num'],['ngA','N–G sesudah boosting (V)','num'],['evidence','Referensi bukti (opsional)','text']];
+const BAT_READ=[...BAT_SLOT,'Sebelum boosting','Sesudah boosting'],BAT_STEPS=[['kondisi','Kondisi uji'],['sel','Tegangan per sel'],['boosting','Boosting'],['pratinjau','Pratinjau hasil']];
+/* Draf dipisah per WO. undefined = WO tidak memuat baterai ini. */
+const batWork=()=>fleetWork(BAT),batKey=()=>'pi-draft-'+fleetKey(BAT);
+const batSent=w=>w?srOf(fleetSid(w.id,BAT.id)):null;
+const batDeny=(w=batWork())=>w===undefined?'Aset tidak ada dalam WO ini.':w?waDenied(w)||crewAid(BAT.id)||waStop(waCheck(w.id,BAT.id))||srReady(fleetSid(w.id,BAT.id)):fieldRoleReason();
+const batRaw=(key=batKey())=>{const d=fleetDraft(key.slice(9));return {m:d?.m||{},c:d?.c||{}}};
+const batFilled=d=>[d?.m,d?.c].some(x=>Object.values(x||{}).some(v=>String(v??'').trim()));
 const batNum=(v,lo,hi)=>{const t=String(v??'').trim().replace(',','.');if(!t)return null;return /^-?\d+(\.\d+)?$/.test(t)&&+t>=lo&&+t<=hi?+t:NaN};
 const batCellNum=v=>batNum(v,-2,3),batClean=v=>Number.isNaN(v)?null:v;
 /* Kolom isian: 0–6 pembacaan discharge, 7 sebelum boosting, 8 sesudah boosting. */
@@ -3529,29 +3576,75 @@ function batData(r=batRaw()){
  return D;
 }
 const batCount=(r,k)=>batIds.filter(c=>String(r.c[k+'-'+c]??'').trim()).length;
-const batBad=r=>[...BAT_META.filter(([k,,t])=>t==='num'&&Number.isNaN(batNum(r.m[k],-1000,1000))).map(x=>x[1]),...[...BAT_SLOT,'Sebelum boosting','Sesudah boosting'].flatMap((l,k)=>batIds.filter(c=>Number.isNaN(batCellNum(r.c[k+'-'+c]))).map(c=>`${l} sel ${c}`))];
+const batBad=r=>[...BAT_META.filter(([k,,t])=>t==='num'&&Number.isNaN(batNum(r.m[k],-1000,1000))).map(x=>x[1]),...BAT_READ.flatMap((l,k)=>batIds.filter(c=>Number.isNaN(batCellNum(r.c[k+'-'+c]))).map(c=>`${l} sel ${c}`))];
+const batSkip=(D,k)=>k===5&&batMin(D)!=null&&batMin(D)<300;
 function batGaps(r){
- const min=batMin(batData(r)),out=BAT_META.filter(([k])=>!String(r.m[k]??'').trim()).map(x=>x[1]);
- [...BAT_SLOT,'Sebelum boosting','Sesudah boosting'].forEach((l,k)=>{const n=batCount(r,k);if(k===5&&min!=null&&min<300)return;if(n<BAT.cells)out.push(`${l}: ${BAT.cells-n} sel`)});
+ const D=batData(r),out=BAT_META.filter(([k])=>k!=='evidence'&&!String(r.m[k]??'').trim()).map(x=>x[1]);
+ BAT_READ.forEach((l,k)=>{const n=batCount(r,k);if(n<BAT.cells&&!batSkip(D,k))out.push(`${l}: ${BAT.cells-n} sel`)});
  return out;
 }
+/* Wajib untuk menghitung kapasitas; isian lain boleh kosong bila alasannya dicatat. */
+function batProblem(r){
+ const bad=batBad(r),need=['date','inst','idis','stopV','start','stop'].find(k=>!String(r.m[k]??'').trim()),gaps=batGaps(r);
+ if(bad.length)return `Perbaiki nilai tidak valid: ${bad.slice(0,3).join(', ')}${bad.length>3?` dan ${bad.length-3} lainnya`:''}.`;
+ if(need)return `${BAT_META.find(x=>x[0]===need)[1]} belum diisi.`;
+ if(r.m.date>TODAY)return 'Tanggal uji tidak boleh setelah hari ini.';
+ if(batMin(batData(r))==null)return 'Waktu mulai dan waktu stop tidak boleh sama.';
+ if(!batCount(r,0)||!batCount(r,6))return 'Isi tegangan sel pada pembacaan Awal dan Akhir.';
+ if(gaps.length&&(r.m.note||'').trim().length<5)return `Masih kosong: ${gaps.slice(0,3).join(', ')}${gaps.length>3?` dan ${gaps.length-3} lainnya`:''}. Lengkapi atau tulis alasannya pada Catatan.`;
+ return '';
+}
+const batForm=()=>{const f=allTemplates().find(x=>x.id==='FRM-PUS-BAT');return {name:templateName(f),version:templateVersion(f),fid:f.id}};
+function batSubmit(id){
+ const w=waWork(id),a=w?.assets.find(x=>x.id===BAT.id);
+ if(!a)return 'Aset tidak ada dalam WO ini.';
+ const r=batRaw('pi-draft-'+BAT.id+'@'+id),no=batDeny(w)||batProblem(r);
+ if(no)return no;
+ return srPush({id:fleetSid(id,BAT.id),src:'baterai',aid:BAT.id,asset:srAsset(a),wo:w.wo,work:id,form:batForm(),values:{m:structuredClone(r.m),c:structuredClone(r.c),note:r.m.note||'',evidence:r.m.evidence||''},prep:[],measuredAt:new Date(r.m.date+'T'+r.m.start).toISOString()});
+}
+/* Satu baris per isian kondisi dan per pembacaan; sel yang menyimpang mendapat baris sendiri agar dapat ditandai. */
+function batRows(v){
+ const D=batData(v),raw=k=>String(v.m[k]??'').trim();
+ return [...BAT_META.filter(([k])=>k!=='evidence').map(([k,l,t])=>{const u=l.match(/ \((.+)\)$/);return ['Kondisi uji',u?l.slice(0,-u[0].length):l,raw(k)?safe(t==='date'?fmtD(raw(k)):raw(k)):'Belum diisi',u?.[1]||'','m-'+k]}),
+  ['Hasil','Kapasitas',batCap(D)==null?'Tidak dihitung':String(batCap(D)),batCap(D)==null?'':'%','kapasitas'],
+  ...BAT_READ.map((l,k)=>{const list=k===7?D.b:k===8?D.a:batCol(D,k),known=list.filter(x=>x!=null),t=batTotal(list),lo=Math.min(...known);return ['Tegangan per sel',l,!known.length?batSkip(D,k)?'Tidak dicapai':'Belum diisi':`${known.length}/${BAT.cells} sel · ${t==null?'total belum lengkap':'total '+fx(t,1)+' V'} · terendah sel ${list.indexOf(lo)+1}, ${fx(lo,3)} V`,'','k-'+k]}),
+  ...batLow(D).map(c=>['Sel '+c,'Discharge',batSlots(D).map(k=>`${BAT_SLOT[k]} ${D.v[c-1][k]==null?'—':fx(D.v[c-1][k],3)}`).join(' · '),'V','c-'+c]),
+  ...batWeak(D).map(c=>['Sel '+c,'Boosting',`Sebelum ${D.b[c-1]==null?'—':fx(D.b[c-1],3)} · sesudah ${fx(D.a[c-1],3)}`,'V','b-'+c])];
+}
+const batTable=v=>`<div class="gridScroll"><table class="sdTable batAll" aria-label="Tegangan ${BAT.cells} sel"><thead><tr><th>Sel</th>${BAT_READ.map(l=>`<th class="n">${l}</th>`).join('')}</tr></thead><tbody>${batIds.map(c=>`<tr><td><b>${c}</b></td>${BAT_READ.map((_,k)=>`<td class="n">${safe(v.c[k+'-'+c])||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 let batSlot=0;
-function batFormPage(step='kondisi'){
- if(!BAT_STEPS.some(([k])=>k===step))step='kondisi';
- const r=batRaw(),D=batData(r),a=ASSETS.find(x=>x.id==='A-BAT'),deny=fieldRoleReason(),off=deny?' disabled':'',boost=step==='boosting',ks=boost?[7,8]:BAT_SLOT.map((_,k)=>k),k=ks.includes(batSlot)?batSlot:ks[0],name=k=>[...BAT_SLOT,'Sebelum boosting','Sesudah boosting'][k];
- const body=step==='kondisi'?P('Kondisi uji',`<fieldset class="ffSet"${off}>${BAT_META.map(([key,l,t])=>`<label>${l}<input data-bat-meta="${key}" ${t==='num'?'inputmode="decimal"':`type="${t}"`} value="${safe(r.m[key])}"${t==='num'&&Number.isNaN(batNum(r.m[key],-1000,1000))?' aria-invalid="true"':''}></label>`).join('')}<label class="wide">Catatan dan sel yang tidak diukur<textarea data-bat-meta="note" rows="2" maxlength="400">${safe(r.m.note)}</textarea></label></fieldset><div data-bat-calc>${batCalc(D)}</div>`)
+function batBody(step,w){
+ const r=batRaw(),D=batData(r),off=batDeny(w)?' disabled':'',boost=step==='boosting',ks=boost?[7,8]:BAT_SLOT.map((_,k)=>k),k=ks.includes(batSlot)?batSlot:ks[0];
+ return step==='kondisi'?P('Kondisi uji',`<fieldset class="ffSet"${off}>${BAT_META.map(([key,l,t])=>`<label>${l}<input data-bat-meta="${key}" ${t==='num'?'inputmode="decimal"':`type="${t}"`} value="${safe(r.m[key])}"${t==='num'&&Number.isNaN(batNum(r.m[key],-1000,1000))?' aria-invalid="true"':''}></label>`).join('')}<label class="wide">Catatan dan sel yang tidak diukur<textarea data-bat-meta="note" rows="2" maxlength="400">${safe(r.m.note)}</textarea></label></fieldset><div data-bat-calc>${batCalc(D)}</div>`)
   :step==='pratinjau'?batPreview(r,D)
-  :P(boost?'Boosting per sel':'Tegangan per sel',`<div class="chips batSlots" role="group" aria-label="Pembacaan">${ks.map(x=>`<button type="button" data-bat-slot="${x}" class="${x===k?'on':''}" aria-pressed="${x===k}">${name(x)} <small>${batCount(r,x)}/${BAT.cells}</small></button>`).join('')}</div><div data-bat-sum>${batSumText(D,k)}</div><fieldset class="batGrid" aria-label="${name(k)}"${off}>${batIds.map(c=>{const v=r.c[k+'-'+c]??'';return `<label><span>${c}</span><input data-bat-in="${k}-${c}" inputmode="decimal" aria-label="${name(k)} sel ${c} (V)" value="${safe(v)}"${Number.isNaN(batCellNum(v))?' aria-invalid="true"':''}></label>`}).join('')}</fieldset><p class="tplHint">Tempel satu kolom atau beberapa kolom dari Excel pada sel pertama.</p>`);
- return page('Form inspeksi · Baterai',[['Monitoring AHI','#/ahi'],['Baterai','#/aset/A-BAT/hasil'],['Form inspeksi']],`${deny?`<p class="guard tplGuard" role="status"><strong>Mode baca.</strong> ${safe(deny)}</p>`:''}${P('Identitas aset',`<p>${safe([ORG.gi,a.fn,a.tid,a.merk,a.tipe,'SN '+a.sn].join(' · '))}</p>${deny?'':'<div class="deskLinks"><button type="button" class="btn" data-bat-fill>Isi data contoh</button><button type="button" class="btn" data-bat-clear>Kosongkan</button></div>'}`)}
- <nav aria-label="Bagian form"><ol class="templateSteps">${BAT_STEPS.map(([s,l])=>`<li><a href="#/aset/A-BAT/form/${s}"${s===step?' aria-current="step"':''}>${l}</a></li>`).join('')}</ol></nav>${body}`,'<a class="btn" href="#/aset/A-BAT/hasil">Hasil terakhir</a>');
+  :P(boost?'Boosting per sel':'Tegangan per sel',`<div class="chips batSlots" role="group" aria-label="Pembacaan">${ks.map(x=>`<button type="button" data-bat-slot="${x}" class="${x===k?'on':''}" aria-pressed="${x===k}">${BAT_READ[x]} <small>${batCount(r,x)}/${BAT.cells}</small></button>`).join('')}</div><div data-bat-sum>${batSumText(D,k)}</div><fieldset class="batGrid" aria-label="${BAT_READ[k]}"${off}>${batIds.map(c=>{const v=r.c[k+'-'+c]??'';return `<label><span>${c}</span><input data-bat-in="${k}-${c}" inputmode="decimal" aria-label="${BAT_READ[k]} sel ${c} (V)" value="${safe(v)}"${Number.isNaN(batCellNum(v))?' aria-invalid="true"':''}></label>`}).join('')}</fieldset><p class="tplHint">Tempel satu kolom atau beberapa kolom dari Excel pada sel pertama.</p>`);
+}
+const batStep=step=>BAT_STEPS.some(([k])=>k===step)?step:'kondisi';
+const batTools=deny=>deny?'':'<div class="deskLinks"><button type="button" class="btn" data-bat-fill>Isi data contoh</button><button type="button" class="btn" data-bat-clear>Kosongkan</button></div>';
+const batReturned=x=>x?.status==='returned'?`<div class="waMsg" data-sr-returned><b>Dikembalikan verifikator</b>${srMarks(x)}</div>`:'';
+function batFormPage(step){
+ step=batStep(step);
+ const w=batWork(),a=assetRows.find(x=>x.id===BAT.id),sent=batSent(w);
+ if(w===undefined)return guardPage('schedule','Aset tidak ada dalam WO ini','Buka form dari daftar aset WO.',[['Jadwal inspeksi','#/jadwal']]);
+ if(sent&&sent.status!=='returned')return page(a.fn,[['Jadwal','#/jadwal'],[a.tid]],P('Hasil sudah diajukan',srFacts(sent)+`<div class="deskLinks"><a class="btn p" href="${safe(srHref(sent))}">Buka sesi</a></div>`));
+ const deny=batDeny(w),q=w?'?wo='+encodeURIComponent(w.id):'';
+ return page('Form inspeksi · Baterai',w?[['Jadwal','#/jadwal'],[w.wo,waHref(w.id)],['Form inspeksi']]:[['Monitoring AHI','#/ahi'],['Baterai','#/aset/A-BAT/hasil'],['Form inspeksi']],`${deny?`<p class="guard tplGuard" role="status"><strong>Mode baca.</strong> ${safe(deny)}</p>`:''}${batReturned(sent)}${P('Identitas aset',`<p>${safe([w?.wo,a.gi,a.fn,a.tid,a.merk,a.tipe,'SN '+a.sn].filter(Boolean).join(' · '))}</p>${batTools(deny)}`)}
+ <nav aria-label="Bagian form"><ol class="templateSteps">${BAT_STEPS.map(([s,l])=>`<li><a href="#/aset/A-BAT/form/${s}${q}"${s===step?' aria-current="step"':''}>${l}</a></li>`).join('')}</ol></nav>${batBody(step,w)}${step==='pratinjau'||!w?P('Pengajuan',fleetSubmitPanel(a,w)):''}`,'<a class="btn" href="#/aset/A-BAT/hasil">Hasil terakhir</a>');
+}
+/* Layar yang sama di mobile, tanpa kepala halaman web. */
+function batMobile(w,a,head,step){
+ step=batStep(step);
+ const sent=batSent(w),deny=batDeny(w),at=BAT_STEPS.findIndex(x=>x[0]===step),to=i=>mTo('isi',w.id,a.id,BAT_STEPS[i][0]);
+ return `${head}${mTabs(BAT_STEPS.map(([k],i)=>[k,['Kondisi','Sel','Boosting','Tinjau'][i],to(i)]),step)}${mGuard(deny)}${sent?`<div class="mcard waMsg" data-sr-returned><b>Dikembalikan verifikator</b>${srMarks(sent)}</div>`:''}<p class="mwarn" role="alert" data-sr-error hidden></p>${step==='kondisi'?batTools(deny):''}${batBody(step,w)}
+ ${deny?'':mFoot(`${at?`<a class="mbtn2" href="${to(at-1)}">Sebelumnya</a>`:''}${at<3?`<a class="mbtn" href="${to(at+1)}">Lanjut</a>`:`<button type="button" class="mbtn" data-sr-submit="${safe(w.id)}" data-aid="${safe(a.id)}">${sent?'Ajukan ulang':'Ajukan untuk verifikasi'}</button>`}`)}`;
 }
 const batCalc=D=>{const c=batCap(D),m=batMin(D);return kv([['Durasi sampai stop',batDur(m)],['Kapasitas',c!=null?c+'%':m!=null&&D.idis!=null&&D.stopV!=null?'Tidak dihitung · arus atau tegangan stop berbeda dari sesi sebelumnya':'Belum dapat dihitung']])};
 function batSumText(D,k){const list=k===7?D.b:k===8?D.a:batCol(D,k),known=list.filter(v=>v!=null),t=batTotal(list),lo=known.length?Math.min(...known):null;return kv([['Tegangan total',t==null?`Menunggu ${BAT.cells-known.length} sel`:fx(t,1)+' V'],['Sel terendah',lo==null?'—':`Sel ${list.indexOf(lo)+1} · ${fx(lo,3)} V`]])}
 function batPreview(r,D){
  const bad=batBad(r),gaps=batGaps(r),list=(t,x,c)=>x.length?`<details class="fold"${x.length<8?' open':''}><summary><span class="b ${c}">${x.length}</span> ${t}</summary><p>${x.map(safe).join(' · ')}</p></details>`:'';
- return P('Kelengkapan isian',bad.length||gaps.length?list('Tidak valid, belum ikut grafik',bad,'bad')+list('Belum diisi',gaps,'warn'):'<p><span class="b ok">Lengkap</span></p>')+(Object.values(r.c).some(Boolean)||Object.values(r.m).some(Boolean)?batWorkspace(D):'<p class="empty">Belum ada isian.</p>');
+ return P('Kelengkapan isian',bad.length||gaps.length?list('Tidak valid, belum ikut grafik',bad,'bad')+list('Belum diisi',gaps,'warn'):'<p><span class="b ok">Lengkap</span></p>')+(batFilled(r)?batWorkspace(D):'<p class="empty">Belum ada isian.</p>');
 }
-function batExample(){const m=Object.fromEntries(BAT_META.map(([k])=>[k,String(BAT_LAST[k])])),c={};m.date=TODAY;m.note='';batIds.forEach((n,i)=>{BAT_SLOT.forEach((_,k)=>{if(BAT_LAST.v[i][k]!=null)c[k+'-'+n]=fx(BAT_LAST.v[i][k],3)});c['7-'+n]=fx(BAT_LAST.b[i],3);c['8-'+n]=fx(BAT_LAST.a[i],2)});return {m,c}}
+function batExample(){const m=Object.fromEntries(BAT_META.map(([k])=>[k,String(BAT_LAST[k])])),c={};m.date=TODAY;m.note='';m.evidence='';batIds.forEach((n,i)=>{BAT_SLOT.forEach((_,k)=>{if(BAT_LAST.v[i][k]!=null)c[k+'-'+n]=fx(BAT_LAST.v[i][k],3)});c['7-'+n]=fx(BAT_LAST.b[i],3);c['8-'+n]=fx(BAT_LAST.a[i],2)});return {m,c}}
 function bindBat(){
  const again=focus=>{const y=scrollY;render();scrollTo(0,y);main.querySelector(focus)?.focus({preventScroll:true})};
  const el=main.querySelector('[data-bat-cells]');
@@ -3559,17 +3652,17 @@ function bindBat(){
   el.querySelector('[data-bat-cell]').onchange=e=>{batView.c=e.target.value;again('[data-bat-cell]')};
   el.querySelectorAll('[data-bat-hour]').forEach(b=>b.onclick=()=>{batView.k=+b.dataset.batHour;again(`[data-bat-hour="${batView.k}"]`)});
  }
- const save=r=>{if(fieldRoleReason())return false;try{localStorage.setItem(BAT_KEY,JSON.stringify(r));return true}catch{toast('Penyimpanan browser penuh. Isian belum tersimpan.','bad')}};
+ const save=r=>{if(batDeny())return false;try{localStorage.setItem(batKey(),JSON.stringify(r));return true}catch{toast('Penyimpanan browser penuh. Isian belum tersimpan.','bad')}};
  main.querySelectorAll('[data-bat-meta]').forEach(i=>i.oninput=()=>{const r=batRaw(),k=i.dataset.batMeta;r.m[k]=i.value;if(!save(r))return;if(i.inputMode==='decimal')i.setAttribute('aria-invalid',Number.isNaN(batNum(i.value,-1000,1000)));main.querySelector('[data-bat-calc]').innerHTML=batCalc(batData(r))});
  main.querySelectorAll('[data-bat-slot]').forEach(b=>b.onclick=()=>{batSlot=+b.dataset.batSlot;again(`[data-bat-slot="${batSlot}"]`)});
  const cells=[...main.querySelectorAll('[data-bat-in]')];
  cells.forEach((i,n)=>{
   const [k,c]=i.dataset.batIn.split('-').map(Number);
   i.oninput=()=>{const r=batRaw();r.c[i.dataset.batIn]=i.value;if(!save(r))return;i.setAttribute('aria-invalid',Number.isNaN(batCellNum(i.value)));main.querySelector('[data-bat-sum]').innerHTML=batSumText(batData(r),k);main.querySelector(`[data-bat-slot="${k}"] small`).textContent=`${batCount(r,k)}/${BAT.cells}`};
-  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();cells[n+1]?.focus();cells[n+1]?.select()}};
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();cells[n+1]?.focus();cells[n+1]?.select()}};
   i.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\r/g,'').replace(/\n$/,'');if(!/[\n\t]/.test(t))return;e.preventDefault();const r=batRaw(),end=k<7?6:8;let used=0,skip=0;t.split('\n').forEach((row,y)=>row.split('\t').forEach((v,x)=>{if(c+y>BAT.cells||k+x>end){if(v.trim())skip++;return}r.c[(k+x)+'-'+(c+y)]=v.trim();used++}));if(save(r)){toast(`${used} nilai ditempel.${skip?` ${skip} nilai di luar jumlah sel atau kolom tidak dipakai.`:''}`,skip?'bad':'ok');again(`[data-bat-in="${k}-${c}"]`)}};
  });
- const fill=main.querySelector('[data-bat-fill]'),clear=main.querySelector('[data-bat-clear]'),has=()=>{const r=batRaw();return Object.values(r.c).some(Boolean)||Object.values(r.m).some(Boolean)};
+ const fill=main.querySelector('[data-bat-fill]'),clear=main.querySelector('[data-bat-clear]'),has=()=>batFilled(batRaw());
  if(fill)fill.onclick=async()=>{if(has()&&!await confirmDlg('Isi data contoh','Isian draf sekarang akan diganti data sintetis.'))return;if(save(batExample())){toast('Data contoh diisi.','ok');again('[data-bat-fill]')}};
  if(clear)clear.onclick=async()=>{if(!has()||!await confirmDlg('Kosongkan form','Semua isian draf baterai dihapus.'))return;if(save({m:{},c:{}}))again('[data-bat-clear]')};
 }
@@ -3751,7 +3844,7 @@ const mFormJobs=()=>session.formWos.filter(w=>w.ultg===userUnit&&w.status!=='Dra
 const mOcrMine=()=>userUnit===REVIEW_FIX['INS-DEMO-0142'].unit&&!crewReason('proteksi');
 const mBack=()=>session.submits.filter(x=>x.status==='returned'&&x.asset.ultg===userUnit&&!crewAid(x.aid));
 const mEntry=(w,a)=>w.run?'#/isian/'+w.run.id:waEntry(w,a)?mTo('isi',w.id,a.id):'';
-const mDraft=(w,a)=>Object.entries(fleetDraft(a.id+'@'+w.id)).some(([k,v])=>/first$|second$/.test(k)&&v);
+const mDraft=(w,a)=>a.id===BAT.id?batFilled(fleetDraft(a.id+'@'+w.id)):Object.entries(fleetDraft(a.id+'@'+w.id)).some(([k,v])=>/first$|second$/.test(k)&&v);
 function mAssetState(w,a){
  const c=waCheck(w.id,a.id),sent=session.submits.find(x=>x.work===w.id&&x.aid===a.id);
  if(sent)return sent.status==='returned'?['bad','Dikembalikan']:sent.status==='verified'?['ok','Terverifikasi']:['ok','Diajukan'];
@@ -3771,7 +3864,7 @@ function mWO(){
  const count=l=>[...jobs,...forms,...ocr].filter(x=>l==='semua'||x.level===l).length,ready=jobs.filter(x=>!wfHold(x)&&show(x)),held=jobs.filter(x=>wfHold(x)&&show(x)),back=mBack();
  const sec=(t,rows)=>rows.length?`<h2 class="msec">${t} <span>${rows.length}</span></h2>${rows.join('')}`:'';
  const fcard=w=>{const list=mAssets(w),n=list.filter(a=>waSent(w,a)).length;return mJobCard({href:mTo('wo',w.id),level:w.level,name:w.name,place:mPlace(w),wo:w.wo,due:w.date,crew:WA_CREW[waFamily(w.assets[0])]||'',prog:mBar(n,list.length,`${n} dari ${list.length} aset diajukan`)})};
- const body=sec('Perlu diperbaiki',back.map(x=>`<a class="mcard mjob" href="${safe(x.src==='aset'?mTo('isi',x.work,x.aid,'tinjau'):srEditHref(x))}"><div class="mjobTop">${dashBadge(['bad','Dikembalikan'])}</div><h2>${safe(x.asset.fn)}</h2><p>${safe(x.asset.gi)} · ${safe(x.asset.bay)}</p><p class="mjobNote">${safe(x.returned?.note||Object.values(x.marks||{})[0]?.text||'Lihat catatan verifikator')}</p></a>`))
+ const body=sec('Perlu diperbaiki',back.map(x=>`<a class="mcard mjob" href="${safe(x.src==='aset'?mTo('isi',x.work,x.aid,'tinjau'):x.src==='baterai'?mTo('isi',x.work,x.aid):srEditHref(x))}"><div class="mjobTop">${dashBadge(['bad','Dikembalikan'])}</div><h2>${safe(x.asset.fn)}</h2><p>${safe(x.asset.gi)} · ${safe(x.asset.bay)}</p><p class="mjobNote">${safe(x.returned?.note||Object.values(x.marks||{})[0]?.text||'Lihat catatan verifikator')}</p></a>`))
   +sec('Siap dikerjakan',[...ready.map(mJob),...forms.filter(show).map(fcard)])
   +sec('Sudah diukur',ocr.filter(show).map(x=>mJobCard({href:mTo('form'),attr:'data-ms="form"',level:x.level,out:mOut(x),name:'OCR/GFR HV',place:mPlace(x),crew:WA_CREW.proteksi,wo:x.wo,due:x.due,prog:mBar(coverage().filled+coverage().skipped,coverage().total,`${coverage().filled} dari ${coverage().total} titik terisi · ${safe(session.status)}`)})))
   +sec('Belum dapat dikerjakan',held.map(mJob));
@@ -3815,7 +3908,7 @@ const M_PREP='<button type="button" class="mbtn" data-m-prep>Konfirmasi persiapa
 const mStepBar=(cur,open,href)=>`<ol class="mstep">${[['siap','Persiapan'],['ukur','Ukur'],['tinjau','Tinjau']].map(([k,t],i)=>{const inner=`<i>${i+1}</i>${t}`;return `<li${k===cur?' class="on" aria-current="step"':''}>${open||k==='siap'?`<a href="${href(k)}">${inner}</a>`:`<span>${inner}</span>`}</li>`}).join('')}</ol>`;
 const mTabs=(list,cur)=>`<nav class="mtabs" aria-label="Titik ukur">${list.map(([k,label,href,full])=>`<a href="${safe(href)}"${k===cur?' aria-current="true"':''}>${label}${full?' <i class="ri-check-line" aria-label="terisi"></i>':''}</a>`).join('')}</nav>`;
 function mEntryPage(){
- const p=mParts(),id=mWorkId(),w=waWork(id),a=demoFleet.find(y=>y.id===decodeSafe(p[3])&&w?.assets.some(z=>z.id===y.id));
+ const p=mParts(),id=mWorkId(),w=waWork(id),a=w?.assets.find(y=>y.id===decodeSafe(p[3])&&(y.id===BAT.id||demoFleet.some(z=>z.id===y.id)));
  if(!a)return mMissing('Formulir tidak ditemukan','Buka formulir dari aset pada WO.');
  const sent=srOf(fleetSid(id,a.id)),head=mHead(safe(a.fn),mTo('aset',id,a.id),`${safe(a.tid)} · ${safe(w.wo)}`),list=mAssets(w);
  if(sent&&sent.status!=='returned'){
@@ -3823,6 +3916,7 @@ function mEntryPage(){
    return `${head}<section class="mcard" data-m-sent><div class="mjobTop">${stBadge(sent.status)}</div><h2>${sent.status==='verified'?'Hasil sudah diverifikasi':'Hasil sudah diajukan'}</h2><p class="mjobSub">${safe(sent.by)} · ${prepTime(sent.at)}</p></section>${mResults(srRows(sent))}
    ${mFoot(next?`<a class="mbtn2" href="${mTo('wo',id)}">Ke WO</a><a class="mbtn" href="${mTo('aset',id,next.id)}">Aset berikutnya</a>`:`<a class="mbtn" href="${mTo('wo',id)}">Kembali ke WO</a>`)}`;
  }
+ if(a.id===BAT.id)return batMobile(w,a,head,p[4]);
  const m=a.method,draft=fleetDraft(a.id+'@'+id),profile=PREP_FLEET[a.code],key='aset:'+a.id+'@'+id,stop=waDenied(w)||crewAid(a.id)||waStop(waCheck(id,a.id)),open=!stop&&(!profile||prepOpen(key));
  const step=open&&['ukur','tinjau'].includes(p[4])?p[4]:'siap',top=head+mStepBar(step,open,k=>mTo('isi',id,a.id,k))+mGuard(stop)+(sent?`<div class="mcard waMsg" data-sr-returned><b>Dikembalikan verifikator</b>${srMarks(sent)}</div>`:'');
  const text=(name,label)=>`<label class="mtext">${label}<input name="${name}" maxlength="200" value="${safe(draft[name])}"></label>`;
@@ -5755,7 +5849,7 @@ function bindActual(){
    Balasan JALUR dan Inspekta disimulasikan di browser ini. Status di bawah adalah data sintetis. */
 session.woFlow??={};
 const WF_STEP={susun:['na','Belum diajukan'],wo:['warn','Menunggu persetujuan WO'],jalur:['warn','Menunggu JALUR'],wp:['warn','Menunggu WP'],geser:['bad','JALUR minta jadwal lain'],siap:['ok','Siap dilaksanakan']};
-const WF_SEED={'JDW-0216':'siap','JDW-0220':'siap','JDW-0224':'siap','JDW-0237':'siap','JDW-0234':'wo','JDW-0235':'jalur','JDW-0157':'siap','JDW-0302':'siap','JDW-0303':'siap','JDW-0304':'siap','JDW-0421':'siap','JDW-0422':'siap','JDW-0423':'siap','JDW-UJI-B-03':'siap','JDW-UJI-B-04':'jalur','JDW-UJI-B-05':'jalur','JDW-UJI-B-07':'wo'};
+const WF_SEED={'JDW-0216':'siap','JDW-0220':'siap','JDW-0224':'siap','JDW-0237':'siap','JDW-0234':'wo','JDW-0235':'jalur','JDW-0157':'siap','JDW-0302':'siap','JDW-0303':'siap','JDW-0304':'siap','JDW-0305':'siap','JDW-0421':'siap','JDW-0422':'siap','JDW-0423':'siap','JDW-UJI-B-03':'siap','JDW-UJI-B-04':'jalur','JDW-UJI-B-05':'jalur','JDW-UJI-B-07':'wo'};
 const wfHref=id=>scheduleHref('#/jadwal/persetujuan/'+encodeURIComponent(id));
 const wfFind=id=>SCHED.find(x=>x.id===id);
 const wfRec=x=>session.woFlow[x.id]||{step:WF_SEED[x.id]||'susun',outage:x.outage??null,due:x.due,ask:null,log:[],...(WF_SEED[x.id]==='siap'&&x.outage?{crew:Object.fromEntries(wfCrews(x).map(([k])=>[k,WF_TEAM[k].slice(0,2)])),wp:{no:wfPermitNo(x),pengawas:WF_WATCH[0],k3:WF_K3[0]}}:{})};
@@ -5767,7 +5861,7 @@ const wfPermitNo=x=>'WP-DEMO-'+x.id.replace(/^JDW-/,'');
 function wfCrews(x){
  const list=waCrews(waWork(x.id)||{assets:[]}).map(g=>[g.key,g.key==='lain'?'Petugas':g.label]);
  if(list.length)return list;
- const key=/bater/i.test(x.asset)?'lain':/relai|ocr|def\b|diferensial|distance/i.test(x.asset)?'proteksi':'hv';
+ const key=/relai|ocr|def\b|diferensial|distance|bater/i.test(x.asset)?'proteksi':'hv';
  return [[key,WA_CREW[key]||'Petugas']];
 }
 const wfTeam=(x,key)=>wfRec(x).crew?.[key]||[];
@@ -5926,7 +6020,7 @@ function wfAction(x){
  return deny(wfJalurDenied)||'<p class="tplHint">JALUR belum terhubung. Balasannya disimulasikan di sini.</p>'+form('reply',`<label>Balasan JALUR<select name="reply">${selectOptions([['','Pilih balasan'],['setuju','Disetujui'],['geser','Minta jadwal lain'],['batal','Dibatalkan']],'')}</select></label><label hidden>Tanggal usulan<input type="date" name="date" min="${TODAY}"></label><label hidden>Alasan<input name="note" maxlength="160"></label><div class="templateActions"><button class="btn p">Catat balasan</button></div>`);
 }
 /* Petugas milik WO, pengawas milik WP. */
-const wfTeamRows=x=>{const rec=wfRec(x),none='<span class="dim">Belum ditetapkan</span>';return [...wfCrews(x).map(([k,l])=>[l,wfTeam(x,k).map(safe).join(', ')||none]),['Working permit',rec.wp?safe(rec.wp.no):rec.outage===false&&!rec.permit?'Tidak diperlukan':rec.step==='siap'?'<span class="dim">Belum tercatat</span>':'Belum terbit'],...(rec.wp?[['Pengawas pekerjaan',safe(rec.wp.pengawas)],['Pengawas K3',safe(rec.wp.k3)]]:[])]};
+const wfTeamRows=x=>{const rec=wfRec(x),none='<span class="dim">Belum ditetapkan</span>';return [...wfCrews(x).map(([k,l])=>[l,wfTeam(x,k).map(safe).join(', ')||none]),...(waHelped(waWork(x.id))||/bater/i.test(x.asset)?[['Dibantu',WA_HELP]]:[]),['Working permit',rec.wp?safe(rec.wp.no):rec.outage===false&&!rec.permit?'Tidak diperlukan':rec.step==='siap'?'<span class="dim">Belum tercatat</span>':'Belum terbit'],...(rec.wp?[['Pengawas pekerjaan',safe(rec.wp.pengawas)],['Pengawas K3',safe(rec.wp.k3)]]:[])]};
 function wfTeamPanel(x){
  const edit=!wfCrewDenied(x);
  return P('Petugas dan pengawas',`${kv(wfTeamRows(x))}${edit?`<details class="waForm"><summary>${wfCrews(x).some(([k])=>wfTeam(x,k).length)?'Ubah petugas':'Tetapkan petugas'}</summary><form class="templateFieldGrid" data-wf-crew novalidate>${wfCrews(x).map(([k,l])=>`<fieldset class="wfTeam"><legend>${l}</legend>${WF_TEAM[k].map(n=>`<label><input type="checkbox" name="crew" value="${n}"${wfTeam(x,k).includes(n)?' checked':''}> ${n}</label>`).join('')}</fieldset>`).join('')}${formError}<div class="templateActions"><button class="btn">Simpan petugas</button></div></form></details>`:''}<p class="tplHint">Petugas dicatat pada WO. Pengawas mengikuti WP dari Inspekta.</p>`);
@@ -5980,6 +6074,8 @@ const FF_CASES=[
  {id:'GGN-DEMO-0009',at:'2026-05-21',jam:'06:58',gi:'GI DEMO 5',bay:'Bay Trafo · GI DEMO 5',nia:['NIA-DEMO-F033'],gej:'PMT gagal tutup',info:'Pegas tidak terisi penuh',sebab:'Limit switch motor pegas aus',tindak:'Limit switch diganti',pelajaran:'Periksa waktu pengisian pegas pada uji fungsi.',done:'2026-06-04'},
  {id:'GGN-DEMO-0007',at:'2026-03-12',jam:'13:20',gi:ORG.gi,bay:ORG.bay,nia:['NIA-DEMO-OCR-LV'],gej:'Trip tidak selektif',info:'OCR sisi 20 kV trip lebih dulu dari penyulang',sebab:'TMS terpasang berbeda dari setting yang disetujui',tindak:'Setting dikoreksi dan diuji ulang',pelajaran:'Bandingkan setting terpasang dengan setting disetujui sebelum uji individu.',done:'2026-03-30'}
 ];
+/* Kolom yang memang ada pada laporan FOIS: Kondisi, SF Proteksi, Status Alat. */
+const FF_FOIS={'GGN-DEMO-0024':['Trip','Proteksi Salah (PS)','Tidak Rusak'],'GGN-DEMO-0023':['Final Trip','Proteksi Benar (PB)','Anomali'],'GGN-DEMO-0022':['Trip','Proteksi Salah (PS)','Tidak Rusak'],'GGN-DEMO-0021':['Trip','Proteksi Salah (PS)','Tidak Rusak'],'GGN-DEMO-0020':['Trip','Proteksi Salah (PS)','Tidak Rusak'],'GGN-DEMO-0019':['Trip','Proteksi Benar (PB)','Anomali'],'GGN-DEMO-0015':['Trip','Proteksi Salah (PS)','Tidak Rusak'],'GGN-DEMO-0014':['Final Trip','Proteksi Benar (PB)','Rusak'],'GGN-DEMO-0011':['Tidak Trip','Proteksi Benar (PB)','Rusak'],'GGN-DEMO-0009':['Final Trip','Proteksi Benar (PB)','Rusak'],'GGN-DEMO-0007':['Trip','Proteksi Salah (PS)','Tidak Rusak']};
 const FF_ACTS=()=>[
  {id:'TLJ-DEMO-001',kasus:'GGN-DEMO-0021',text:'Periksa polaritas dan wiring sekunder CT',aid:'F-026',unit:'ULTG DEMO 2',pic:'TL Proteksi',target:'2026-12-09',st:'jalan',wo:'',bukti:'',at:'2026-12-04'},
  {id:'TLJ-DEMO-002',kasus:'GGN-DEMO-0020',text:'Uji ulang jangkauan zona 1 dan bandingkan dengan setting terpasang',aid:'F-016',unit:'ULTG DEMO 1',pic:'TL Proteksi',target:'2026-12-18',st:'baru',wo:'',bukti:'',at:'2026-12-04'},
@@ -6051,8 +6147,8 @@ function ffStep(aid,to,d={}){
  return ffEdit(a.kasus,{jalan:'Tindak lanjut dimulai',lapor:'Dilaporkan selesai',tutup:'Tindak lanjut ditutup',kembali:'Tindak lanjut dikembalikan'}[to],a.text+(d.bukti||d.note?' · '+(d.bukti||d.note).trim():''),()=>{session.ffe.acts=[...session.ffe.acts.filter(x=>x.id!==aid),next]});
 }
 function ffClose(id,d){
- return ffLeadNo()||(!ffGet(id)?.nia.length?'Pasangkan NIA lebih dulu.':ffActsOf(id).some(a=>a.st!=='tutup')?'Masih ada tindak lanjut terbuka.':'')||ffNeed(d.sebab,'penyebab')||ffNeed(d.pelajaran,'pelajaran')||
-  ffEdit(id,'Kasus selesai',d.pelajaran.trim(),x=>{x.sebab=d.sebab.trim();x.pelajaran=d.pelajaran.trim();x.tindak=ffActsOf(id).map(a=>a.text).join('; ')||'Tidak ada tindakan khusus';x.done=TODAY});
+ return ffLeadNo()||(!ffGet(id)?.nia.length?'Pasangkan NIA lebih dulu.':ffActsOf(id).some(a=>a.st!=='tutup')?'Masih ada tindak lanjut terbuka.':'')||ffNeed(d.sebab,'penyebab')||((d.pelajaran||'').trim()?ffNeed(d.pelajaran,'pelajaran'):'')||
+  ffEdit(id,'Kasus selesai',(d.pelajaran||'').trim()||d.sebab.trim(),x=>{x.sebab=d.sebab.trim();x.pelajaran=(d.pelajaran||'').trim();x.tindak=ffActsOf(id).map(a=>a.text).join('; ')||'Tidak ada tindakan khusus';x.done=TODAY});
 }
 const ffRaise=(id,why)=>ffLeadNo()||ffNeed(why,'alasan')||(ffGet(id)?.pusat?'Kasus sudah diteruskan.':'')||ffEdit(id,'Diteruskan ke pusat',why,x=>{x.pusat={at:TODAY,why:why.trim()}});
 /* ---- tampilan ---- */
@@ -6084,6 +6180,8 @@ function ffHome(){
  ${P('Gangguan dan substandar · '+rows.length,`<div class="flt"><label>Periode <select data-ff-week>${selectOptions([...weeks.map((w,i)=>[w,i?name(w):'Minggu ini · '+name(w)]),['belum','Belum dibahas'],['semua','12 bulan terakhir']],pick)}</select></label></div>${rows.length?`<div class="gridScroll"><table class="tlList" data-ff-list><thead><tr><th>Kasus</th><th>Lokasi</th><th>Aset</th><th>Kasus serupa</th><th>Status</th></tr></thead><tbody>${rows.map(c=>{const s=ffSimilar(c),x=s[0];return `<tr data-ff-case="${c.id}"><td><a href="${ffHref(c.id)}"><b>${safe(c.gej)}</b></a><small>${c.id} · ${fmtD(c.at)} ${c.jam}${c.sub?' · Substandar':''}</small></td><td class="nw">${safe(c.gi)}<small>${safe(ffUnit(c))}</small></td><td>${ffNiaCell(c)}</td><td>${x?`${s.length} kasus<small>Teratas: ${safe(x.c.gi)}, ${fmtD(x.c.at)}${x.c.sebab?' · '+safe(x.c.sebab):''}</small>`:'—'}</td><td>${ffTag(c)}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">Tidak ada kasus pada periode ini.</p>'}`)}
  ${ffPattern()}`,'<button type="button" class="btn" data-ff-csv><i class="ri-download-line"></i> Unduh untuk Excel</button>');
 }
+/* Urutan rapat: semua kasus dibahas, dari yang paling lama menunggu. */
+const ffNext=id=>ffCases().filter(c=>c.id!==id&&ffState(c)[1]==='Belum dibahas').sort((a,b)=>(a.at+a.jam).localeCompare(b.at+b.jam))[0];
 function ffPage(id){
  const c=ffGet(id);
  if(!c)return page('FFE · Kasus tidak tersedia',[['FFE','#/ffe']],(id==='TL-DEMO-0031'?statusLine():'')+P('Tidak ada tiket aktif',(id==='TL-DEMO-0031'?ocrEvidence()+' · ':'')+'<a href="#/ffe">Daftar FFE</a>'));
@@ -6095,14 +6193,14 @@ function ffPage(id){
  const targets=[...own,...peers];
  return page(safe(c.gej),[['FFE','#/ffe'],[c.id]],`${ocr?statusLine()+`<p>${locked()?'Temuan terverifikasi':'Pratinjau · belum diterbitkan'} · ±${tol}% demo</p>`:''}
  ${before.length?`<div class="waMsg" data-ff-repeat><b>Berulang pada NIA yang sama.</b> ${before.map(x=>`<a href="${ffHref(x.id)}">${x.id}</a>, ${fmtD(x.at)}${x.tindak?' · tindakan sebelumnya: '+safe(x.tindak):''}`).join('; ')}</div>`:''}
- <div class="g g2">${P('Kejadian',kv([[c.sub?'Nomor temuan':'ID kasus FOIS',c.h?`<a href="${c.h}">${c.id}</a>`:c.id],['Waktu',fmtD(c.at)+' '+c.jam],['Lokasi',safe(c.gi)+' · '+safe(c.bay)],['Unit',safe(unit)],['Uraian',safe(c.info)],['Status',ffTag(c)],...(c.pusat?[['Diteruskan ke pusat',fmtD(c.pusat.at)+' · '+safe(c.pusat.why)]]:[])]))}
+ <div class="g g2">${P('Kejadian',kv([[c.sub?'Nomor temuan':'ID kasus FOIS',c.h?`<a href="${c.h}">${c.id}</a>`:c.id],['Waktu',fmtD(c.at)+' '+c.jam],['Lokasi',safe(c.gi)+' · '+safe(c.bay)],['Unit',safe(unit)],['Uraian',safe(c.info)],...(FF_FOIS[c.id]?[['Kondisi',FF_FOIS[c.id][0]],['Kinerja proteksi',FF_FOIS[c.id][1]],['Status alat',FF_FOIS[c.id][2]]]:[]),['Status',ffTag(c)],...(c.pusat?[['Diteruskan ke pusat',fmtD(c.pusat.at)+' · '+safe(c.pusat.why)]]:[])]))}
  ${P('Hasil pembahasan',kv([['Penyebab',safe(c.sebab)||'Belum ditentukan'],['Tindakan',safe(c.tindak)||(acts.length?acts.length+' tindak lanjut':'Belum ada')],['Pelajaran',safe(c.pelajaran)||'Belum ada'],['Setelah selesai',c.done?ffResult(c):'—']]))}</div>
  ${P('Aset menurut NIA',assets+(lost.length?`<p>${lost.join(', ')} · belum ada di register aset Power Inspect.</p>`:'')+pair)}
  ${P('Kasus serupa · '+sim.length,sim.length?`<div class="gridScroll"><table class="tlList" data-ff-sim><thead><tr><th>Kasus</th><th>Lokasi</th><th>Kesamaan</th><th>Penyebab dan tindakan</th><th>Setelah tindakan</th></tr></thead><tbody>${sim.map(({c:x,why})=>`<tr><td><a href="${ffHref(x.id)}">${safe(x.gej)}</a><small>${x.id} · ${fmtD(x.at)}</small></td><td>${safe(x.gi)}<small>${safe(ffUnit(x))}</small></td><td>${why.join(', ')}</td><td>${safe(x.sebab)||'Belum ditentukan'}<small>${safe(x.tindak||'')}</small></td><td>${ffResult(x)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Belum ada kasus serupa dalam 12 bulan.</p>')}
  ${peers.length?P('Aset setipe di lokasi lain · '+peers.length,`<div class="gridScroll"><table class="tlList" data-ff-peers><tbody>${peers.map(a=>`<tr><td><a href="#/aset/${safe(a.id)}">${safe(a.fn)}</a><small>${safe(a.merk)} · ${safe(a.tipe)}</small></td><td>${safe(a.gi)}<small>${safe(a.ultg)}</small></td><td>${ffCases().filter(x=>x.nia.includes(FF_NIA(a))).map(x=>`<a href="${ffHref(x.id)}">${x.id}</a>`).join(', ')||'Belum ada kasus'}</td><td>${open&&!lead?`<button type="button" class="btn s" data-ff-for="${safe(a.id)}">Beri tindak lanjut</button>`:''}</td></tr>`).join('')}</tbody></table></div>`):''}
  ${P('Keputusan rapat · '+acts.length,(acts.length?ffActTable(acts):'')+(open?lead?`<p class="guard tplGuard" role="status" data-ff-guard><strong>Mode baca.</strong> ${safe(lead)}</p>`:form('decide',`<label class="wide">Tindakan<input name="text" maxlength="200"></label><label>Aset<select name="aid">${selectOptions([['','Tidak spesifik'],...targets.map(a=>[a.id,a.fn+' · '+a.gi])],own[0]?.id||'')}</select></label><label>Unit<select name="unit">${selectOptions(units.map(u=>[u,u]),unit)}</select></label><label>PIC (jabatan)<input name="pic" maxlength="80"></label><label>Target<input type="date" name="target" min="${TODAY}"></label>`,'Simpan keputusan'):acts.length?'':`<p class="empty">${c.draft?'Menunggu verifikasi temuan.':'Tidak ada tindak lanjut tercatat.'}</p>`))}
- ${open&&!lead&&!busy&&c.nia.length?P('Tutup kasus',form('close','<label class="wide">Penyebab<input name="sebab" maxlength="200"></label><label class="wide">Pelajaran untuk unit lain<textarea name="pelajaran" rows="2" maxlength="300"></textarea></label>','Tutup kasus')):''}
- ${c.log?.length?P('Riwayat',auditTable(c.log,'Riwayat kasus')):''}`,(open&&!lead&&!c.pusat?'<button type="button" class="btn" data-ff-raise>Teruskan ke pusat</button> ':'')+'<a class="btn" href="#/ffe">Rekap mingguan</a>');
+ ${open&&!lead&&!busy&&c.nia.length?P('Tutup kasus',form('close','<label class="wide">Penyebab<input name="sebab" maxlength="200"></label><label class="wide">Pelajaran untuk unit lain (opsional)<textarea name="pelajaran" rows="2" maxlength="300"></textarea></label>','Tutup kasus')):''}
+ ${c.log?.length?P('Riwayat',auditTable(c.log,'Riwayat kasus')):''}`,(open&&!lead&&!c.pusat?'<button type="button" class="btn" data-ff-raise>Teruskan ke pusat</button> ':'')+'<a class="btn" href="#/ffe">Rekap mingguan</a>'+(ffNext(id)?` <a class="btn p" data-ff-next href="${ffHref(ffNext(id).id)}">Kasus berikutnya</a>`:''));
 }
 R['/ffe']=(id,sub)=>!id?ffHome():ffPage(id==='kasus'?decodeSafe(sub):FF_OLD[id]||decodeSafe(id));
 /* Kasus pada aset ini dan pada aset setipe di unit lain, 12 bulan terakhir. */
@@ -6116,7 +6214,7 @@ function bindFfe(){
  const week=main.querySelector('[data-ff-week]');
  if(week)week.onchange=()=>{ffWeek=week.value;again('[data-ff-week]')};
  const csv=main.querySelector('[data-ff-csv]');
- if(csv)csv.onclick=()=>exportRows([['ID kasus','Tanggal','GI','ULTG','NIA','Gejala','Status kasus','Tindak lanjut','Unit','PIC','Target','Status tindak lanjut','Bukti'],...ffCases().filter(ffYear).flatMap(c=>{const h=[c.id,c.at,c.gi,ffUnit(c),c.nia.join('; '),c.gej,ffState(c)[1]],l=ffActsOf(c.id);return l.length?l.map(a=>[...h,a.text,a.unit,a.pic,a.target,FF_ACT[a.st][1],a.bukti||a.wo]):[[...h,c.tindak||'','','','','','']]})],'rekap-gangguan-'+TODAY);
+ if(csv)csv.onclick=()=>exportRows([['ID kasus','Tanggal','GI','ULTG','NIA','Gejala','Kondisi','Kinerja proteksi','Status alat','Status kasus','Tindak lanjut','Unit','PIC','Target','Status tindak lanjut','Bukti'],...ffCases().filter(ffYear).flatMap(c=>{const h=[c.id,c.at,c.gi,ffUnit(c),c.nia.join('; '),c.gej,...(FF_FOIS[c.id]||['','','']),ffState(c)[1]],l=ffActsOf(c.id);return l.length?l.map(a=>[...h,a.text,a.unit,a.pic,a.target,FF_ACT[a.st][1],a.bukti||a.wo]):[[...h,c.tindak||'','','','','','']]})],'rekap-gangguan-'+TODAY);
  main.querySelectorAll('[data-ff-act]').forEach(b=>b.onclick=async()=>{
   const to=b.dataset.to,d={};
   if(to==='lapor'){d.bukti=await ask('Lapor selesai','Nomor WO, sesi uji atau dokumen','',{min:5});if(d.bukti==null)return}
@@ -6186,7 +6284,9 @@ function waClear(id,aid,key,reason){
  if(!reason?.trim())return 'Isi alasan.';
  return waUpdate(id,aid,key==='report'?'Laporan ditarik':'Kendala selesai',reason.trim(),c=>{if(!c[key])return 'Tidak ada catatan aktif.';c[key]=null});
 }
-const waFamily=a=>scopeFamily(assetType(a));
+/* Baterai dikerjakan Har Proteksi, dibantu operator dan supervisor gardu (arahan pemilik). */
+const waFamily=a=>a.id===BAT.id?'proteksi':scopeFamily(assetType(a));
+const WA_HELP='Operator dan supervisor gardu induk',waHelped=w=>!!w?.assets.some(a=>a.id===BAT.id);
 /* Satu WO per bay; aset dibagi per bidang dengan progres sendiri. */
 const waCrews=w=>[...Object.entries(WA_CREW),['lain','Bidang belum ditetapkan']].map(([key,label])=>({key,label,assets:w.assets.filter(a=>(WA_CREW[waFamily(a)]?waFamily(a):'lain')===key)})).filter(g=>g.assets.length);
 const waSent=(w,a)=>session.submits.some(x=>x.work===w.id&&x.aid===a.id&&x.status!=='returned');
@@ -6194,7 +6294,7 @@ const waSeen=(w,a)=>waState(waCheck(w.id,a.id))[1]!=='Belum diperiksa';
 const waProgress=(w,list)=>`${list.filter(a=>waSeen(w,a)).length}/${list.length} diperiksa · ${list.filter(a=>waSent(w,a)).length}/${list.length} diajukan`;
 const waCrewHref=(id,key)=>{const h=waHref(id);return key?h+(h.includes('?')?'&':'?')+'bidang='+key:h};
 /* Formulir pengisian yang memang ada hari ini; selain itu dinyatakan belum tersedia. */
-const waEntry=(w,a)=>w.run?'#/isian/'+w.run.id:demoFleet.some(f=>f.id===a.id)?`#/aset/${a.id}/form?wo=${encodeURIComponent(w.id)}`:'';
+const waEntry=(w,a)=>w.run?'#/isian/'+w.run.id:demoFleet.some(f=>f.id===a.id)||a.id===BAT.id?`#/aset/${a.id}/form?wo=${encodeURIComponent(w.id)}`:'';
 function waTemplate(w,a){
  if(w.form)return [`${safe(templateName(w.form))} · ${templateVersion(w.form)}`,'Versi terikat saat WO dibuat.'];
  const r=resolveTemplate(assetScope(a,{level:w.level,date:w.date})),[,,title,text]=PICK_STATE[r.state],why=r.state==='tanpa'?safe(r.gap)||'Belum ada formulir yang berlaku.':r.gap&&!r.candidates.length?safe(r.gap):text;
@@ -6218,7 +6318,7 @@ function waCard(w,a,denied){
   ['Fungsi',safe(relayFunction(a)||a.fn)],['Lingkup',templateFunctions[family]||waNone('Belum ditetapkan')],
   ['Petugas',waNote((w.plan?wfTeam(wfFind(w.id),WA_CREW[family]?family:'lain'):[]).map(safe).join(', ')||waNone('Belum ditugaskan'),WA_CREW[family]||'')],
   ['Formulir',waNote(form,why)],
-  ['Hasil pada WO ini',sent?waNote(`<a href="${safe(srHref(sent))}">${safe(sent.id)}</a>`,STATUS_LBL[sent.status]):waNone(w.run?(w.run.saved?'Tersimpan, belum diajukan':'Draf'):Object.entries(fleetDraft(a.id+'@'+w.id)).some(([k,v])=>/first$|second$/.test(k)&&v)?'Draf':'Belum diisi')],
+  ['Hasil pada WO ini',sent?waNote(`<a href="${safe(srHref(sent))}">${safe(sent.id)}</a>`,STATUS_LBL[sent.status]):waNone(w.run?(w.run.saved?'Tersimpan, belum diajukan':'Draf'):mDraft(w,a)?'Draf':'Belum diisi')],
   ['Uji terverifikasi terakhir',waNote(last?`<a href="${safe(historyHref('aset',a.id,{session:last.sid,mode:'',at:'',return:w.plan?w.id:''}))}">${fmtD(last.measuredAt.slice(0,10))}</a>`:waNone('Belum ada'),later?later+' sesi lebih baru menunggu verifikasi':!last&&rows.length?'Ada hasil tercatat tanpa status verifikasi':'')],
   ['Laporan',last?.reportHref?`<a href="${safe(last.reportHref)}">Buka Laptek</a>`:waNone('Belum tersedia')],
   ['Indikasi dari hasil terakhir',!mapped?waNone('Belum dipetakan'):signals.length?waNote(`<a href="#/aset/${a.id}/hasil">${signals.length} indikasi</a>`,safe(signals[0].label)):'Tidak ada'],
@@ -6517,6 +6617,7 @@ function srIssues(x){
  return [...x.prep.map(([k])=>srPrepOf(x,k).setting).filter(y=>y?.state==='tanpa').map(y=>({type:'Setting',label:'Perubahan setting belum terjelaskan · '+y.changes.join('; ')})),...issuesOf(a,s,previousComparable(s).s)];
 }
 function fleetSubmit(id,aid){
+ if(aid===BAT.id)return batSubmit(id);
  const w=waWork(id),a=w?.assets.find(x=>x.id===aid);
  if(!a?.latest)return 'Aset tidak ada dalam WO ini.';
  const denied=waDenied(w)||crewAid(aid)||waStop(waCheck(id,aid)),sid=fleetSid(id,aid);
@@ -6551,6 +6652,7 @@ function runSubmit(id){
 /* Baris hasil dari salinan pengajuan: dipakai review dan pratinjau laporan. */
 function srRows(x){
  const cell=(value,phase)=>phase&&!srTested(x,phase)?'Tidak diuji':String(value??'').trim()?safe(value):'Belum diisi';
+ if(x.src==='baterai')return batRows(x.values);
  if(x.src==='aset'){const m=x.form.method;return srPhases(x).flatMap(p=>[['first',1,2],['second',4,5]].map(([k,n,u])=>[p,m[n],cell(x.values[p+k],p),m[u],p+k])).concat(x.form.version.startsWith('TD-OC-')?srOcRows(x):[])}
  return x.form.blocks.flatMap((b,i)=>b.spec?b.spec.rows.flatMap((r,n)=>b.spec.cols.map((c,m)=>m===b.spec.historyColumn?null:[r,c,cell(x.values[`${i}-${n}_${m}`],['R','S','T'].includes(r)?r:''),cellType(b.spec,n,m),`${i}-${n}_${m}`]).filter(Boolean)):
   Object.keys(x.values).filter(k=>k.startsWith(i+'-')).map(k=>[k.slice(String(i).length+1).replace(/^(choice|value)$/,'—'),b.label,cell(x.values[k]),b.kind==='choice'||b.unit==='text'?'':b.unit||'',k]));
@@ -6565,11 +6667,11 @@ const srPrep=x=>x.prep.length?x.prep.map(([k,p])=>prepHtml(k,p,srIdentity(x),{re
 const srFacts=x=>kv([['Aset',safe(x.asset.fn)+' · '+safe(x.asset.tid)],['Lokasi',[x.asset.ultg,x.asset.gi,x.asset.bay].map(safe).join(' · ')],['WO',x.wo?`<a href="${safe(waHref(x.work))}">${safe(x.wo)}</a>`:'Tanpa WO'],['Formulir',safe(x.form.name)+' · '+safe(x.form.version)],['Waktu ukur',prepTime(x.measuredAt)],['Diajukan',safe(x.by)+' · '+prepTime(x.at)],['Revisi',x.rev],['Status',stBadge(x.status)]]);
 /* Tiga penilaian yang tidak saling menggantikan. */
 function srDims(x){
- const rows=srRows(x),empty=rows.filter(y=>y[2]==='Belum diisi').length,skip=rows.filter(y=>y[2]==='Tidak diuji').length;
+ const rows=srRows(x),empty=x.src==='baterai'?batGaps(x.values).length:rows.filter(y=>y[2]==='Belum diisi').length,skip=rows.filter(y=>y[2]==='Tidak diuji').length;
  return `<div class="vdim">${[['Kelengkapan data',empty?SBk('warn',empty+' belum diisi'):SBk('ok',rows.length-skip+' terisi'+(skip?' · '+skip+' tidak diuji':''))],['Keputusan teknis',stBadge(x.status)],['Persetujuan BA',x.ba?.ok?SBk('ok','Disetujui'):x.ba?SBk('warn','Menunggu manajer ULTG'):SBk('na','BA belum dibuat')]].map(([l,b])=>`<div><span>${l}</span>${b}</div>`).join('')}</div>`;
 }
 const srMarks=x=>{const list=Object.values(x.marks||{});return `${x.returned?.note?`<p>${safe(x.returned.note)}</p>`:''}${list.length?`<ul>${list.map(m=>`<li><b>${safe(m.label)}</b> · ${safe(m.text)}</li>`).join('')}</ul>`:''}`};
-const srEditHref=x=>x.src==='aset'?`#/aset/${x.aid}/form?wo=${encodeURIComponent(x.work)}`:'#/isian/'+encodeURIComponent(x.id);
+const srEditHref=x=>x.src!=='formulir'?`#/aset/${x.aid}/form?wo=${encodeURIComponent(x.work)}`:'#/isian/'+encodeURIComponent(x.id);
 function srDecision(x){
  const denied=srDenied(x),n=Object.keys(x.marks).length;
  if(x.status==='returned')return `${srMarks(x)}<div class="deskLinks"><a class="btn p" href="${safe(srEditHref(x))}">${fieldRoleReason()?'Buka formulir':'Perbaiki hasil'}</a></div>`;
@@ -6583,7 +6685,7 @@ function srPage(x){
  const issues=srIssues(x);
  return page('Review sesi · '+x.id,[['Verifikasi','#/verifikasi'],[x.id]],`<a class="btn s backLink" href="#/verifikasi">Kembali ke antrean</a>
  ${P('Sesi',srDims(x)+srFacts(x)+`<div class="deskLinks"><a class="btn" href="#/laporan/sesi/${encodeURIComponent(x.id)}">Pratinjau laporan</a>${x.src==='aset'&&x.status!=='returned'?`<a class="btn" href="${safe(rsHref(x.aid,x.id))}">Grafik dan matriks</a>`:''}<a class="btn" href="${safe(assetHistoryHref(x.aid))}">Riwayat aset</a></div>`)}
- ${P('Persiapan',srPrep(x))}${P('Hasil per parameter',srTable(x,true)+(x.values.evidence||x.values.note?kv([['Referensi bukti',safe(x.values.evidence)||'Belum tersedia'],['Catatan',safe(x.values.note)||'—']]):''))}
+ ${x.src==='baterai'?batWorkspace({...batData(x.values),sid:x.id}):P('Persiapan',srPrep(x))}${P('Hasil per parameter',srTable(x,true)+(x.src==='baterai'?`<details class="fold"><summary>Tegangan ${BAT.cells} sel, semua pembacaan</summary>${batTable(x.values)}</details>`:'')+(x.values.evidence||x.values.note?kv([['Referensi bukti',safe(x.values.evidence)||'Belum tersedia'],['Catatan',safe(x.values.note)||'—']]):''))}
  ${issues?P('Indikasi simulasi',issues.length?`<ul>${issues.map(i=>`<li><b>${i.type}</b> · ${safe(i.label)}</li>`).join('')}</ul><p class="tplHint">Ambang simulasi, bukan batas resmi.</p>`:'<p>Tidak ada indikasi.</p>'):''}
  <div data-sr-decision>${P('Keputusan',srDecision(x))}</div>
  ${P('Riwayat keputusan',auditTable(x.log,'Riwayat keputusan')+x.revisions.map(v=>`<details class="fold"><summary>Hasil revisi ${v.rev} · ${prepTime(v.at)}</summary>${srTable({...x,...v,id:x.id+' revisi '+v.rev,revisions:[]})}</details>`).join(''))}`);
@@ -6594,7 +6696,7 @@ function srReport(id){
  return page('Pratinjau laporan · '+x.id,[['Laporan','#/laporan'],[x.id]],`<a class="btn s backLink" href="${safe(srHref(x))}">Kembali ke review</a>
  <div class="a4" data-sr-report><header class="dh"><div><b>PT PLN (PERSERO)</b><br>${safe(x.asset.ultg)} · ${safe(x.asset.gi)}</div><div class="dmeta"><table><tr><td>Sesi</td><td>${safe(x.id)}</td></tr><tr><td>Status</td><td>${STATUS_LBL[x.status]}</td></tr><tr><td>Klasifikasi</td><td>Data sintetis</td></tr></table></div></header>
  <h1 class="dtitle">PRATINJAU LAPORAN<br><small>${safe(x.form.name)} · ${safe(x.form.version)}</small></h1>
- <h3 class="ds"><span>1</span>Identitas</h3>${srFacts(x)}<h3 class="ds"><span>2</span>Persiapan</h3>${srPrep(x)}<h3 class="ds"><span>3</span>Hasil</h3>${srTable(x,false,true)}${x.values.evidence||x.values.note?kv([['Referensi bukti',safe(x.values.evidence)||'Belum tersedia'],['Catatan',safe(x.values.note)||'—']]):''}${x.src==='aset'?rsSections(assetRows.find(y=>y.id===x.aid),srSession(x),4):''}<h3 class="ds"><span>${x.src==='aset'?7+(ocUsed(x.values)?1:0):4}</span>Keputusan</h3>${kv([['Verifikasi teknis',x.verified?safe(x.verified.by)+' · '+prepTime(x.verified.at):STATUS_LBL[x.status]],['BA inspeksi',x.ba?safe(x.ba.no)+(x.ba.ok?' · disetujui '+safe(x.ba.ok.by):' · menunggu persetujuan'):'Belum dibuat']])}
+ <h3 class="ds"><span>1</span>Identitas</h3>${srFacts(x)}${x.src==='baterai'?'':`<h3 class="ds"><span>2</span>Persiapan</h3>${srPrep(x)}`}<h3 class="ds"><span>${x.src==='baterai'?2:3}</span>Hasil</h3>${srTable(x,false,true)}${x.src==='baterai'?`<h3 class="ds"><span>3</span>Tegangan per sel</h3>${batTable(x.values)}`:''}${x.values.evidence||x.values.note?kv([['Referensi bukti',safe(x.values.evidence)||'Belum tersedia'],['Catatan',safe(x.values.note)||'—']]):''}${x.src==='aset'?rsSections(assetRows.find(y=>y.id===x.aid),srSession(x),4):''}<h3 class="ds"><span>${x.src==='aset'?7+(ocUsed(x.values)?1:0):4}</span>Keputusan</h3>${kv([['Verifikasi teknis',x.verified?safe(x.verified.by)+' · '+prepTime(x.verified.at):STATUS_LBL[x.status]],['BA inspeksi',x.ba?safe(x.ba.no)+(x.ba.ok?' · disetujui '+safe(x.ba.ok.by):' · menunggu persetujuan'):'Belum dibuat']])}
  <footer class="df">Pratinjau dari sesi ${safe(x.id)} revisi ${x.rev}. ${x.status==='verified'?'Terverifikasi pada simulasi ini.':'Belum diverifikasi.'} Bukan dokumen resmi.</footer></div>`,RS_PRINT);
 }
 const srQueue=()=>session.submits.length?P('Sesi diajukan',`<table class="sdTable" aria-label="Sesi diajukan"><thead><tr><th>Sesi</th><th>Aset</th><th>WO</th><th>Formulir</th><th>Diajukan</th><th>Status</th></tr></thead><tbody>${session.submits.slice().reverse().map(x=>`<tr data-sr-row="${safe(x.id)}"><td><a href="${safe(srHref(x))}">${safe(x.id)}</a></td><td data-label="Aset">${safe(x.asset.fn)}<small>${safe(x.asset.gi)}</small></td><td data-label="WO">${safe(x.wo)||'Tanpa WO'}</td><td data-label="Formulir">${safe(x.form.name)} · ${safe(x.form.version)}</td><td data-label="Diajukan">${prepTime(x.at)}</td><td data-label="Status">${stBadge(x.status)}</td></tr>`).join('')}</tbody></table>`):'';
@@ -6715,7 +6817,7 @@ function rsPage(aid){
  const seg=(label,key,list,value)=>`<div class="segwrap"><span class="seglab">${label}</span><div class="seg" role="group" aria-label="${label}">${list.map(([v,l,c])=>`<button type="button" ${c||''} data-rs-set="${key}" data-rv="${v}" aria-pressed="${String(value)===String(v)}">${l}</button>`).join('')}</div></div>`;
  const charts=cols.filter(c=>c.k!=='np').map(c=>`<section id="rs-${c.k}" class="rsChart"><h4>${c.l} (${c.u})</h4>${rsChart(list,c,a.code,phases,cur.sid)}</section>`).join('');
  const matrix=rsMatrix(list,a.code,cols,phases,cur.sid);
- return page('Hasil uji · '+a.fn,[['Hasil HV apparatus','#/hv'],[a.id,'#/aset/'+a.id+'/hasil'],['Hasil uji']],
+ return page('Hasil uji · '+a.fn,[['Hasil inspeksi','#/inspeksi'],[a.id,'#/aset/'+a.id+'/hasil'],['Hasil uji']],
  P('Sesi '+safe(cur.sid),`<div class="rsHead"><span>${fmtD(cur.date)}</span><span>${stBadge(cur.status)}</span><span>${safe(cur.def)}</span></div>
  ${rsTable(cur,a.code)}<p class="tplHint">${rsDef(a.code).rule}</p>
  <p class="tplHint">Pembanding setara: ${prev.s?safe(prev.s.sid)+' · '+fmtD(prev.s.date):safe(prev.why)}</p>
@@ -7530,7 +7632,7 @@ function bindReview(key,sub){
  bindFlow();
  bindPrep();
  bindSubmit();
- bindMobile();bindPop();bindMedia();bindBat();bindFfe();
+ bindMobile();bindPop();bindMedia();bindBat();bindFfe();bindBay();
  bindResult();
  shell();
  const add=main.querySelector('[data-add-note]');
@@ -7721,7 +7823,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!location.hash.starts
  if(t.dataset.rdtv){const [k1,k2,f]=t.dataset.rdtv.split('|');const k=k1+'|'+k2;const v=rd.v[k]=rd.v[k]||{};v.tv=v.tv||{};v.tv[f]=t.value.trim();rdSave();render()}});
 
 /* Label sidebar yang ringkas; nama lengkap tetap di aria-label dan judul halaman. */
-const NAV_SHORT={'#/master':'Master & formulir','#/jadwal':'Jadwal inspeksi','#/pelaksanaan':'Pelaksanaan IL3','#/il12':'Inspeksi IL1/IL2','#/mobile':'Tampilan mobile','#/verifikasi':'Verifikasi','#/eam':'Populasi aset','#/eng':'Engineering','#/ahi':'AHI & kualitas data','#/peta':'Diagram bay','#/hasil':'Hasil bay trafo','#/penghantar':'Hasil bay penghantar','#/hv':'Hasil HV apparatus','#/temuan':'Temuan','#/gangguan':'Event gangguan','#/laporan':'Laporan','#/ffe':'FFE','#/skenario':'Skenario demo','#/arsitektur':'Peta halaman'};
+const NAV_SHORT={'#/master':'Master & formulir','#/jadwal':'Jadwal inspeksi','#/pelaksanaan':'Pelaksanaan IL3','#/il12':'Inspeksi IL1/IL2','#/mobile':'Tampilan mobile','#/verifikasi':'Verifikasi','#/eam':'Populasi aset','#/eng':'Engineering','#/ahi':'AHI & kualitas data','#/peta':'Diagram bay','#/inspeksi':'Hasil inspeksi','#/temuan':'Temuan','#/gangguan':'Event gangguan','#/laporan':'Laporan','#/ffe':'FFE','#/skenario':'Skenario demo','#/arsitektur':'Peta halaman'};
 const workflowNavHref=h=>['#/','#/jadwal'].includes(h)?safe(scheduleHref(h)):h;
 const navRailHtml=key=>{const cur=navCur(key);
  return navGrouped().map(([g,l],gi)=>(gi?'<span class="rsep" aria-hidden="true"></span>':'')+`<span class="rgh">${g}</span>`+l.map(([h,i,t])=>`<a href="${workflowNavHref(h)}" data-t="${t}" data-s="${NAV_SHORT[h]||t}" title="${t}" data-g="${g}" aria-label="${t}"${cur===h?` aria-current="${'#'+key===h?'page':'location'}"`:''} class="${cur===h?'on':''}"><i class="${i}"></i></a>`).join('')).join('')};
