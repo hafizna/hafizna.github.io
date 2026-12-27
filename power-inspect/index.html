@@ -864,6 +864,7 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:11px}td.cb
 .popNone{display:block;height:28px}.popMini{display:inline-flex;width:64px;height:16px;gap:1px;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:6px}.popMap td small{color:var(--mut)}
 #popTip{position:fixed;z-index:60;background:#1f2d33;color:#fff;border-radius:9px;padding:10px 12px;font-size:12.5px;max-width:280px;pointer-events:none;box-shadow:0 6px 20px #0003}#popTip small{display:block;color:#c4d0d4;margin:2px 0 7px}#popTip dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}#popTip dt{color:#c4d0d4}#popTip dd{margin:0}
 .popPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:stretch}.popHist{display:flex;gap:14px;align-items:flex-end;height:330px}.popHist>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px}.popHist span{display:flex;flex-direction:column-reverse;gap:1px;width:100%;max-width:72px;border-radius:6px 6px 0 0;overflow:hidden}.popHist small{color:var(--mut);white-space:nowrap}
+.kapMeta .kv{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.kapSet{border:0;padding:0;margin:0;min-width:0}.kapTable :is(input,select){width:100%;min-width:64px;padding:7px 8px;border:1px solid #cfd8df;border-radius:7px;font:inherit;background:#fff}.kapTable input{text-align:right}.kapTable [aria-invalid=true]{border-color:#dc2626;background:#fef2f2}.kapTable th{vertical-align:bottom}.kapUnit{max-width:760px}[data-kap-form] h4,.fold h4,.kapTable+h4{margin:18px 0 8px}.kapTable td small{font-weight:400}.panel table.kapWide{table-layout:fixed}.panel table.kapWide th{white-space:normal;padding-left:8px;padding-right:8px}.panel table.kapWide td{padding-left:8px;padding-right:8px}.kapWide th:first-child{width:19%}.kapCheck{display:flex!important;align-items:center;gap:10px}.kapCheck input{width:18px!important;height:18px;margin:0!important;flex:none}@media(max-width:720px){.kapTable :is(input,select){min-height:44px;text-align:left}.kapTable tr:not([hidden]){grid-template-columns:1fr 1fr!important}.kapTable td{align-self:end}.kapCheck{min-height:44px}}
 .bayAssets{display:flex;flex-wrap:wrap;gap:6px}.bayAssets a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:13px;text-decoration:none}.bayAssets a:hover{border-color:currentColor}.bayDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ee8136;flex:none}.bayKey{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}@media(min-width:721px){.bayRows{table-layout:fixed}.bayRows th:nth-child(1){width:30%}.bayRows th:nth-child(2){width:14%}.bayRows th:nth-child(3){width:20%}.bayRows th:last-child{width:120px}}@media(max-width:720px){.panel table.bayTable:not(.strip) td.none{display:none}.bayTable [data-label]{grid-column:1/-1}.bayAssets a{min-height:44px}}
 .popKinds{display:grid;gap:7px;font-size:13px}.popKinds>div{display:grid;grid-template-columns:76px 1fr 22px;gap:10px;align-items:center}.popKinds>div>b{text-align:right}.popTrack>span{display:flex;gap:1px;height:22px;border-radius:5px;overflow:hidden}.popTrack i{display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;min-width:0}
 @media(min-width:1001px){.panel .gridScroll:has(>.assetList){max-height:680px}.assetList tr:first-child th{position:sticky;top:0;z-index:1}}
@@ -1015,7 +1016,7 @@ if(localStorage.getItem('pi-notes')==='1')document.body.classList.add('notes');
 /* ===== M8.1 · grup menu, perspektif, unit simulasi, resolusi identitas dan guard lokal ===== */
 const NAV_GROUPS=[['Ringkasan',['#/']],['Perencanaan',['#/jadwal']],['Pelaksanaan',['#/pelaksanaan','#/il12','#/mobile','#/gangguan']],['Review',['#/verifikasi','#/temuan']],['Analisis',['#/eam','#/eng','#/ahi','#/peta','#/inspeksi','#/ffe']],['Master & laporan',['#/master','#/laporan']],['Demo & dokumentasi',['#/skenario','#/arsitektur']]];
 const NAV_GROUP=Object.fromEntries(NAV_GROUPS.flatMap(([g,l])=>l.map(h=>[h,g])));
-const NAV_ALIAS={'/dashboard':'#/','/riwayat':'#/eng','/aset':'#/ahi','/hasil':'#/inspeksi','/penghantar':'#/inspeksi','/hv':'#/inspeksi','/jejak':'#/ahi','/isian':'#/pelaksanaan','/m':'#/mobile'};
+const NAV_ALIAS={'/dashboard':'#/','/riwayat':'#/eng','/aset':'#/ahi','/hasil':'#/inspeksi','/penghantar':'#/inspeksi','/hv':'#/inspeksi','/kapasitor':'#/inspeksi','/jejak':'#/ahi','/isian':'#/pelaksanaan','/m':'#/mobile'};
 const navCur=key=>key==='/populasi'?(/^#\/populasi\/./.test(routeState().path)?'#/':'#/eam'):key==='/riwayat'&&routeState().path.startsWith('#/riwayat/wo/')?
   '#/jadwal':NAV_GROUP['#'+key]?'#'+key:(NAV_ALIAS[key]||'');
 const navItems=()=>NAV.filter(([h])=>!ROLES[role][1]||ROLES[role][1].includes(h));
@@ -2778,7 +2779,7 @@ R['/hasil']=(sub='ocr',t='overview')=>{if(sub==='uji')return rsPage(decodeSafe(t
  <div class="tabs">${S.map(([k,l])=>`<a href="#/hasil/${k}" class="${k===sub?'on':''}">${l}</a>`).join('')}</div>${body}`,`<button class="btn r" data-obstacle ${locked()?"disabled":""}>⚑ Kendala Inspeksi</button> <a class="btn" href="#/laporan/laptek">Laptek</a> <a class="btn" href="#/laporan/ba">BA</a> <a class="btn p" href="#/verifikasi">Verifikasi</a>`)};
 
 R['/pelaksanaan']=()=>page('Pelaksanaan Inspeksi — entri hasil uji',[['Inspeksi','#/jadwal'],['Detail Inspeksi'],['Entri']],`
- ${statusLine()}${P('Inspeksi Level 3 · proteksi bay trafo',`<p class="note">Titik sesi · ${MULT.join('×, ')}× Iset · ${legacyGrid?'Sesi lama dipertahankan sesuai titik aslinya.':'Contoh sintetis, sesuaikan dengan metode uji yang disetujui.'}</p>`)}
+ ${statusLine()}${P('Inspeksi Level 3 · proteksi bay trafo',`<p class="note">Titik sesi · ${MULT.join('×, ')}× Iset · ${legacyGrid?'Sesi lama dipertahankan sesuai titik aslinya.':'Contoh sintetis, sesuaikan dengan metode uji yang disetujui.'}</p><p><a href="#/kapasitor">Form bay kapasitor</a></p>`)}
  <div class="g g73">${P('Operating Time · OCR / GFR',`<div class="testEntry">
  <p class="note">${legacyGrid?'Sesi lama · titik asli dipertahankan':'CT secondary 5 A · output alat 32 A (contoh satu kanal). Iset mengikuti setting relay.'} Gunakan … untuk alasan tidak diuji.</p>
  <div id="live" aria-live="polite"></div>${timingInputs(phaseLoops,'Phase')}
@@ -3005,7 +3006,7 @@ function bayList(){
  const gap={Kapasitor:'Bank kapasitor',Reaktor:'Reaktor'}[kind];
  return page('Hasil inspeksi',[['Hasil inspeksi']],P('Bay · '+list.length,`<div class="popGroups" role="group" aria-label="Jenis bay">${['',...kinds].map(k=>`<button type="button" data-bay-kind="${k}" aria-pressed="${k===kind}">${k||'Semua'} <span>${k?count(k):bays(scope).length}</span></button>`).join('')}</div>
  <div class="flt"><label>GI <select data-bay-gi>${selectOptions([['','Semua GI'],...gis.map(g=>[g,g])],gi)}</select></label>${list.some(l=>l.some(bayDot))?'<span class="bayKey"><i class="bayDot"></i> Ada indikasi teknis</span>':''}</div>
- ${list.length?`<table class="sdTable bayTable" data-bay-list><thead><tr><th>Bay</th>${cols.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${list.map(l=>`<tr data-bay="${safe(bayName(l[0]))}"><td><a href="${safe(bayHref(l[0]))}"><b>${safe(l[0].bay)}</b></a><small>${safe(l[0].gi)}</small></td>${cols.map(g=>`<td data-label="${g}"${l.some(r=>popGrp(r)===g)?'':' class="none"'}><div class="bayAssets">${cell(l,g)}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="empty" data-bay-empty>Belum ada aset bay ${safe(kind.toLowerCase())} pada register${gi?' '+safe(gi):''}.${gap?' '+templateGap({type:gap}):''}</p>`}`));
+ ${list.length?`<table class="sdTable bayTable" data-bay-list><thead><tr><th>Bay</th>${cols.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${list.map(l=>`<tr data-bay="${safe(bayName(l[0]))}"><td><a href="${safe(bayHref(l[0]))}"><b>${safe(l[0].bay)}</b></a><small>${safe(l[0].gi)}</small></td>${cols.map(g=>`<td data-label="${g}"${l.some(r=>popGrp(r)===g)?'':' class="none"'}><div class="bayAssets">${cell(l,g)}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="empty" data-bay-empty>Belum ada aset bay ${safe(kind.toLowerCase())} pada register${gi?' '+safe(gi):''}.${gap?' '+templateGap({type:gap}):''}</p>${kind==='Kapasitor'?`<div class="deskLinks"><a class="btn" data-kap-link href="#/kapasitor">${KAP.bay}</a></div>`:''}`}`));
 }
 function bayPage(name){
  const rows=popRows().filter(r=>bayName(r)===name),f=rows[0];
@@ -3442,8 +3443,8 @@ const capData=()=>ggPath==='ganti'?CAP:{...CAP,R:CAP.R.map((v,i)=>i===2?14.4:v)}
 const GG_STEPS_G=['Event → WO kondisional (QR)','Analisa DFR','Sesi kondisional terverifikasi','BA penggantian + WO follow-up','Keputusan layak energize'];
 const GG_STEPS_L=['Event → WO kondisional (QR)','Analisa DFR','Sesi kondisional terverifikasi','Tidak perlu penggantian','Keputusan layak energize'];
 let GG_STEPS=GG_STEPS_G;
-function capTable(){const tolLo=-5,tolHi=10;return `<table><tr><th>Fasa</th>${CAP.R.map((_,i)=>`<th class="n">Unit ${i+1}</th>`).join('')}</tr>${Object.entries(capData()).map(([p,v])=>`<tr><td><b>${p}</b></td>${v.map((x,i)=>{const n=ggPath==='ganti'&&CAP_NOTE[p+i];if(n)return `<td class="n rbad" title="${n}">0.02</td>`;const dev=(x-GG.nominal)/GG.nominal*100;return `<td class="n ${dev<tolLo||dev>tolHi?'rbad':''}">${x.toFixed(1)}</td>`}).join('')}</tr>`).join('')}</table>
- <p class="note">Satuan µF · nominal nameplate ${GG.nominal} µF (sintetis) · batas penerimaan mengikuti toleransi nameplate/pabrikan; nilai −5/+10% di sini <b>demo</b>, belum dirujuk.${ggPath==='ganti'?' Unit R-3 tercatat apa adanya (0.02 µF) sebagai hasil sesi, tidak ditimpa nilai unit pengganti.':''}</p>
+function capTable(){const [tolLo,tolHi]=KAP.tol;return `<table><tr><th>Fasa</th>${CAP.R.map((_,i)=>`<th class="n">Unit ${i+1}</th>`).join('')}</tr>${Object.entries(capData()).map(([p,v])=>`<tr><td><b>${p}</b></td>${v.map((x,i)=>{const n=ggPath==='ganti'&&CAP_NOTE[p+i];if(n)return `<td class="n rbad" title="${n}">0.02</td>`;const dev=(x-GG.nominal)/GG.nominal*100;return `<td class="n ${dev<tolLo||dev>tolHi?'rbad':''}">${x.toFixed(1)}</td>`}).join('')}</tr>`).join('')}</table>
+ <p class="note">Satuan µF · nominal nameplate ${GG.nominal} µF (sintetis) · batas −5% sampai +15% dari nameplate, Pedoman Kapasitor 2024 Tabel 3-7.${ggPath==='ganti'?' Unit R-3 tercatat apa adanya (0.02 µF) sebagai hasil sesi, tidak ditimpa nilai unit pengganti.':''}</p>
  <div class="exc-box" style="margin-top:8px"><b>Pemeriksaan kualitas data:</b> bila nilai R, S, T identik di semua unit (pola yang terlihat pada BA lapangan lama), sistem menandai "kemungkinan salin-tempel" sebelum sesi bisa diverifikasi.</div>`;}
 function ggChecklist(){const items=[
  ['Event gangguan tercatat dari sumber operasi (bukan diketik ulang)',ggStep>=0],
@@ -3456,7 +3457,7 @@ function ggChecklist(){const items=[
 function ggStatus(){return ggStep>=4?['ok','LAYAK ENERGIZE — diteruskan ke OPS']:['bad','TIDAK BOLEH ENERGIZE — menunggu evaluasi'];}
 R['/gangguan']=()=>{GG_STEPS=ggPath==='ganti'?GG_STEPS_G:GG_STEPS_L;const [c,t]=ggStatus();const can=ggStep<4;
  return page('Event Gangguan & Pre-energize',[['Temuan & Tindak Lanjut','#/temuan'],['Event Gangguan']],
- `<div class="banner"><span class="b">DATA SINTETIS</span><span>Skenario disusun dari pola BA gangguan lapangan, dengan identitas, nilai dan nama diganti. Kriteria penerimaan kapasitor masih demo.</span></div>
+ `<div class="banner"><span class="b">DATA SINTETIS</span><span>Skenario disusun dari pola BA gangguan lapangan, dengan identitas, nilai dan nama diganti. Batas kapasitansi mengikuti Pedoman Kapasitor 2024.</span></div>
  <div class="flt" style="margin:0 0 8px"><span class="note" style="margin-right:8px">Hasil sesi kondisional:</span><span class="chips"><button data-ggp="ganti" class="${ggPath==='ganti'?'on':''}">Perlu penggantian peralatan</button><button data-ggp="langsung" class="${ggPath==='langsung'?'on':''}">Layak energize tanpa penggantian</button></span></div>
  <div class="steps" style="display:flex;gap:6px;margin:4px 0 14px;flex-wrap:wrap">${GG_STEPS.map((s,i)=>`<button data-ggv="${i}" class="lbl ${i<ggStep?'ok':i===ggStep?'warn':'na'}" style="padding:6px 10px;border:${i===(ggView??ggStep)?'2px solid var(--blue)':'1px solid transparent'};cursor:pointer">${i+1}. ${s}</button>`).join('')}<span class="note" style="align-self:center">Klik langkah untuk melihat isinya; kartu Gerbang selalu tampil.</span></div><div class="grp" data-show="${[['1','3a'],['2'],['3'],['4'],['6']][ggView??ggStep].concat('5').join(',')}"><div class="g g2">${CARD(1,'Event',[NOAHI],STATUS(c,t),kv([['ID event',GG.id],['Lokasi',GG.gi+' · '+GG.bay],['Waktu trip',GG.t],['Relai bekerja',GG.relay],['Sumber data',GG.src],['Beban padam','Tidak']]))}
  ${CARD(2,'Analisa DFR & Kinerja Relai',[NOAHI],STATUS(GG.dfr.ok?'ok':'bad',GG.dfr.ok?'Relai bekerja benar':'Perlu investigasi'),kv([['Arus gangguan',GG.dfr.i],['Clearing time',GG.dfr.clr],['Setelan dibandingkan',GG.dfr.set],['Kesimpulan','Elemen unbalance bekerja sesuai setelan → uji individu relai <b>tidak diwajibkan</b> pada sesi ini']]))}</div>
@@ -3665,6 +3666,159 @@ function bindBat(){
  const fill=main.querySelector('[data-bat-fill]'),clear=main.querySelector('[data-bat-clear]'),has=()=>batFilled(batRaw());
  if(fill)fill.onclick=async()=>{if(has()&&!await confirmDlg('Isi data contoh','Isian draf sekarang akan diganti data sintetis.'))return;if(save(batExample())){toast('Data contoh diisi.','ok');again('[data-bat-fill]')}};
  if(clear)clear.onclick=async()=>{if(!has()||!await confirmDlg('Kosongkan form','Semua isian draf baterai dihapus.'))return;if(save({m:{},c:{}}))again('[data-bat-clear]')};
+}
+
+/* ---------- BAY KAPASITOR · contoh sintetis ----------
+   Struktur dari lembar uji kapasitor dan blangko HAR bay kapasitor; batas dari Pedoman Kapasitor rev. 520 (2024).
+   Kapasitansi per unit; tahanan isolasi per fasa, turun ke unit bila fasa di bawah minimum. Bukan aset register. */
+const KAP={bay:'Bay Kapasitor Contoh 50 MVAR 150 kV',n:11,cn:40,vn:8000,tol:[-5,15]};
+/* Rating unit (V), tegangan uji (VDC), minimum (MΩ): Tabel 3-4. */
+const KAP_IR=[[1000,1000,100],[2500,1000,500],[5000,2500,1500],[8000,2500,2500],[15000,2500,5000],[25000,5000,10000],[34000,5000,100000],[46000,5000,100000]];
+const kapIr=KAP_IR.find(x=>x[0]===KAP.vn),KAP_F=['R','S','T'],KAP_G=[['S','Seri'],['P','Paralel']];
+const kapUnits=(f,g)=>KAP_F.filter(x=>!f||x===f).flatMap(p=>KAP_G.filter(x=>!g||x[0]===g).flatMap(([k])=>Array.from({length:KAP.n},(_,i)=>`${p}-${k}${i+1}`)));
+const KAP_REL=[...KAP_F.map(p=>['ocr'+p,'OCR fasa '+p,'A','SI']),...KAP_F.map(p=>['mom'+p,'OCR momen fasa '+p,'A','DT']),['ubA','Unbalance I> (alarm)','A','DT'],['ubT','Unbalance I>> (trip)','A','DT'],['ovr','OVR','V','DT'],['uvr','UVR','V','DT']];
+const KAP_RCOL=[['set','Setting'],['pu','Pick-up'],['do','Drop-off'],['ts','TMS atau t set (s)'],['tu','Waktu uji (s)']];
+/* Kerja PMT yang diharapkan mengikuti blangko HAR bay kapasitor. */
+const KAP_FUN=[['ocr','OCR','Injeksi arus','Trip',1],['mom','OCR momen','Injeksi arus','Trip',1],['ubA','Unbalance I> (alarm)','Injeksi arus','Tidak trip',1],['ubT','Unbalance I>> (trip)','Injeksi arus','Trip',1],['ovr','OVR','Injeksi tegangan','Trip',1],['uvr','UVR','Injeksi tegangan','Tidak trip',1],['sf1','SF6 tahap 1','Jumper terminal','Tidak trip',0],['sf2','SF6 tahap 2','Jumper terminal','Tidak trip',0]];
+const KAP_LOOP=['R-N','S-N','T-N','R-S','S-T','T-R'],KAP_CIR=[['ocr','OCR',KAP_LOOP],['ub','Unbalance',['R-N']],['uov','UVR-OVR',KAP_LOOP]];
+const KAP_SEL={trip:['Trip','Tidak trip'],alarm:['Muncul','Tidak muncul']};
+/* Setiap isian: kunci, label, tipe (num, date, text, check, pilihan). */
+const KAP_FORM={
+ hv:{title:'HV Apparatus',crew:'hv',steps:[['kondisi','Kondisi uji'],['unit','Kapasitansi per unit'],['fasa','Pengukuran per fasa'],['tinjau','Tinjau']],
+  meta:[['date','Tanggal uji','date'],['rlc','Nomor seri RLC meter','text'],['meg','Nomor seri alat uji tahanan isolasi','text'],['vuji','Tegangan uji tahanan isolasi (VDC)','num'],['temp','Suhu (°C)','num'],['rh','Kelembaban (%)','num'],['dis','Bank sudah discharge, dihubung singkat dan ditanahkan','check']]},
+ proteksi:{title:'Proteksi',crew:'proteksi',steps:[['kondisi','Kondisi uji'],['relai','Uji individu relai'],['fungsi','Uji fungsi'],['rangkaian','Rangkaian dan grounding'],['tinjau','Tinjau']],
+  meta:[['date','Tanggal uji','date'],['inst','Nomor seri alat uji','text'],['ct','Rasio CT OCR','text'],['ctu','Rasio CT unbalance','text'],['pt','Rasio PT','text']]}
+};
+const KAP_FIELDS={
+ hv:[...KAP_FORM.hv.meta,...kapUnits().map(u=>['c|'+u,'Kapasitansi '+u,'num']),...KAP_F.flatMap(p=>[['ir|'+p,'Tahanan isolasi fasa '+p,'num'],['rac|'+p,'Resistansi AC fasa '+p,'num'],...KAP_G.map(([g,l])=>[`ct|${p}-${g}`,`Total ${l.toLowerCase()} fasa ${p}`,'num'])]),['gnd','Tahanan pentanahan','num']],
+ proteksi:[...KAP_FORM.proteksi.meta,...KAP_REL.flatMap(([id,l])=>KAP_RCOL.map(([k,c])=>[`${k}|${id}`,`${l}: ${c.toLowerCase()}`,'num'])),...KAP_FUN.flatMap(([id,l,,,nt])=>[['pmt|'+id,l+': PMT','trip'],...(nt?[['nt|'+id,l+': di bawah setting waktu','trip']]:[]),['al|'+id,l+': alarm','alarm']]),...KAP_CIR.flatMap(([id,l,loops])=>loops.flatMap(x=>[[`ka|${id}|${x}`,`${l} ${x} arah CT/PT`,'num'],[`kr|${id}|${x}`,`${l} ${x} arah relai`,'num']])),['og1','Rangkaian ke ground','num'],['og2','Rangkaian ke ground, shortlink dibuka','num']]
+};
+const kapKey=k=>'pi-kap-'+k;
+const kapRaw=k=>{try{const d=JSON.parse(localStorage.getItem(kapKey(k))||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch{return {}}};
+const kapNum=v=>batNum(v,0,1e7),kapVal=(d,k)=>batClean(kapNum(d[k])),kapHas=v=>!!String(v??'').trim();
+const kapDeny=k=>fieldRoleReason()||crewReason(KAP_FORM[k].crew);
+const kapDev=v=>v==null?null:(v-KAP.cn)/KAP.cn*100,kapOut=v=>{const x=kapDev(v);return x!=null&&(x<KAP.tol[0]||x>KAP.tol[1])};
+const kapSign=(v,d=1)=>v==null?'—':(v>0?'+':'')+fx(v,d)+'%';
+/* Unit dalam satu kelompok tersambung seri; total hanya dihitung bila semua unit terisi. */
+const kapTotal=(d,f,g)=>{const l=kapUnits(f,g).map(u=>kapVal(d,'c|'+u));return l.every(v=>v>0)?1/l.reduce((a,v)=>a+1/v,0):null};
+const kapLow=d=>KAP_F.filter(p=>{const v=kapVal(d,'ir|'+p);return v!=null&&v<kapIr[2]});
+const kapBad=(k,d)=>KAP_FIELDS[k].filter(([key,,t])=>t==='num'?Number.isNaN(kapNum(d[key])):t==='date'&&d[key]>TODAY).map(x=>x[1]).concat(k==='hv'?kapLow(d).flatMap(p=>kapUnits(p).filter(u=>Number.isNaN(kapNum(d['iu|'+u]))).map(u=>'Tahanan isolasi '+u)):[]);
+const kapGaps=(k,d)=>KAP_FIELDS[k].filter(([key])=>!kapHas(d[key])).map(x=>x[1]).concat(k==='hv'?kapLow(d).filter(p=>!kapUnits(p).some(u=>kapHas(d['iu|'+u]))).map(p=>'Tahanan isolasi per unit fasa '+p):[]);
+const kapB=(ok,t)=>`<span class="b ${ok?'ok':'bad'}">${t}</span>`;
+/* Kolom hitung, dipakai saat mengisi dan pada hasil. */
+function kapCalc(key,d){
+ const [t,a,b]=key.split('|'),rel=KAP_REL.find(x=>x[0]===a),v=k=>kapVal(d,k+'|'+a);
+ if(t==='dev'){const c=kapVal(d,'c|'+a);return c==null?'—':kapOut(c)?kapB(false,kapSign(kapDev(c))):kapSign(kapDev(c))}
+ if(t==='tot'){const x=kapTotal(d,a,b);return x==null?'—':fx(x,3)}
+ if(t==='irb'){const x=v('ir');return x==null?'—':kapB(x>=kapIr[2],x>=kapIr[2]?'Memenuhi':'Di bawah minimum')}
+ if(t==='iub'){const x=v('iu');return x==null?'—':kapB(x>=kapIr[2],x>=kapIr[2]?'Memenuhi':'Di bawah minimum')}
+ if(t==='gnd'){const x=kapVal(d,'gnd');return x==null?'—':kapB(x<1,x<1?'Memenuhi':'Melebihi batas')}
+ if(t==='rat'){const p=v('pu'),o=v('do');return p&&o!=null?fx(o/p*100,1)+'%':'—'}
+ if(t==='pud'){const p=v('pu'),s=v('set');return s&&p!=null?kapSign((p-s)/s*100):'—'}
+ const ref=rel&&(rel[3]==='SI'?(v('ts')?tSI(2,v('ts')):null):v('ts'));
+ if(t==='ref')return ref?fx(ref,3):'—';
+ if(t==='td'){const x=v('tu');return ref&&x!=null?kapSign((x-ref)/ref*100):'—'}
+ if(t==='fun'){const f=KAP_FUN.find(x=>x[0]===a),p=d['pmt|'+a],n=d['nt|'+a],al=d['al|'+a];if(!p&&!n&&!al)return '—';const bad=[p&&p!==f[3]&&'PMT',n&&n!=='Tidak trip'&&'di bawah setting waktu',al==='Tidak muncul'&&'alarm'].filter(Boolean);return bad.length?kapB(false,'Tidak sesuai: '+bad.join(', ')):p&&al&&(n||!f[4])?kapB(true,'Sesuai'):'Belum lengkap'}
+ return '—';
+}
+const kapC=(key,d)=>`<span data-kap-out="${key}">${kapCalc(key,d)}</span>`;
+/* form=true: kotak isian; selain itu nilai terbaca. */
+function kapIn(key,label,d,form,type='num'){
+ const v=d[key]??'';
+ if(!form)return type==='num'&&kapHas(v)?safe(v):safe(v)||'—';
+ if(KAP_SEL[type])return `<select data-kap-in="${key}" aria-label="${safe(label)}">${selectOptions([['','Belum diuji'],...KAP_SEL[type].map(x=>[x,x])],v)}</select>`;
+ return `<input data-kap-in="${key}" inputmode="decimal" aria-label="${safe(label)}" value="${safe(v)}"${Number.isNaN(kapNum(v))?' aria-invalid="true"':''}>`;
+}
+const kapT=(head,rows,label,cls='')=>`<table class="sdTable kapTable ${cls}" aria-label="${label}"><thead><tr>${head.map((h,i)=>`<th${i?' class="n"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td class="n" data-label="${head[i]}">${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const kapUnitTable=(d,f,form)=>kapT(['No',...KAP_G.flatMap(([,l])=>[l+' (µF)','Deviasi '+l.toLowerCase()])],Array.from({length:KAP.n},(_,i)=>[i+1,...KAP_G.flatMap(([g])=>{const u=`${f}-${g}${i+1}`;return [kapIn('c|'+u,`Kapasitansi ${u} (µF)`,d,form),kapC('dev|'+u,d)]})]),'Kapasitansi unit fasa '+f,'kapUnit');
+const kapPhase=(d,form)=>kapT(['Fasa','Tahanan isolasi (MΩ)','Minimum '+kapIr[2]+' MΩ','Total seri ukur (µF)','Total seri hitung','Total paralel ukur (µF)','Total paralel hitung','Resistansi AC (Ω)'],KAP_F.map(p=>[p,kapIn('ir|'+p,'Tahanan isolasi fasa '+p,d,form),kapC('irb|'+p,d),...KAP_G.flatMap(([g,l])=>[kapIn(`ct|${p}-${g}`,`Total ${l.toLowerCase()} fasa ${p}`,d,form),kapC(`tot|${p}|${g}`,d)]),kapIn('rac|'+p,'Resistansi AC fasa '+p,d,form)]),'Pengukuran per fasa');
+const kapFollow=(d,form)=>kapLow(d).map(p=>`<h4>Tahanan isolasi per unit · fasa ${p}</h4>`+kapT(['No',...KAP_G.flatMap(([,l])=>[l+' (MΩ)','Hasil '+l.toLowerCase()])],Array.from({length:KAP.n},(_,i)=>[i+1,...KAP_G.flatMap(([g])=>{const u=`${p}-${g}${i+1}`;return [kapIn('iu|'+u,`Tahanan isolasi ${u} (MΩ)`,d,form),kapC('iub|'+u,d)]})]),'Tahanan isolasi unit fasa '+p,'kapUnit')).join('');
+const kapGnd=(d,form)=>`<h4>Pentanahan bank</h4>`+kapT(['Titik','Tahanan (Ω)','Batas < 1 Ω'],[['Pentanahan',kapIn('gnd','Tahanan pentanahan (Ω)',d,form),kapC('gnd',d)]],'Tahanan pentanahan');
+const kapRelay=(d,form)=>kapT(['Fungsi',...KAP_RCOL.slice(0,3).map(x=>x[1]),'Pick-up vs setting','Drop-off / pick-up',...KAP_RCOL.slice(3).map(x=>x[1]),'Waktu acuan (s)','Deviasi waktu'],KAP_REL.map(([id,l,u,c])=>[`${l}<small>${u} sekunder · ${c==='SI'?'SI, waktu pada 2× setting':'definite time'}</small>`,...KAP_RCOL.slice(0,3).map(([k,t])=>kapIn(`${k}|${id}`,`${l}: ${t}`,d,form)),kapC('pud|'+id,d),kapC('rat|'+id,d),...KAP_RCOL.slice(3).map(([k,t])=>kapIn(`${k}|${id}`,`${l}: ${t}`,d,form)),kapC('ref|'+id,d),kapC('td|'+id,d)]),'Uji individu relai','kapWide');
+const kapFunc=(d,form)=>kapT(['Fungsi','PMT diharapkan','PMT','Di bawah setting waktu','Alarm','Hasil'],KAP_FUN.map(([id,l,sim,exp,nt])=>[`${l}<small>${sim}</small>`,exp,kapIn('pmt|'+id,l+': PMT',d,form,'trip'),nt?kapIn('nt|'+id,l+': di bawah setting waktu',d,form,'trip'):'—',kapIn('al|'+id,l+': alarm',d,form,'alarm'),kapC('fun|'+id,d)]),'Uji fungsi');
+const kapCirc=(d,form)=>KAP_CIR.map(([id,l,loops])=>`<h4>${l}</h4>`+kapT(['Loop',(id==='uov'?'Arah PT':'Arah CT')+' (Ω)','Arah relai (Ω)'],loops.map(x=>[x,kapIn(`ka|${id}|${x}`,`${l} ${x} arah CT/PT`,d,form),kapIn(`kr|${id}|${x}`,`${l} ${x} arah relai`,d,form)]),'Tahanan rangkaian '+l)).join('')+`<h4>One point grounding</h4>`+kapT(['Kondisi','Tahanan (Ω)'],[['Rangkaian ke ground',kapIn('og1','Rangkaian ke ground',d,form)],['Shortlink dibuka',kapIn('og2','Rangkaian ke ground, shortlink dibuka',d,form)]],'One point grounding');
+function kapPlot(d){
+ const us=kapUnits(),pts=us.map((u,i)=>({u,i,v:kapVal(d,'c|'+u)})).filter(p=>p.v!=null);if(!pts.length)return '<p class="empty">Kapasitansi belum diisi.</p>';
+ const dev=pts.map(p=>kapDev(p.v)),lo=Math.min(-10,Math.floor((Math.min(...dev)-.01)/5)*5),hi=Math.max(20,Math.ceil((Math.max(...dev)+.01)/5)*5),step=Math.max(5,Math.ceil((hi-lo)/50)*5),top=lo+Math.ceil((hi-lo)/step)*step,w=900,h=270,m={l:46,r:16,t:24,b:44};
+ const A=axes(w,h,m,-1,us.length,lo,top,'','% dari nameplate',1,(top-lo)/step,()=>'',v=>v.toFixed(0)),per=KAP.n*2;let s=A.s+`<line x1="${m.l}" x2="${w-m.r}" y1="${A.Y(0)}" y2="${A.Y(0)}" stroke="#64748b"/>`;
+ KAP.tol.forEach(t=>s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${A.Y(t)}" y2="${A.Y(t)}" stroke="#dc2626" stroke-dasharray="5 4"/><text x="${w-m.r}" y="${A.Y(t)+(t<0?13:-5)}" font-size="11" text-anchor="end" fill="#b91c1c">${t>0?'+':''}${t}%</text>`);
+ KAP_F.forEach((p,i)=>{if(i)s+=`<line x1="${A.X(i*per-.5)}" x2="${A.X(i*per-.5)}" y1="${m.t}" y2="${h-m.b}" stroke="#cbd5e1"/>`;KAP_G.forEach(([,l],j)=>s+=`<text x="${A.X(i*per+j*KAP.n+(KAP.n-1)/2)}" y="${h-m.b+16}" font-size="11" text-anchor="middle" fill="#64748b">${l}</text>`);s+=`<text x="${A.X(i*per+(per-1)/2)}" y="${h-m.b+34}" font-size="12" font-weight="600" text-anchor="middle" fill="#334155">Fasa ${p}</text>`});
+ s+=pts.map(p=>{const bad=kapOut(p.v),x=A.X(p.i),y=A.Y(kapDev(p.v));return `<circle data-kap-dot="${p.u}" cx="${x}" cy="${y}" r="${bad?5:3.5}" fill="${bad?'#dc2626':'#0e7490'}"><title>${p.u}: ${fx(p.v,2)} µF (${kapSign(kapDev(p.v))})</title></circle>${bad?`<text x="${x+(p.i>us.length-6?-9:9)}" y="${y+4}" font-size="11" font-weight="600" fill="#b91c1c"${p.i>us.length-6?' text-anchor="end"':''}>${p.u}</text>`:''}`}).join('');
+ return batPlot(svgBox(w,h,s));
+}
+const kapMeta=(k,d)=>`<div class="kapMeta">${kv(KAP_FORM[k].meta.map(([key,l,t])=>[l,t==='check'?d[key]?'Ya':'—':t==='date'&&d[key]?fmtD(d[key]):safe(d[key])||'—']))}</div>`,kapNote=d=>d.note?`<p class="kapNote"><b>Catatan</b> ${safe(d.note)}</p>`:'';
+function kapView(k,d){
+ if(k==='hv'){
+  const vals=kapUnits().map(u=>[u,kapVal(d,'c|'+u)]),known=vals.filter(x=>x[1]!=null),out=known.filter(x=>kapOut(x[1])),low=kapLow(d),lu=low.flatMap(p=>kapUnits(p).filter(u=>{const v=kapVal(d,'iu|'+u);return v!=null&&v<kapIr[2]}));
+  return P('Kapasitansi per unit',`<p data-kap-sum>${known.length} dari ${vals.length} unit terukur · ${out.length?kapB(false,out.length+' di luar batas')+' '+out.map(x=>x[0]).join(', '):known.length?kapB(true,'Tidak ada di luar batas'):'belum ada hasil'}</p>${kapPlot(d)}<p class="tplHint">Nameplate ${KAP.cn} µF. Batas −5% sampai +15% dari nameplate, Pedoman Kapasitor 2024 Tabel 3-7 (IEC 60871).</p><details class="fold"><summary>Nilai semua unit</summary>${KAP_F.map(p=>`<h4>Fasa ${p}</h4>${kapUnitTable(d,p,false)}`).join('')}</details>`)
+  +P('Pengukuran per fasa',kapPhase(d,false)+(lu.length?`<p data-kap-low>Unit di bawah minimum: <b>${lu.join(', ')}</b></p>`:'')+(low.length?`<details class="fold"><summary>Tahanan isolasi per unit</summary>${kapFollow(d,false)}</details>`:'')+kapGnd(d,false)+`<p class="tplHint">Rating unit ${KAP.vn} V, tegangan uji ${kapIr[1]} VDC, minimum ${kapIr[2]} MΩ: Pedoman Kapasitor 2024 Tabel 3-4. Resistansi AC dibandingkan dengan nameplate atau unit sejenis; pedoman tidak memberi angka batas.</p>`)
+  +P('Kondisi uji',kapMeta(k,d)+kapNote(d));
+ }
+ return P('Uji individu relai',kapRelay(d,false)+'<p class="tplHint">Batas deviasi belum ditetapkan.</p>')+P('Uji fungsi',kapFunc(d,false))+P('Rangkaian dan grounding',kapCirc(d,false))+P('Kondisi uji',kapMeta(k,d)+kapNote(d));
+}
+/* Data contoh: satu unit menyimpang, sekaligus penyebab tahanan isolasi fasa S rendah. */
+function kapExample(k){
+ const d={date:'2026-12-10',note:''},put=(key,v,n)=>d[key]=fx(v,n);
+ if(k==='hv'){
+  Object.assign(d,{rlc:'SIM-RLC-01',meg:'SIM-MEG-01',vuji:String(kapIr[1]),temp:'31',rh:'64',dis:'1',gnd:'0.42'});
+  kapUnits().forEach((u,i)=>put('c|'+u,u==='S-P7'?37.1:40.3+((i*i*7+i*31)%23-11)*.07,2));
+  KAP_F.forEach((p,i)=>{d['ir|'+p]=['6400','1850','6100'][i];put('rac|'+p,[1.92,2.08,1.95][i],2);KAP_G.forEach(([g],j)=>put(`ct|${p}-${g}`,kapTotal(d,p,g)+[.004,-.003,.002][(i+j)%3],3))});
+  kapUnits('S').forEach((u,i)=>d['iu|'+u]=u==='S-P7'?'1420':String(5200+((i*i*5+i*17)%19)*70));
+  return d;
+ }
+ Object.assign(d,{inst:'SIM-REL-01',ct:'400/1',ctu:'200/5',pt:'150.000/100',og1:'0.4',og2:'9500000'});
+ const set={ocr:[.5,.1],mom:[4,.1],ubA:[.5,5],ubT:[2.5,.1],ovr:[110,3],uvr:[80,10]};
+ KAP_REL.forEach(([id,,,c],i)=>{const [s,t]=set[id.replace(/[RST]$/,x=>id.startsWith('ub')?x:'')],q=1+((i%3)-1)*.006,ref=c==='SI'?tSI(2,t):t;d['set|'+id]=String(s);put('pu|'+id,s*q,s<10?3:1);put('do|'+id,s*q*(id==='uvr'?1.021:.965),s<10?3:1);d['ts|'+id]=String(t);put('tu|'+id,ref*(1+[.012,.02,.008][i%3]),3)});
+ KAP_FUN.forEach(([id,,,exp,nt])=>{d['pmt|'+id]=exp;if(nt)d['nt|'+id]='Tidak trip';d['al|'+id]='Muncul'});
+ KAP_CIR.forEach(([id,,loops],j)=>loops.forEach((x,i)=>{const pp=/N$/.test(x)?1:1.9;put(`ka|${id}|${x}`,[4.6,1.6,.9][j]*pp+(i%3)*.1,1);put(`kr|${id}|${x}`,[.5,.2,14.2][j]*pp+(i%2)*.1,1)}));
+ return d;
+}
+let kapPh='R';
+const kapPicks=(d,sel)=>`<div class="chips batSlots" role="group" aria-label="Fasa">${KAP_F.map(p=>`<button type="button" data-kap-ph="${p}" class="${p===sel?'on':''}" aria-pressed="${p===sel}">Fasa ${p} <small>${kapUnits(p).filter(u=>kapHas(d['c|'+u])).length}/${KAP.n*2}</small></button>`).join('')}</div>`;
+function kapBody(k,step,d,deny){
+ const fs=x=>`<fieldset class="kapSet"${deny?' disabled':''}>${x}</fieldset>`;
+ if(step==='kondisi')return P('Kondisi uji',`<fieldset class="ffSet"${deny?' disabled':''}>${KAP_FORM[k].meta.map(([key,l,t])=>t==='check'?`<label class="wide kapCheck"><input type="checkbox" data-kap-in="${key}"${d[key]?' checked':''}> ${l}</label>`:`<label>${l}<input data-kap-in="${key}" ${t==='num'?'inputmode="decimal"':`type="${t}"`} value="${safe(d[key])}"${t==='num'&&Number.isNaN(kapNum(d[key]))?' aria-invalid="true"':''}></label>`).join('')}<label class="wide">Catatan dan bagian yang tidak diuji<textarea data-kap-in="note" rows="2" maxlength="400">${safe(d.note)}</textarea></label></fieldset>`);
+ if(step==='unit')return P('Kapasitansi per unit',kapPicks(d,kapPh)+fs(kapUnitTable(d,kapPh,true))+`<p class="tplHint">Nameplate ${KAP.cn} µF, batas −5% sampai +15%. Kolom seri dan paralel dapat ditempel langsung dari Excel.</p>`);
+ if(step==='fasa')return P('Pengukuran per fasa',fs(kapPhase(d,true)+`<div data-kap-follow>${kapFollow(d,true)}</div>`+kapGnd(d,true)));
+ if(step==='relai')return P('Uji individu relai',fs(kapRelay(d,true)));
+ if(step==='fungsi')return P('Uji fungsi',fs(kapFunc(d,true)));
+ if(step==='rangkaian')return P('Rangkaian dan grounding',fs(kapCirc(d,true)));
+ const bad=kapBad(k,d),gaps=kapGaps(k,d),list=(t,x,c)=>x.length?`<details class="fold"${x.length<8?' open':''}><summary><span class="b ${c}">${x.length}</span> ${t}</summary><p>${x.map(safe).join(' · ')}</p></details>`:'';
+ return P('Kelengkapan isian',`<div data-kap-gaps>${bad.length||gaps.length?list('Tidak valid',bad,'bad')+list('Belum diisi',gaps,'warn'):'<p><span class="b ok">Lengkap</span></p>'}</div>`)+(Object.values(d).some(kapHas)?kapView(k,d):'')+P('Pengajuan','<p data-kap-submit>Belum dapat diajukan. Aset kapasitor belum ada pada register dan WO. Isian tersimpan sebagai draf di browser ini.</p>');
+}
+R['/kapasitor']=(k,mode,step)=>{
+ const top=[['Analisis'],['Hasil inspeksi','#/inspeksi']],bay=[KAP.bay,'#/kapasitor'],tag='<div class="banner"><span class="b">DATA SINTETIS</span><span>Bay contoh, tidak termasuk populasi aset.</span></div>';
+ if(!k)return page(KAP.bay,[...top,[KAP.bay]],tag+P('Bank kapasitor',kv([['Susunan',`3 fasa × 2 kelompok × ${KAP.n} unit`],['Jumlah unit',kapUnits().length],['Kapasitansi nameplate',KAP.cn+' µF per unit'],['Rating tegangan unit',KAP.vn+' V']]))+Object.entries(KAP_FORM).map(([key,f])=>P(f.title,`<p>${key==='hv'?'Kapasitansi per unit, tahanan isolasi dan resistansi AC per fasa, pentanahan':'OCR, unbalance, OVR, UVR, uji fungsi, rangkaian CT/PT dan grounding'}</p><div class="deskLinks"><a class="btn" href="#/kapasitor/${key}">Hasil contoh</a><a class="btn p" href="#/kapasitor/${key}/form">Form inspeksi</a></div>`)).join(''));
+ const f=Object.hasOwn(KAP_FORM,k)?KAP_FORM[k]:null;
+ if(!f||mode&&mode!=='form')return page('Halaman tidak ditemukan',[...top,bay],P('Alamat bay kapasitor tidak dikenal',`<a class="btn" href="#/kapasitor">${KAP.bay}</a>`));
+ if(!mode)return page(`Hasil IL3 · ${f.title}`,[...top,bay,[f.title]],tag+kapView(k,kapExample(k)),`<a class="btn p" href="#/kapasitor/${k}/form">Form inspeksi</a>`);
+ step=f.steps.some(x=>x[0]===step)?step:'kondisi';const d=kapRaw(k),deny=kapDeny(k),at=f.steps.findIndex(x=>x[0]===step),to=i=>`#/kapasitor/${k}/form/${f.steps[i][0]}`;
+ return page(`Form inspeksi · ${f.title} kapasitor`,[...top,bay,['Form '+f.title]],`${deny?`<p class="guard tplGuard" role="status"><strong>Mode baca.</strong> ${safe(deny)}</p>`:''}${P('Identitas',`<p>${KAP.bay} · Inspeksi Level 3 · ${f.title}</p>${deny?'':'<div class="deskLinks"><button type="button" class="btn" data-kap-fill>Isi data contoh</button><button type="button" class="btn" data-kap-clear>Kosongkan</button></div>'}`)}
+ <nav aria-label="Bagian form"><ol class="templateSteps">${f.steps.map(([s,l],i)=>`<li><a href="${to(i)}"${s===step?' aria-current="step"':''}>${l}</a></li>`).join('')}</ol></nav><div data-kap-form="${k}">${kapBody(k,step,d,deny)}</div><div class="deskLinks">${at?`<a class="btn" href="${to(at-1)}">Sebelumnya</a>`:''}${at<f.steps.length-1?`<a class="btn p" href="${to(at+1)}">Lanjut</a>`:''}</div>`,`<a class="btn" href="#/kapasitor/${k}">Hasil contoh</a>`);
+};
+function bindKap(){
+ const root=main.querySelector('[data-kap-form]');if(!root)return;
+ const k=root.dataset.kapForm,again=focus=>{const y=scrollY;render();scrollTo(0,y);main.querySelector(focus)?.focus({preventScroll:true})};
+ const save=d=>{if(kapDeny(k))return false;try{localStorage.setItem(kapKey(k),JSON.stringify(d));return true}catch{toast('Penyimpanan browser penuh. Isian belum tersimpan.','bad')}};
+ root.oninput=e=>{
+  const i=e.target,key=i.dataset.kapIn;if(!key)return;
+  const d=kapRaw(k),low=kapLow(d).join();d[key]=i.type==='checkbox'?i.checked?'1':'':i.value;if(!save(d))return;
+  if(i.inputMode==='decimal')i.setAttribute('aria-invalid',Number.isNaN(kapNum(i.value)));
+  const box=root.querySelector('[data-kap-follow]');if(box&&kapLow(d).join()!==low)box.innerHTML=kapFollow(d,true);
+  root.querySelectorAll('[data-kap-out]').forEach(o=>o.innerHTML=kapCalc(o.dataset.kapOut,d));
+  root.querySelectorAll('[data-kap-ph]').forEach(b=>b.querySelector('small').textContent=`${kapUnits(b.dataset.kapPh).filter(u=>kapHas(d['c|'+u])).length}/${KAP.n*2}`);
+ };
+ root.onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('input[data-kap-in]'))return;e.preventDefault();const l=[...root.querySelectorAll('input[data-kap-in]')],n=l[l.indexOf(e.target)+1];n?.focus();n?.select()};
+ root.onpaste=e=>{
+  const m=/^(c|iu)\|([RST])-([SP])(\d+)$/.exec(e.target.dataset.kapIn||''),t=(e.clipboardData.getData('text')||'').replace(/\r/g,'').replace(/\n$/,'');if(!m||!/[\n\t]/.test(t))return;
+  e.preventDefault();const d=kapRaw(k),g0=KAP_G.findIndex(x=>x[0]===m[3]);let used=0,skip=0;
+  t.split('\n').forEach((row,y)=>row.split('\t').forEach((v,x)=>{const g=KAP_G[g0+x],n=+m[4]+y;if(!g||n>KAP.n){if(v.trim())skip++;return}d[`${m[1]}|${m[2]}-${g[0]}${n}`]=v.trim();used++}));
+  if(save(d)){toast(`${used} nilai ditempel.${skip?` ${skip} nilai di luar jumlah unit tidak dipakai.`:''}`,skip?'bad':'ok');again(`[data-kap-in="${m[0]}"]`)}
+ };
+ main.querySelectorAll('[data-kap-ph]').forEach(b=>b.onclick=()=>{kapPh=b.dataset.kapPh;again(`[data-kap-ph="${kapPh}"]`)});
+ const fill=main.querySelector('[data-kap-fill]'),clear=main.querySelector('[data-kap-clear]'),has=()=>Object.values(kapRaw(k)).some(kapHas);
+ if(fill)fill.onclick=async()=>{if(has()&&!await confirmDlg('Isi data contoh','Isian draf sekarang akan diganti data sintetis.'))return;if(save(kapExample(k))){toast('Data contoh diisi.','ok');again('[data-kap-fill]')}};
+ if(clear)clear.onclick=async()=>{if(!has()||!await confirmDlg('Kosongkan form','Semua isian draf form ini dihapus.'))return;if(save({}))again('[data-kap-clear]')};
 }
 
 /* ---------- PMT ---------- */
@@ -5162,8 +5316,8 @@ function evaluateForm(form,scope){
 }
 function templateGap(scope){
  if(scope.instalasi==='GIS'||scope.instalasi==='GISTET')return `Lembar sumber ${scope.instalasi} dan batas objek yang diperiksa belum tersedia. Formulir AIS tidak dipakai sebagai pengganti.`;
- if(scope.type==='Bank kapasitor')return 'Lembar sumber kapasitor belum tersedia. Satuan observasi (bay, bank, unit atau fasa) belum diputuskan.';
- if(scope.type==='Reaktor')return 'Lembar sumber reaktor belum tersedia. Satuan observasi (bay, unit atau fasa) belum diputuskan.';
+ if(scope.type==='Bank kapasitor')return 'Formulir kapasitor masih contoh dan belum ada di pustaka.';
+ if(scope.type==='Reaktor')return 'Lembar uji reaktor belum tersedia. Pedoman Reaktor 2024 membedakan tipe kering dan tipe minyak.';
  if(scope.type==='PMT')return 'Pustaka builder belum memuat formulir PMT.';
  return '';
 }
@@ -7632,7 +7786,7 @@ function bindReview(key,sub){
  bindFlow();
  bindPrep();
  bindSubmit();
- bindMobile();bindPop();bindMedia();bindBat();bindFfe();bindBay();
+ bindMobile();bindPop();bindMedia();bindBat();bindFfe();bindBay();bindKap();
  bindResult();
  shell();
  const add=main.querySelector('[data-add-note]');
