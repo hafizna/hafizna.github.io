@@ -1156,7 +1156,7 @@ const SCHED=(()=>{const cats=[['Relai OCR/GFR','IL3'],['Trafo Tenaga','IL2'],['P
  out.push({id:'JDW-0305',wo:'WO-PI-DEMO-0305',unit:'ULTG CAKRAWALA',gi:ORG.gi,bay:'Catu daya DC',asset:'Bank Baterai 110 V',assetIds:['A-BAT'],level:'IL3',kind:'Kondisional',due:'2027-01-28',st:'Terbit',outage:false,conflict:false,verif:'—',resched:false});
  // Reaktor belum ada di register; hasilnya dicatat per formulir.
  for(const [n,asset,level,due] of [['06','Reaktor tipe kering','IL3','2027-01-29'],['07','Reaktor tipe kering','IL2','2027-01-15'],['08','Reaktor tipe minyak','IL3','2027-02-12']])out.push({id:'JDW-03'+n,wo:'WO-PI-DEMO-03'+n,unit:'ULTG CAKRAWALA',gi:ORG.gi,bay:'Bay Reaktor Contoh',asset,level,kind:'Periodik',due,st:'Terbit',outage:level==='IL3',conflict:false,verif:'—',resched:false});
- Object.assign(out.find(x=>x.id==='JDW-0224'),{bay:'BAY KAPASITOR #2 150kV',bank:'A-CAP-02'});
+ Object.assign(out.find(x=>x.id==='JDW-0224'),{bay:'BAY KAPASITOR #2 25 MVAR 150kV',bank:'A-CAP-02'});
  out.push({id:'JDW-0309',wo:'WO-PI-DEMO-0309',unit:'ULTG CAKRAWALA',gi:'GI 150KV CAKRAWALA 2',bay:'BAY KAPASITOR 150kV',bank:'A-CAP-03',asset:'Kapasitor',level:'IL3',kind:'Periodik',due:'2027-02-05',st:'Terbit',outage:true,conflict:false,verif:'—',resched:false});
  // Fixture penerimaan. Enam jadwal berbagi cakupan Uji B pada Desember.
  const checks=[
@@ -1964,12 +1964,12 @@ const demoFleet=Array.from({length:96},(_,i)=>{
      gi:'GI DEMO '+(site+1),bay:(['DIST','CVT','LA','PMS'].includes(code)?'Bay Penghantar':'Bay Trafo')+' · GI DEMO '+(site+1)},
    ins:latest.ins,latest,previous:i%13===1?null:test(2024),next:'2028-04-12'};
 });
-/* Bank kapasitor dari lembar uji unit; GI disamarkan, nomor seri tidak dimuat. Yang belum pasti tetap "Belum tercatat". */
-const KAP_GI2='GI 150KV CAKRAWALA 2',KAP_ASK='Lembar uji 2016 untuk GI ini mencatat Cooper EX-7L, 48 unit, 14,15 µF, tanpa nomor bank. Merk dan nameplate tiap bank perlu dicocokkan di lapangan.';
+/* Bank kapasitor dari lembar uji unit; relai dari daftar setelan dan lembar uji proteksi (nilai sekunder); GI disamarkan, nomor seri tidak dimuat. Yang belum pasti tetap "Belum tercatat". */
+const KAP_GI2='GI 150KV CAKRAWALA 2',KAP_ASK='Lembar uji 2016 untuk GI ini mencatat Cooper EX-7L, 48 unit, 14,15 µF, tanpa nomor bank. Form kapasitansi memakai angka ini sampai nameplate dicocokkan.';
 const KAP_BANK=[
- {n:8,cn:14.15,mvar:'25 MVAR',bay:'BAY KAPASITOR #1 25 MVAR 150kV',fn:'Bank kapasitor #1',ask:KAP_ASK},
- {n:8,cn:14.15,mvar:'',bay:'BAY KAPASITOR #2 150kV',fn:'Bank kapasitor #2',ask:KAP_ASK},
- {n:11,cn:38.9,mvar:'',bay:'BAY KAPASITOR 150kV',fn:'Bank kapasitor',gi:KAP_GI2,merk:'ABB',tipe:'CHDB-202',ask:''}
+ {n:8,cn:14.15,mvar:'25 MVAR',bay:'BAY KAPASITOR #1 25 MVAR 150kV',fn:'Bank kapasitor #1',ask:KAP_ASK,conn:'Ungrounded Y-Y',src:'Daftar setelan relai, September 2019',rel:{ocr:['Alstom MiCOM P142','400/5 A',1.445,300,3.61,.2,'2020-06-04'],ub:['Alstom MiCOM P14N','10/5 A',.04,5,.23,.1,'2019-11-14'],uov:['Alstom MiCOM P94V','150 kV/100 V',90,300,106.7,3,'2020-06-04']}},
+ {n:8,cn:14.15,mvar:'25 MVAR',bay:'BAY KAPASITOR #2 25 MVAR 150kV',fn:'Bank kapasitor #2',ask:KAP_ASK,conn:'Ungrounded Y-Y',src:'Daftar setelan relai, September 2019; unbalance rev. 01, April 2023',rel:{ocr:['Alstom MiCOM P142','400/1 A',.289,300,.722,.2,'2026-01-20'],ub:['Alstom MiCOM P14N','1/1 A',.51,5,2.75,.1,'2026-01-20'],uov:['Alstom MiCOM P94V','150 kV/100 V',90,300,106.7,3,'2026-01-20']}},
+ {n:11,cn:38.9,mvar:'',bay:'BAY KAPASITOR 150kV',fn:'Bank kapasitor',gi:KAP_GI2,merk:'ABB',tipe:'CHDB-202',ask:'',conn:'',src:'Lembar uji proteksi, Desember 2022; daftar setelan belum ditemukan',rel:{ocr:['Schneider MiCOM P122','400/1 A',.58,150,1.4,.2,'2022-12-13'],ub:['Areva MiCOM P120','1/1 A',.08,5,.55,.1,'2022-12-13'],uov:['Areva MiCOM P922','',90,300,106.6,3,'2022-12-13']}}
 ].map(({bay,gi,...x},i)=>({id:'A-CAP-0'+(i+1),tid:`DEMO-00${11+i}-CAP`,jenis:'Capacitor Bank',group:'HV Apparatus',merk:'Belum tercatat',tipe:'Belum tercatat',sn:'Belum tercatat',thn:null,ahi:null,dq:null,next:null,ins:null,...x,kap:true,loc:{gi:gi||ORG.gi,bay}}));
 const register=[...ASSETS,...demoFleet,...KAP_BANK];
 /* ===== M2 · identitas sesi, definisi uji berversi, pemilihan hasil terverifikasi (data sintetis) ===== */
@@ -2528,7 +2528,8 @@ function protTab(a,tab,sub){const X=PROT[a.id];
 function kapAsset(id){
  const a=popRows().find(x=>x.id===id),wo=SCHED.filter(x=>x.bank===id&&x.wo!=='—').sort((p,q)=>p.due.localeCompare(q.due)),sent=session.submits.filter(x=>srAid(x)===id).sort((p,q)=>q.measuredAt.localeCompare(p.measuredAt));
  return page(a.fn,[['Monitoring AHI','#/ahi'],[a.tid]],assetHead(a,`<a class="btn p" href="${safe(assetHistoryHref(id))}">Riwayat teknis</a><a class="btn" href="${safe(bayHref(a))}">Buka bay</a>`)
- +P('Nameplate dan susunan',`<div data-kap-asset>${kv([['Merk / tipe',a.merk===a.tipe?a.merk:safe(a.merk+' / '+a.tipe)],['Susunan',`3 fasa × 2 kelompok × ${a.n} unit`],['Jumlah unit',a.n*6],['Kapasitansi nameplate',fx(a.cn,2)+' µF per unit'],['Daya bank',a.mvar||'Belum tercatat'],['Rating tegangan unit','Belum tercatat']])}${a.ask?`<p class="tplHint">${a.ask}</p>`:''}</div>`)
+ +P('Nameplate dan susunan',`<div data-kap-asset>${kv([['Merk / tipe',a.merk===a.tipe?a.merk:safe(a.merk+' / '+a.tipe)],['Hubungan',a.conn||'Belum tercatat'],['Jumlah unit',a.ask?'Belum tercatat':`${a.n*6} (3 fasa × 2 kelompok × ${a.n})`],['Kapasitansi nameplate',a.ask?'Belum tercatat':fx(a.cn,2)+' µF per unit'],['Daya bank',a.mvar||'Belum tercatat'],['Rating tegangan unit','Belum tercatat']])}${a.ask?`<p class="tplHint">${a.ask}</p>`:''}</div>`)
+ +P('Proteksi bay',kapProt(a))
  +P('Hasil uji',sent.length?packTable(sent):'<p class="empty">Belum ada hasil yang diajukan.</p>')
  +P('WO',wo.length?`<table class="sdTable packRes" data-kap-wo><thead><tr><th>WO</th><th>Level</th><th>Tanggal rencana</th><th>Status</th></tr></thead><tbody>${wo.map(x=>`<tr><td><a href="${safe(waHref(x.id))}"><b>${safe(x.wo)}</b></a></td><td data-label="Level">${x.level}</td><td data-label="Tanggal rencana">${fmtD(x.due)}</td><td data-label="Status">${wfBadge(x)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Belum ada WO.</p>')+ffAssetPanel(id));
 }
@@ -3743,6 +3744,10 @@ const kapWo=()=>routeState().path.startsWith('#/kapasitor/')?routeState().params
 const kapKey=(k,wo=kapWo())=>'pi-kap-'+k+(wo?'@'+wo:'');
 const kapSid=(k,wo)=>fleetSid(wo,'KAP-'+k.toUpperCase());
 const kapRaw=(k,wo)=>{try{const d=JSON.parse(localStorage.getItem(kapKey(k,wo))||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch{return {}}};
+/* OCR bank memakai definite time sesuai setting; bay contoh tetap SI. */
+const kapChar=c=>KAP.bank?'DT':c;
+const KAP_RLY=[['ocr','OCR','I>','I>>','A'],['ub','Unbalance','I> alarm','I>> trip','A'],['uov','UVR-OVR','V< alarm','V> trip','V']];
+const kapProt=b=>`<table class="sdTable kapTable" data-kap-prot aria-label="Relai proteksi bay"><thead><tr><th>Relai</th><th>Merk dan tipe</th><th>Rasio CT/PT</th><th>Setting (sekunder)</th><th>Terakhir diuji</th></tr></thead><tbody>${KAP_RLY.map(([k,l,p,q,u])=>{const [m,ct,a,ta,c,tc,at]=b.rel[k];return `<tr><td><b>${l}</b></td><td data-label="Merk dan tipe">${m}</td><td data-label="Rasio CT/PT">${ct||'Belum tercatat'}</td><td data-label="Setting (sekunder)">${safe(p)} ${a} ${u}, ${ta} s<br>${safe(q)} ${c} ${u}, ${tc} s</td><td data-label="Terakhir diuji">${fmtD(at)}</td></tr>`}).join('')}</tbody></table><p class="tplHint">Sumber: ${b.src}.</p>`;
 const kapNum=v=>batNum(v,0,1e7),kapVal=(d,k)=>batClean(kapNum(d[k])),kapHas=v=>!!String(v??'').trim();
 const kapDeny=(k,wo=kapWo())=>wo?(waPacks(wfFind(wo)).some(p=>p.id==='KAP-'+k.toUpperCase())?waDenied(waWork(wo))||crewReason(KAP_FORM[k].crew)||srReady(kapSid(k,wo)):'WO ini tidak memakai form kapasitor.'):fieldRoleReason()||crewReason(KAP_FORM[k].crew);
 const kapDev=v=>v==null?null:(v-KAP.cn)/KAP.cn*100,kapOut=v=>{const x=kapDev(v);return x!=null&&(x<KAP.tol[0]||x>KAP.tol[1])};
@@ -3763,7 +3768,7 @@ function kapCalc(key,d){
  if(t==='gnd'){const x=kapVal(d,'gnd');return x==null?'—':kapB(x<1,x<1?'Memenuhi':'Melebihi batas')}
  if(t==='rat'){const p=v('pu'),o=v('do');return p&&o!=null?fx(o/p*100,1)+'%':'—'}
  if(t==='pud'){const p=v('pu'),s=v('set');return s&&p!=null?kapSign((p-s)/s*100):'—'}
- const ref=rel&&(rel[3]==='SI'?(v('ts')?tSI(2,v('ts')):null):v('ts'));
+ const ref=rel&&(kapChar(rel[3])==='SI'?(v('ts')?tSI(2,v('ts')):null):v('ts'));
  if(t==='ref')return ref?fx(ref,3):'—';
  if(t==='td'){const x=v('tu');return ref&&x!=null?kapSign((x-ref)/ref*100):'—'}
  if(t==='fun'){const f=KAP_FUN.find(x=>x[0]===a),p=d['pmt|'+a],n=d['nt|'+a],al=d['al|'+a];if(!p&&!n&&!al)return '—';const bad=[p&&p!==f[3]&&'PMT',n&&n!=='Tidak trip'&&'di bawah setting waktu',al==='Tidak muncul'&&'alarm'].filter(Boolean);return bad.length?kapB(false,'Tidak sesuai: '+bad.join(', ')):p&&al&&(n||!f[4])?kapB(true,'Sesuai'):'Belum lengkap'}
@@ -3782,7 +3787,7 @@ const kapUnitTable=(d,f,form)=>kapT(['No',...KAP_G.flatMap(([,l])=>[l+' (µF)','
 const kapPhase=(d,form)=>kapT(['Fasa','Tahanan isolasi (MΩ)','Minimum '+kapIr[2]+' MΩ','Total seri ukur (µF)','Total seri hitung','Total paralel ukur (µF)','Total paralel hitung','Resistansi AC (Ω)'],KAP_F.map(p=>[p,kapIn('ir|'+p,'Tahanan isolasi fasa '+p,d,form),kapC('irb|'+p,d),...KAP_G.flatMap(([g,l])=>[kapIn(`ct|${p}-${g}`,`Total ${l.toLowerCase()} fasa ${p}`,d,form),kapC(`tot|${p}|${g}`,d)]),kapIn('rac|'+p,'Resistansi AC fasa '+p,d,form)]),'Pengukuran per fasa');
 const kapFollow=(d,form)=>kapLow(d).map(p=>`<h4>Tahanan isolasi per unit · fasa ${p}</h4>`+kapT(['No',...KAP_G.flatMap(([,l])=>[l+' (MΩ)','Hasil '+l.toLowerCase()])],Array.from({length:KAP.n},(_,i)=>[i+1,...KAP_G.flatMap(([g])=>{const u=`${p}-${g}${i+1}`;return [kapIn('iu|'+u,`Tahanan isolasi ${u} (MΩ)`,d,form),kapC('iub|'+u,d)]})]),'Tahanan isolasi unit fasa '+p,'kapUnit')).join('');
 const kapGnd=(d,form)=>`<h4>Pentanahan bank</h4>`+kapT(['Titik','Tahanan (Ω)','Batas < 1 Ω'],[['Pentanahan',kapIn('gnd','Tahanan pentanahan (Ω)',d,form),kapC('gnd',d)]],'Tahanan pentanahan');
-const kapRelay=(d,form)=>kapT(['Fungsi',...KAP_RCOL.slice(0,3).map(x=>x[1]),'Pick-up vs setting','Drop-off / pick-up',...KAP_RCOL.slice(3).map(x=>x[1]),'Waktu acuan (s)','Deviasi waktu'],KAP_REL.map(([id,l,u,c])=>[`${l}<small>${u} sekunder · ${c==='SI'?'SI, waktu pada 2× setting':'definite time'}</small>`,...KAP_RCOL.slice(0,3).map(([k,t])=>kapIn(`${k}|${id}`,`${l}: ${t}`,d,form)),kapC('pud|'+id,d),kapC('rat|'+id,d),...KAP_RCOL.slice(3).map(([k,t])=>kapIn(`${k}|${id}`,`${l}: ${t}`,d,form)),kapC('ref|'+id,d),kapC('td|'+id,d)]),'Uji individu relai','kapWide');
+const kapRelay=(d,form)=>kapT(['Fungsi',...KAP_RCOL.slice(0,3).map(x=>x[1]),'Pick-up vs setting','Drop-off / pick-up',...KAP_RCOL.slice(3).map(x=>x[1]),'Waktu acuan (s)','Deviasi waktu'],KAP_REL.map(([id,l,u,c])=>[`${l}<small>${u} sekunder · ${kapChar(c)==='SI'?'SI, waktu pada 2× setting':'definite time'}</small>`,...KAP_RCOL.slice(0,3).map(([k,t])=>kapIn(`${k}|${id}`,`${l}: ${t}`,d,form)),kapC('pud|'+id,d),kapC('rat|'+id,d),...KAP_RCOL.slice(3).map(([k,t])=>kapIn(`${k}|${id}`,`${l}: ${t}`,d,form)),kapC('ref|'+id,d),kapC('td|'+id,d)]),'Uji individu relai','kapWide');
 const kapFunc=(d,form)=>kapT(['Fungsi','PMT diharapkan','PMT','Di bawah setting waktu','Alarm','Hasil'],KAP_FUN.map(([id,l,sim,exp,nt])=>[`${l}<small>${sim}</small>`,exp,kapIn('pmt|'+id,l+': PMT',d,form,'trip'),nt?kapIn('nt|'+id,l+': di bawah setting waktu',d,form,'trip'):'—',kapIn('al|'+id,l+': alarm',d,form,'alarm'),kapC('fun|'+id,d)]),'Uji fungsi');
 const kapCirc=(d,form)=>KAP_CIR.map(([id,l,loops])=>`<h4>${l}</h4>`+kapT(['Loop',(id==='uov'?'Arah PT':'Arah CT')+' (Ω)','Arah relai (Ω)'],loops.map(x=>[x,kapIn(`ka|${id}|${x}`,`${l} ${x} arah CT/PT`,d,form),kapIn(`kr|${id}|${x}`,`${l} ${x} arah relai`,d,form)]),'Tahanan rangkaian '+l)).join('')+`<h4>One point grounding</h4>`+kapT(['Kondisi','Tahanan (Ω)'],[['Rangkaian ke ground',kapIn('og1','Rangkaian ke ground',d,form)],['Shortlink dibuka',kapIn('og2','Rangkaian ke ground, shortlink dibuka',d,form)]],'One point grounding');
 function kapPlot(d){
@@ -3835,7 +3840,8 @@ function kapExample(k){
  }
  Object.assign(d,{inst:'SIM-REL-01',ct:'400/1',ctu:'200/5',pt:'150.000/100',og1:'0.4',og2:'9500000'});
  const set={ocr:[.5,.1],mom:[4,.1],ubA:[.5,5],ubT:[2.5,.1],ovr:[110,3],uvr:[80,10]};
- KAP_REL.forEach(([id,,,c],i)=>{const [s,t]=set[id.replace(/[RST]$/,x=>id.startsWith('ub')?x:'')],q=1+((i%3)-1)*.006,ref=c==='SI'?tSI(2,t):t;d['set|'+id]=String(s);put('pu|'+id,s*q,s<10?3:1);put('do|'+id,s*q*(id==='uvr'?1.021:.965),s<10?3:1);d['ts|'+id]=String(t);put('tu|'+id,ref*(1+[.012,.02,.008][i%3]),3)});
+ if(KAP.bank){const {ocr:o,ub:u,uov:v}=KAP.bank.rel;Object.assign(set,{ocr:[o[2],o[3]],mom:[o[4],o[5]],ubA:[u[2],u[3]],ubT:[u[4],u[5]],uvr:[v[2],v[3]],ovr:[v[4],v[5]]});Object.assign(d,{ct:o[1],ctu:u[1],pt:v[1]||'150 kV/100 V'})}
+ KAP_REL.forEach(([id,,,c],i)=>{const [s,t]=set[id.replace(/[RST]$/,x=>id.startsWith('ub')?x:'')],q=1+((i%3)-1)*.006,ref=kapChar(c)==='SI'?tSI(2,t):t;d['set|'+id]=String(s);put('pu|'+id,s*q,s<10?3:1);put('do|'+id,s*q*(id==='uvr'?1.021:.965),s<10?3:1);d['ts|'+id]=String(t);put('tu|'+id,ref*(1+[.012,.02,.008][i%3]),3)});
  KAP_FUN.forEach(([id,,,exp,nt])=>{d['pmt|'+id]=exp;if(nt)d['nt|'+id]='Tidak trip';d['al|'+id]='Muncul'});
  KAP_CIR.forEach(([id,,loops],j)=>loops.forEach((x,i)=>{const pp=/N$/.test(x)?1:1.9;put(`ka|${id}|${x}`,[4.6,1.6,.9][j]*pp+(i%3)*.1,1);put(`kr|${id}|${x}`,[.5,.2,14.2][j]*pp+(i%2)*.1,1)}));
  return d;
@@ -3848,7 +3854,7 @@ function kapBody(k,step,d,deny){
  if(step==='kondisi')return P('Kondisi uji',`<fieldset class="ffSet"${deny?' disabled':''}>${KAP_FORM[k].meta.map(([key,l,t])=>t==='check'?`<label class="wide kapCheck"><input type="checkbox" data-kap-in="${key}"${d[key]?' checked':''}> ${l}</label>`:`<label>${l}<input data-kap-in="${key}" ${t==='num'?'inputmode="decimal"':`type="${t}"`} value="${safe(d[key])}"${t==='num'&&Number.isNaN(kapNum(d[key]))?' aria-invalid="true"':''}></label>`).join('')}<label class="wide">Catatan dan bagian yang tidak diuji<textarea data-kap-in="note" rows="2" maxlength="400">${safe(d.note)}</textarea></label></fieldset>`);
  if(step==='unit')return P('Kapasitansi per unit',kapPicks(d,kapPh)+fs(kapUnitTable(d,kapPh,true))+`<p class="tplHint">Nameplate ${KAP.cn} µF${KAP.bank?.ask?' (belum pasti untuk bank ini)':''}, batas −5% sampai +15%. Kolom seri dan paralel dapat ditempel langsung dari Excel.</p>`);
  if(step==='fasa')return P('Pengukuran per fasa',fs(kapPhase(d,true)+`<div data-kap-follow>${kapFollow(d,true)}</div>`+kapGnd(d,true)));
- if(step==='relai')return P('Uji individu relai',fs(kapRelay(d,true)));
+ if(step==='relai')return (KAP.bank?P('Setting menurut dokumen',kapProt(KAP.bank)):'')+P('Uji individu relai',fs(kapRelay(d,true)));
  if(step==='fungsi')return P('Uji fungsi',fs(kapFunc(d,true)));
  if(step==='rangkaian')return P('Rangkaian dan grounding',fs(kapCirc(d,true)));
  const bad=kapBad(k,d),gaps=kapGaps(k,d),list=(t,x,c)=>x.length?`<details class="fold"${x.length<8?' open':''}><summary><span class="b ${c}">${x.length}</span> ${t}</summary><p>${x.map(safe).join(' · ')}</p></details>`:'';
@@ -6463,7 +6469,7 @@ const FF_CASES=[
  {id:'GGN-DEMO-0019',at:'2026-11-18',jam:'23:04',gi:ORG.gi,bay:GG.bay,nia:['NIA-DEMO-CAP-01'],gej:'Unbalance kapasitor',info:'Unbalance (F37) trip',h:'#/gangguan'},
  {id:'GGN-DEMO-0015',at:'2026-09-17',jam:'11:33',gi:'GI DEMO 2',bay:'Bay Penghantar · GI DEMO 2',nia:['NIA-DEMO-F016'],gej:'Distance trip di luar zona',info:'Trip zona 1, titik gangguan di penghantar sebelah',sebab:'Jangkauan zona 1 terlalu jauh',tindak:'Setting zona 1 dikoreksi',pelajaran:'Uji ulang jangkauan zona 1 setelah setting diubah.',done:'2026-10-02'},
  {id:'GGN-DEMO-0014',at:'2026-08-05',jam:'08:16',gi:'GI DEMO 1',bay:'Bay Trafo · GI DEMO 1',nia:['NIA-DEMO-F001'],gej:'PMT gagal tutup',info:'PMT tidak merespons perintah tutup',sebab:'Tahanan coil closing naik',tindak:'Coil closing diganti, uji fungsi ulang',pelajaran:'Ukur tahanan coil closing saat IL3, bukan hanya uji fungsi.',done:'2026-08-21'},
- {id:'GGN-DEMO-0011',at:'2026-06-10',jam:'19:42',gi:ORG.gi,bay:'BAY KAPASITOR #2 150kV',nia:['NIA-DEMO-CAP-02'],gej:'Unbalance kapasitor',info:'Alarm unbalance',sebab:'Fuse internal putus pada dua elemen',tindak:'Unit kapasitor diganti; jadwal IL2 dipercepat',pelajaran:'Alarm unbalance ditindaklanjuti dengan ukur kapasitansi per unit.',done:'2026-06-26'},
+ {id:'GGN-DEMO-0011',at:'2026-06-10',jam:'19:42',gi:ORG.gi,bay:'BAY KAPASITOR #2 25 MVAR 150kV',nia:['NIA-DEMO-CAP-02'],gej:'Unbalance kapasitor',info:'Alarm unbalance',sebab:'Fuse internal putus pada dua elemen',tindak:'Unit kapasitor diganti; jadwal IL2 dipercepat',pelajaran:'Alarm unbalance ditindaklanjuti dengan ukur kapasitansi per unit.',done:'2026-06-26'},
  {id:'GGN-DEMO-0009',at:'2026-05-21',jam:'06:58',gi:'GI DEMO 5',bay:'Bay Trafo · GI DEMO 5',nia:['NIA-DEMO-F033'],gej:'PMT gagal tutup',info:'Pegas tidak terisi penuh',sebab:'Limit switch motor pegas aus',tindak:'Limit switch diganti',pelajaran:'Periksa waktu pengisian pegas pada uji fungsi.',done:'2026-06-04'},
  {id:'GGN-DEMO-0007',at:'2026-03-12',jam:'13:20',gi:ORG.gi,bay:ORG.bay,nia:['NIA-DEMO-OCR-LV'],gej:'Trip tidak selektif',info:'OCR sisi 20 kV trip lebih dulu dari penyulang',sebab:'TMS terpasang berbeda dari setting yang disetujui',tindak:'Setting dikoreksi dan diuji ulang',pelajaran:'Bandingkan setting terpasang dengan setting disetujui sebelum uji individu.',done:'2026-03-30'}
 ];
