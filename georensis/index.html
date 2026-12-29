@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <script>window.GEORENSIS_STATIC=true;</script>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <meta name="description" content="Konsep alur perencanaan PLTS: dari komitmen kapasitas, lahan, dan koridor ke GI 70/150 kV. Data simulasi dan data publik.">
 <link rel="author" href="https://github.com/hafizna">
 <!-- GIS site/asset datasets are simulation. Base tiles require internet; offline outline is schematic. -->
-<!-- System-font typography: no remote font service required. -->
+<script src="./assets/typography.js"></script>
 <link rel="stylesheet" href="./leaflet/leaflet.css">
 <link rel="stylesheet" href="./assets/styles.css">
 </head>
@@ -41,17 +41,9 @@
         <div class="crumbs" id="topCrumbs"></div>
       </div>
       <div class="sp"></div>
+      <label class="sim-toggle"><input id="simulation" type="checkbox"> Mode simulasi</label>
       <div class="contact">Referensi data: <b>RUPTL 2025–2034</b> <span style="opacity:.4">|</span> Jaringan/lahan: <b>DATA SIMULASI</b></div>
       <div class="clock"><span id="clock">–</span><small>● SIMULASI — GI 70/150 kV SAJA</small></div>
-      <div class="ui-pref" aria-label="Preferensi tampilan">
-        <label for="fontSelect" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Tipografi</label>
-        <select id="fontSelect" aria-label="Jenis font">
-          <option value="system">Segoe UI</option>
-          <option value="arial">Arial</option>
-          <option value="tahoma">Tahoma</option>
-        </select>
-        <button type="button" id="themeToggle" class="pref-btn" aria-label="Ubah tema terang atau gelap" aria-pressed="false">◐ <span id="themeLabel">Tema</span></button>
-      </div>
       <button class="slbtn" id="slOpen"><svg class="i" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Shortlist Lahan <span class="n" id="slCount">0</span></button>
     </header>
 
@@ -67,7 +59,7 @@
     <div class="tabbar" id="tabbar" hidden>
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="tabFilters"></div>
-      <div class="meta" id="tabMeta"></div>
+      <button class="btn" data-page="compare">Bandingkan area pilot</button><div class="meta" id="tabMeta"></div>
     </div>
 
     <div id="pageView"></div>
@@ -139,8 +131,9 @@
 <script>window.L||document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
 <script src="./assets/kredit.js"></script>
 <script src="./assets/bootstrap-status.js"></script>
-<script src="./assets/ui-preferences.js"></script>
 <script src="./assets/demo-data.js"></script>
+<script src="./assets/coast.js"></script>
+<script src="./assets/land-check.js"></script>
 <script src="./assets/map-model.js"></script>
 <script src="./assets/pages.js"></script>
 <script src="./assets/vendor/turf.min.js"></script>
@@ -159,6 +152,8 @@
 <script src="./assets/dpt-model.js"></script>
 <script src="./assets/dpt-ui.js"></script>
 <script src="./assets/portable-ui.js"></script>
+<script src="./assets/comparison.js"></script>
+<script src="./assets/priority.js"></script>
 <script src="./assets/onboarding.js"></script>
 </body>
 </html>

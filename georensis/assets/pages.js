@@ -105,6 +105,8 @@ function chrome(id){
 const pageFromHash=()=>{const id=location.hash.replace(/^#\/?/,'');return Object.hasOwn(PAGES,id)||id==='peta'?id:null};
 window.addEventListener('hashchange',()=>{const id=pageFromHash();if(id&&id!==S.page&&!document.body.classList.contains('demo-locked'))goPage(id)});
 function goPage(id){
+  if(window.priorityNavigate)id=window.priorityNavigate(id)
+
   closeDrawers();closeModal();
   if(id==='master'&&F.master.tab==='param')PD=null;
   chrome(id);
@@ -208,9 +210,9 @@ function ruptlFiltered(){
   return rowsAll().filter(r=>(!f.wil||(PROV[r.prov]&&PROV[r.prov].wil===f.wil))&&(!f.prov||r.prov===f.prov)&&(!f.status||r.status===f.status)&&(!f.dev||r.dev===f.dev)&&(!f.kat||r.kat===f.kat)&&(!q||(r.nama+' '+r.sis+' '+r.prov).toLowerCase().includes(q)));
 }
 function pgBeranda(){
- return `<section class="home-intro"><div class="home-overline">GEORENSIS SOLAR</div><h1>Dari bidang lahan ke alternatif koneksi.</h1><p>Pilih lokasi, lengkapi data sekitar, lalu bandingkan koridor SUTT dan SKTT menuju GI kandidat. Satu proyek, satu alur kerja.</p><button class="btn pri home-start" data-page="screening">Mulai screening →</button></section>
- <div class="home-journey"><div><b>01</b><h3>Pilih lahan</h3><p>Gambar bidang atau unggah GeoJSON.</p></div><div><b>02</b><h3>Bandingkan alternatif</h3><p>Lengkapi sumber data dan tinjau GI serta koridor.</p></div><div><b>03</b><h3>Bagikan hasil</h3><p>Unduh laporan HTML mandiri atau paket data kajian.</p></div></div>
- <section class="sec"><h3>Referensi pendukung</h3><p class="sd">Buka bila diperlukan untuk melengkapi proyek.</p><div class="screen-actions"><button class="btn" data-page="gi">Daftar GI</button><button class="btn" data-page="ruptl">Rencana RUPTL</button><button class="btn" data-page="peta">Jelajahi peta demo</button></div></section>
+ return `<section class="dpt-entry"><div class="dpt-kicker">PERENCANAAN PLTS · DEMO</div><h2>Bandingkan lokasi dan jalur ke gardu induk</h2><p>Mulai dengan target DPT atau langsung uji 11 area pilot. Tiga GI memiliki data parsial. Kapasitas jaringan perlu dikonfirmasi atau diuji dalam mode simulasi.</p><button class="btn pri" data-page="compare">Bandingkan lahan &amp; GI</button> <button class="btn ${window.GEORENSIS_PORTABLE?"home-start":""}" data-page="dpt">Tentukan target DPT</button> <button class="btn" data-page="peta">Peta GI prioritas</button></section>
+ <div class="home-journey"><div><b>01</b><h3>Tentukan target DPT</h3><p>Pilih wilayah pilot dan kapasitas. Bawa target MWac ke perbandingan.</p></div><div><b>02</b><h3>Bandingkan lahan dan GI</h3><p>Uji kapasitas jaringan, biaya koneksi dan bobot penilaian.</p></div><div><b>03</b><h3>Tinjau alokasi</h3><p>Buka wilayah terpilih, isi asumsi kuota dan unduh laporan.</p></div></div>
+ <section class="sec"><h3>Referensi pendukung</h3><p class="sd">Buka bila diperlukan untuk melengkapi proyek.</p><div class="screen-actions"><button class="btn" data-page="ruptl">Rencana RUPTL</button><button class="btn" data-page="alokasi">Penjajakan dan alokasi</button>${window.GEORENSIS_PORTABLE?'':'<button class="btn home-start" data-page="screening">Analisis bidang GeoJSON</button>'}</div></section>
  <section class="sec home-disclaimer"><h3>Aplikasi portabel</h3><p>Versi satu file HTML dapat dibuka langsung di browser dan dikirim tanpa hosting. Data proyek hanya ada di browser penerima. Data online dan peta dasar memerlukan internet; data demo dan unggahan tetap dapat dipakai tanpa koneksi.</p><p class="sd">Screening geografis bersifat indikatif. Data demo bukan aset terverifikasi; kajian interkoneksi dilakukan di luar aplikasi.</p></section>`;
 }
 function giFiltered(){
@@ -543,8 +545,10 @@ function mapLahan(objs,fname){
     const fix=(v,ref,def,lbl)=>{if(v==null||v==='')return def;const k=Object.keys(ref).find(x=>x.toLowerCase()===String(v).trim().toLowerCase());if(!k){iss.push(`${ln}: ${lbl} "${v}" tidak dikenal, dipakai "${def}"`);return def}return k};
     let id=String(pick(o,['kode','id'],'')).replace(/[<>"'&]/g,'').trim().slice(0,40);if(!id||used.has(id)){if(id)iss.push(`${ln}: kode ${id} sudah dipakai, diberi kode baru`);c++;id=nid(c);while(used.has(id)){c++;id=nid(c)}}used.add(id);
     const sl=num(pick(o,['kemiringan_persen','kemiringan','slope'])),gh=num(pick(o,['ghi','radiasi'])),ak=num(pick(o,['jarak_jalan_km','akses','jarak_jalan']));
-    out.push(buildLand({id,gi:g.id,lat,lng,luas,dist,status:fix(pick(o,['status_lahan','status']),REF.status,'Tanah Perorangan','status lahan'),rtrw:fix(pick(o,['rtrw','tata_ruang']),REF.rtrw,'Perlu kajian','tata ruang'),banjir:fix(pick(o,['risiko_banjir','banjir']),REF.banjir,'Sedang','risiko banjir'),
-      slope:isFinite(sl)?sl:5,ghi:isFinite(gh)?gh:4.8,akses:isFinite(ak)?ak:1,cover:String(pick(o,['tutupan_lahan','tutupan'],'Belum diisi')),note:`Diunggah dari ${fname}`}));
+    const candidate=buildLand({id,gi:g.id,lat,lng,luas,dist,status:fix(pick(o,['status_lahan','status']),REF.status,'Tanah Perorangan','status lahan'),rtrw:fix(pick(o,['rtrw','tata_ruang']),REF.rtrw,'Perlu kajian','tata ruang'),banjir:fix(pick(o,['risiko_banjir','banjir']),REF.banjir,'Sedang','risiko banjir'),
+      slope:isFinite(sl)?sl:5,ghi:isFinite(gh)?gh:4.8,akses:isFinite(ak)?ak:1,cover:String(pick(o,['tutupan_lahan','tutupan'],'Belum diisi')),note:`Diunggah dari ${fname}`});
+    if(!landCheck.site(candidate)){iss.push(`${ln}: bidang indikatif di perairan atau dekat garis pantai, dilewati`);return}
+    out.push(candidate);
   });
   return{out,iss};
 }

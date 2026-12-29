@@ -11,7 +11,7 @@
     document.body.classList.toggle('demo-locked',!valid);
     if(valid){
       if(avatar){avatar.textContent=session.name.trim().slice(0,2).toUpperCase();avatar.title=session.name+' — '+session.role+' (demo)'}
-      const start=pageFromHash()||'beranda';ROUTED=true;
+      const start=pageFromHash()||(window.startComparison?'peta':'beranda');ROUTED=true;
       goPage(start);
     }else{
       ROUTED=false;history.replaceState(null,'',location.pathname+location.search);
@@ -32,5 +32,5 @@
     try{sessionStorage.setItem(KEY,JSON.stringify(session))}catch(e){}
     applySession(session);
   });
-  applySession(read());
+  applySession(read()||(window.startComparison?{name:'Demo',role:'Peninjau'}:null));
 })();

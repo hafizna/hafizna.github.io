@@ -8,6 +8,9 @@ const GI_BEFORE_FILTER=D.gis.length,LAND_BEFORE_FILTER=D.lands.length;
 D.gis=D.gis.filter(g=>ELIGIBLE_GI_KV.has(Number(g.kv)));
 const ELIGIBLE_IDS=new Set(D.gis.map(g=>g.id));
 D.lands=D.lands.filter(l=>ELIGIBLE_IDS.has(l.gi));
+const beforeCoast=D.lands.length;
+D.lands=D.lands.filter(landCheck.site);
+const coastExcluded=beforeCoast-D.lands.length;
 for(const g of D.gis)g.lands=D.lands.filter(l=>l.gi===g.id).map(l=>l.id);
 for(const p of D.provinces)p.gis=p.gis.filter(id=>ELIGIBLE_IDS.has(id));
 const REMOVED_INVALID_GI=GI_BEFORE_FILTER-D.gis.length;
@@ -363,31 +366,13 @@ function activateBase(mode,auto=false){
   if(!auto)resetFallback();
 }
 $('baseMapSelect').addEventListener('change',e=>activateBase(e.target.value));
-const ISL=[
- [[95.3,5.6],[97.5,5.2],[98.7,3.8],[100.3,2.2],[101.4,1.7],[103,.5],[103.8,-.8],[104.6,-1.8],[106,-3.2],[105.9,-4.3],[105.8,-5.8],[104.6,-5.9],[103.4,-4.9],[102.3,-4],[101,-2.6],[100.3,-1],[99.2,.2],[98.6,1.7],[97.6,2.9],[96.3,3.8],[95.2,5]],
- [[105.2,-6.8],[106,-5.9],[106.9,-6],[108.3,-6.2],[109,-6.8],[110.4,-6.9],[111,-6.4],[112.6,-6.9],[114.4,-7.7],[114.4,-8.6],[113,-8.3],[111,-8.2],[109,-7.7],[107.5,-7.6],[106.4,-7.4],[105.5,-6.9]],
- [[112.7,-7],[114,-6.9],[114,-7.2],[112.8,-7.2]],
- [[114.4,-8.1],[115.2,-8.05],[115.7,-8.4],[115.2,-8.8],[114.6,-8.4]],
- [[116,-8.3],[116.7,-8.3],[116.6,-8.9],[116,-8.9]],
- [[116.8,-8.4],[117.9,-8.1],[119.2,-8.4],[119,-8.8],[117.2,-9],[116.8,-8.8]],
- [[119.8,-8.4],[121,-8.3],[122.9,-8.2],[122.9,-8.6],[121,-8.9],[119.8,-8.8]],
- [[118.9,-9.4],[120,-9.3],[120.8,-10.1],[119.6,-9.9]],
- [[123.5,-10.3],[124.5,-9.3],[125.4,-8.8],[127.3,-8.4],[126,-9.2],[124.4,-10.2],[123.6,-10.5]],
- [[109,1.8],[109.6,2.1],[111,1.6],[111.6,2.5],[113,3.2],[114.2,4.6],[115.4,5],[116.1,6.1],[117.5,6.8],[118.3,5.8],[119.2,5.2],[117.8,4.2],[117.8,2],[118.9,1],[117.5,0],[117,-1],[116.5,-1.7],[116.2,-3],[116,-4],[114.6,-4.1],[113,-3.3],[111.7,-3],[110.2,-2.9],[110,-1.7],[109,-.4],[108.9,.4]],
- [[119.5,-5.6],[119.4,-4],[118.8,-2.9],[119.2,-1.5],[119.8,-.1],[120.1,.7],[120.9,1.3],[122.4,1],[124,.9],[125,1.6],[125.2,1.4],[124.3,.4],[123,.5],[121.2,.5],[120.2,.3],[120.6,-1],[121.6,-.8],[123.4,-.9],[122.9,-1.5],[121.4,-1.9],[122.2,-3],[123.2,-4.4],[122.6,-4.9],[121.6,-4.4],[121,-2.7],[120.4,-2.9],[120.5,-5.6]],
- [[131,-1.2],[132,-.4],[134,-.9],[134.2,-2.5],[135.3,-3.3],[137,-1.6],[138,-1.6],[140.8,-2.5],[143.5,-3.4],[145.7,-4.8],[147.5,-6.1],[148.2,-8.6],[146,-8.1],[143.5,-9],[141,-9.1],[140,-8.1],[138.8,-8.4],[137.6,-7.5],[138.4,-6.6],[136,-4.7],[134.6,-4.1],[133.7,-3.6],[132.8,-4],[132,-2.8],[133.3,-2.3],[131.9,-2]],
- [[127.7,1.9],[128.1,2.1],[127.9,1],[128.7,1.5],[128.2,.6],[128.9,.3],[128,0],[127.9,-.9],[127.4,0],[127.5,1]],
- [[127.9,-3],[129.4,-2.8],[130.9,-3.4],[129.5,-3.5],[128.3,-3.5]],
- [[125.9,-3.2],[127.2,-3.1],[127.1,-3.8],[126.1,-3.8]],
- [[105.1,-1.6],[106,-1.6],[106.8,-2.9],[106,-3.1],[105.5,-2.2]],
- [[107.6,-2.6],[108.3,-2.7],[108.2,-3.2],[107.6,-3.1]],
- [[100.3,6.4],[101.2,6.8],[102.4,6],[103.4,4.5],[103.5,2.6],[104.3,1.4],[103.5,1.3],[101.3,2.8],[100.6,4.2]]
-];
 function fallback(message){
   if(!fb){
     const cs=getComputedStyle(document.documentElement);
-    fb=L.layerGroup(ISL.map(poly=>L.polygon(poly.map(([x,y])=>[y,x]),{color:cs.getPropertyValue('--landLine').trim(),weight:1,fillColor:cs.getPropertyValue('--land').trim(),fillOpacity:1,interactive:false}))).addTo(map);
-    fb.eachLayer(l=>l.bringToBack());
+    fb=L.polygon(landCheck.rings.map(r=>r.map(([x,y])=>[y,x])),{
+      color:cs.getPropertyValue('--landLine').trim(),weight:1,fillColor:cs.getPropertyValue('--land').trim(),
+      fillRule:'evenodd',fillOpacity:1,interactive:false
+    }).addTo(map).bringToBack();
   }
   setMapStatus(message||'Peta dasar tidak termuat. Garis pulau hanya ilustrasi, bukan batas administrasi resmi.');
 }
@@ -443,8 +428,8 @@ function filtersHTML(){
   <div class="r"><label>Jenis</label><div class="seg" data-f="jenis">${[['all','Semua'],['PLTS','PLTS'],['PLTS + BESS','PLTS + BESS']].map(([k,v])=>`<button data-v="${k}" class="${S.jenis===k?'on':''}">${v}</button>`).join('')}</div></div></div>`;
 }
 function legendHTML(){
-  return `<div class="legend"><h4>LEGENDA KATEGORI LAHAN</h4>${KO.map(k=>`<div class="li"><span class="kd" style="background:${kc(k)}"></span>${KAT[k]} <small>— ${kdesc(k)}</small></div>`).join('')}
-  <div class="li" style="margin-top:4px"><span class="kd" style="background:transparent;border:2px solid var(--blue2)"></span>Lingkaran <small>— besar = target MW RUPTL</small></div></div>`;
+  return `<details class="legend" ${matchMedia('(min-width: 900px) and (min-height: 640px)').matches?'open':''}><summary>Legenda kategori lahan</summary>${KO.map(k=>`<div class="li"><span class="kd" style="background:${kc(k)}"></span>${KAT[k]} <small>— ${kdesc(k)}</small></div>`).join('')}
+  <div class="li" style="margin-top:4px"><span class="kd" style="background:transparent;border:2px solid var(--blue2)"></span>Lingkaran <small>— besar = target MW RUPTL</small></div></details>`;
 }
 function header(){
   crumbs();
@@ -452,7 +437,7 @@ function header(){
   if(S.level===1){
     $('h1').textContent='Peta nasional sebaran potensi lahan PLTS';
     $('h1sub').textContent=`Target PLTS dan PLTS + BESS dari RUPTL 2025–2034 (skenario ${SCEN[S.scen]}) per provinsi, beserta kandidat lahan di sekitar gardu induk.`;
-    $('rhs').innerHTML=filtersHTML()+legendHTML();
+    $('rhs').innerHTML='<button class="btn" data-page="peta" onclick="document.querySelector(\'#rail [data-page=peta]\').click()">Kembali ke GI prioritas</button>';
   }else if(S.level===2){
     const p=PROV[S.prov];
     $('h1').textContent='Provinsi '+p.short;
@@ -481,6 +466,8 @@ function tabs(){
 
 /* ---------- render utama ---------- */
 function render(fit=true){
+  if(window.renderPriority && window.showPriority())return window.renderPriority()
+
   document.body.classList.toggle('lvl2',S.level===2);document.body.classList.toggle('lvl3',S.level===3);
   $('body').classList.toggle('lvl2',S.level===2);$('body').classList.toggle('lvl3',S.level===3);$('routeTools').style.display=S.level===3?'flex':'none';
   header();tabs();
@@ -488,7 +475,9 @@ function render(fit=true){
   $('map').parentElement.classList.toggle('showing-table',!showMap);
   $('tabview').style.display=showMap?'none':'block';
   ['stats','listBtn','hint'].forEach(id=>$(id).style.display=S.level===1?'':'none');
-  $('mlegend').hidden=S.level===1||!showMap;
+  $('mlegend').hidden=!showMap;
+  $('mlegend').classList.toggle('national',S.level===1);
+  if(S.level===1)$('mlegend').innerHTML=legendHTML();
   if(!showMap)renderTab();
   LG.clearLayers();
   if(S.level===1)lvl1(fit);else if(S.level===2)lvl2(fit);else lvl3(fit);
@@ -496,6 +485,7 @@ function render(fit=true){
   setTimeout(()=>map.invalidateSize(),30);
 }
 function go(level,opt={}){
+  if(window.renderPriority&&window.showPriority())level=1;
   if(level===1){S.level=1;S.prov=null;S.gi=null;S.land=null}
   if(level===2){S.level=2;S.prov=opt.prov||S.prov;S.gi=null;S.land=null}
   if(level===3){S.level=3;S.gi=opt.gi;S.prov=GI[opt.gi].prov;S.land=opt.land||null}
@@ -555,7 +545,7 @@ function getCss(v){return getComputedStyle(document.documentElement).getProperty
 function getK(k){return getCss('--k-'+k)}
 function legendMap(){
   $('mlegend').innerHTML=KO.map(k=>`<div class="li"><span class="kd" style="background:${kc(k)}"></span>${KAT[k]}</div>`).join('')+
-   `<div class="li"><span class="kd" style="background:var(--blue)"></span>Gardu induk</div><div class="li"><span class="kd" style="background:#b7791f"></span>Hanya GI 70/150 kV untuk koneksi PLTS</div>
+   `<div class="li"><span class="kd" style="background:var(--blue)"></span>Gardu induk</div><div class="li"><span class="kd" style="background:#b7791f"></span>Hanya GI 70/150 kV untuk koneksi PLTS</div><div class="li">GSHHS · ${coastExcluded} area disisihkan dekat atau di perairan</div>
 `+
    (S.level===3?`<div class="li"><span class="ln dash" style="color:var(--blue2)"></span>Koridor SUTT/SKTT indikatif (bukan ROW)</div><div class="li"><span class="kd" style="background:transparent;border:2px dashed var(--k-SP)"></span>Zona 1 · ${RAD.r1} km</div><div class="li"><span class="kd" style="background:transparent;border:2px dashed var(--blue2)"></span>Zona 2 · ${RAD.r2} km</div>`:'');
 }
@@ -821,4 +811,4 @@ $('provSearch').oninput=renderProvList;
 $('slOpen').onclick=()=>{const o=!$('slDrawer').classList.contains('open');closeDrawers();if(o){renderSL();$('slDrawer').classList.add('open')}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('mdlBg').classList.contains('open')){closeModal();return}if(document.querySelector('.drawer.open'))closeDrawers();else if(S.page!=='peta')return;else if(S.level===3&&S.land){S.land=null;highlight();renderPanel()}else if(S.level>1)go(S.level-1)}});
 
-render(true);renderSL();
+render(false);renderSL();
