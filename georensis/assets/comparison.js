@@ -210,9 +210,12 @@ function draw(){
  const metrics=[['Lahan dalam wilayah',sites(population)],['GI tujuan',new Set(population.map(r=>r.gi)).size],['Opsi jalur awal',population.length],['Lahan setelah filter',sites(rows)],['Opsi siap dinilai',ok.length]]
  $('population').innerHTML=metrics.map(([label,n])=>`<div><strong>${n}</strong><small>${label}</small></div>`).join('')
  $('explain').textContent=`${population.length} opsi awal − ${population.length-rows.length} tersaring = ${rows.length} tersisa. ${blocked} tidak memenuhi syarat, ${pending} menunggu data GI, ${ok.length} siap dinilai.`
+ // Largest target any option could carry, given both its land and the remaining GI capacity.
+ const largest=Math.floor(100*Math.max(0,...rows.map(r=>Math.min(r.max||0,r.margin===null?Infinity:r.margin+target)))+1e-6)/100
+ const tooBig=largest>0&&target>largest
  $('run').disabled=!sum||!ok.length
  $('run').textContent=ranked?'Kembali ke daftar awal':'Hitung peringkat ('+ok.length+')'
- $('why').textContent=!rows.length?'Tidak ada opsi yang sesuai. Longgarkan filter.':!sum?'Aktifkan minimal satu kriteria dengan bobot positif.':!ok.length?(pending?'Isi kapasitas GI atau aktifkan Mode simulasi.':'Periksa target MWac dan batas lahan atau GI.'):ranked?'Peringkat berdasarkan skor gabungan dari 100.':'Daftar masih diurutkan berdasarkan ID lahan.'
+ $('why').textContent=!rows.length?'Tidak ada opsi yang sesuai. Longgarkan filter.':!sum?'Aktifkan minimal satu kriteria dengan bobot positif.':!ok.length?(tooBig?'Target '+fmt(target)+' MWac melebihi batas lahan atau GI di semua opsi. Turunkan target ke '+fmt(largest)+' MWac atau kurang.':pending?'Isi kapasitas GI atau aktifkan Mode simulasi.':'Periksa target MWac dan batas lahan atau GI.'):ranked?'Peringkat berdasarkan skor gabungan dari 100.':'Daftar masih diurutkan berdasarkan ID lahan.'
  $('count').textContent=ranked?'Peringkat · '+ok.length+' opsi':rows.length+' opsi '+(pending===rows.length&&pending?'menunggu data kapasitas GI':'setelah filter')
  if(!rows.length){$('tableBox').hidden=true;return}
  $('tableBox').hidden=false

@@ -11,6 +11,7 @@ const showMode=()=>{
  document.body.classList.toggle('pilot-mode',!window.simulationMode)
  document.body.classList.toggle('sim-mode',window.simulationMode)
  for(const id of legacy)document.querySelectorAll('[data-page="'+id+'"]').forEach(b=>b.classList.add('legacy-only'))
+ $('modeBadge').textContent=window.simulationMode?'PoC · Simulasi':'PoC · Data pilot'
  $('topTitle').textContent=window.simulationMode?'Georensis · Simulasi':'Georensis · GI Prioritas'
 }
 showMode()

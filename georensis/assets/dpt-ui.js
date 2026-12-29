@@ -6,7 +6,10 @@ const KEY='georensis-commitment-dpt-v1';
 const init=()=>({title:'Skenario komitmen kapasitas (DEMO)',source:'Input simulasi; belum merupakan penugasan lokasi',pilotId:'kupang',target:6.25,capacityBasis:'MWp',usableFraction:.65,haPerMwp:1.5,dcAcRatio:1.25,ghiMin:4.5,maxSlope:15,maxRoadMeters:1500,years:20,discountPct:10,offers:{},hasExample:false});
 // Older saves could hold null for a cleared number; fall back to the default instead of locking the form.
 const clean=s=>{const d=init();for(const k in d)if(typeof d[k]==='number'&&!Number.isFinite(s[k]))s[k]=d[k];return s;};
-function retrieve(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&typeof s==='object'&&!Array.isArray(s)?clean(Object.assign(init(),s)):init();}catch(e){return init();}}
+// Saves from before hasExample existed carry the old 50 MWp default, larger than any pilot area.
+// Replace it only where the scenario was never renamed; a target the user chose stays.
+const oldDefault=s=>!('hasExample' in s)&&s.target===50&&(s.capacityBasis??'MWp')==='MWp'&&(s.title??init().title)===init().title;
+function retrieve(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s||typeof s!=='object'||Array.isArray(s))return init();if(oldDefault(s))delete s.target;return clean(Object.assign(init(),s));}catch(e){return init();}}
 let state=retrieve();
 window.setDptPilot=id=>{if(state.pilotId!==id){state.pilotId=id;save()}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
