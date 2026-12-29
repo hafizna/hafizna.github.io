@@ -1,0 +1,21 @@
+﻿(function(){
+  'use strict';
+  if(!window.GEORENSIS_PORTABLE)return;
+  document.title='Georensis Solar | Peta Potensi PLTS';
+  document.getElementById('demoTitle').textContent='Masuk ke Georensis';
+  const card=document.querySelector('.demo-auth-card');
+  card.querySelector('.demo-auth-mark').innerHTML=LOGO;
+  card.querySelector(':scope > p').textContent='Jelajahi peta potensi lahan dan rencana pengembangan PLTS.';
+  card.querySelector('.demo-warning').textContent='Demo lokal: tidak ada autentikasi server. Data GI nasional dan kandidat raster belum memverifikasi lahan atau kapasitas interkoneksi; jangan masukkan data PLN yang bersifat rahasia.';
+  const user=document.getElementById('demoUserName');
+  user.parentElement.firstChild.textContent='Nama pengguna';
+  user.placeholder='Masukkan nama pengguna';user.autocomplete='username';
+  document.getElementById('demoRole').parentElement.hidden=true;
+  document.querySelector('#demoLoginForm button').textContent='Masuk';
+  card.querySelector('.demo-auth-foot').textContent='Akses lokal tanpa akun server. Data bawaan merupakan simulasi.';
+  document.querySelector('#rail [data-page="screening"]')?.remove();
+  const renderHome=PAGES.beranda;
+  PAGES.beranda=()=>renderHome().replaceAll('data-page="screening"','data-page="dpt"');
+  const navigate=goPage;
+  goPage=function(id){navigate(id==='screening'?'dpt':id);};
+})();
