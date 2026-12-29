@@ -876,6 +876,20 @@ th.cbc small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}td.
 @media(min-width:1200px){.top .rl select[data-unit-sim]{max-width:180px}body:not(.railmini){grid-template-columns:224px minmax(0,1fr)}.panel table:not(.strip) :is(th,td){padding-left:7px;padding-right:7px}body:not(.railmini) .rail a::after,body:not(.railmini) .rail a:hover::after{font-size:14.5px}body:not(.railmini) .rail a{min-height:38px}body:not(.railmini) .rail .rgh{font-size:12.5px}body:not(.railmini) .rail .logo small{font-size:12.5px}}
 @media(min-width:1024px) and (max-width:1500px){.panel .pb{padding-left:16px;padding-right:16px}.panel table:not(.strip) th{white-space:normal;font-size:13px}.panel table:not(.strip) td,.panel table.sdTable:not(.strip) td{font-size:13.5px;padding-left:6px;padding-right:6px}td .btn.s{padding-left:8px;padding-right:8px}}
 @media(min-width:1200px) and (max-width:1439px){body:not(.railmini){grid-template-columns:212px minmax(0,1fr)}}
+/* Menu per tahap kerja: nomor tahap, pelaksana, fungsi menu dan jumlah yang menunggu. */
+.rail .rtx,.rail a em{display:none}
+.rtx b{display:block;font-weight:inherit;font-size:14.5px;line-height:1.25}.rtx small{display:block;font-size:12.5px;line-height:1.3;font-weight:400;color:var(--mut)}
+.rail a em,#navlist a em{font-style:normal;font-size:12.5px;font-weight:650;margin-left:auto;min-width:22px;padding:2px 6px;border-radius:11px;background:#fdeecb;color:#7a4b00;text-align:center;line-height:18px}
+.rgh.stage i,#navlist h2 i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font:650 12px/20px Inter,sans-serif;text-align:center}
+.rgh.stage small,#navlist h2 small{display:block;font-size:12px;font-weight:400;color:var(--mut);line-height:1.3}
+#navlist h2{display:flex;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}#navlist .rtx b{font-size:15px}
+body.menuopen .rail .rtx,body.menuopen .rail a em{display:block}body.menuopen .rail a::after,body.menuopen .rail a:hover::after{content:none}
+body.menuopen .rail .rgh.stage{display:flex;gap:8px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink);margin:12px 8px 4px}
+@media(min-width:1200px){body:not(.railmini) .rail .rtx,body:not(.railmini) .rail a em{display:block}body:not(.railmini) .rail a::after,body:not(.railmini) .rail a:hover::after{content:none}
+body:not(.railmini) .rail .rgh.stage{display:flex;gap:8px;font-size:13.5px;line-height:1.35;color:var(--ink);margin:12px 8px 3px}
+body:not(.railmini) .rail a{padding:3px 10px;min-height:36px}body:not(.railmini) .rail .rgh.stage small{display:inline;margin-left:0}body:not(.railmini) .rail .rgh.stage small::before{content:'';display:block}body:not(.railmini){grid-template-columns:236px minmax(0,1fr)}}
+#navlist .off h2,body .rail .rgh.stage.off{color:#5b6b83!important}#navlist .off h2 i,.rgh.stage.off i{background:#fff;color:#5b6b83;box-shadow:inset 0 0 0 1px #9aa8bb}
+@media(min-width:1200px) and (max-width:1439px){body:not(.railmini){grid-template-columns:224px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -990,8 +1004,8 @@ function sparkHist(ph=focusPh()){ // bukan tren kontinu: perbandingan sesi diskr
  return s+'</svg>';}
 
 /* ======================= SHELL & ROUTER ======================= */
-const NAV=[['#/','ri-bar-chart-box-line','Dashboard'],['#/master','ri-database-2-line','Master Data & Parameter Inspeksi'],['#/jadwal','ri-calendar-line','Perencanaan & Jadwal Inspeksi'],['#/pelaksanaan','ri-scan-2-line','Pelaksanaan Inspeksi'],['#/il12','ri-eye-line','Inspeksi IL1/IL2 GI'],['#/mobile','ri-smartphone-line','Mockup Mobile'],['#/verifikasi','ri-checkbox-circle-line','Verifikasi'],['#/eam','ri-node-tree','Populasi aset'],['#/eng','ri-flask-line','Engineering · Fungsi Setara'],['#/ahi','ri-heart-pulse-line','Monitoring AHI & Kualitas Data'],['#/peta','ri-map-2-line','Konteks bay & aset'],['#/inspeksi','ri-line-chart-line','Hasil Inspeksi per Bay'],['#/temuan','ri-flag-line','Temuan & Tindak Lanjut'],['#/gangguan','ri-flashlight-line','Event Gangguan & Pre-energize'],['#/laporan','ri-file-list-3-line','Monitoring & Laporan'],['#/ffe','ri-lightbulb-flash-line','FFE — Knowledge Gangguan & Temuan'],['#/skenario','ri-route-line','End-to-End Scenario'],['#/arsitektur','ri-share-line','Peta Halaman & Integrasi']];
-const ROLES={lap:['Petugas lapangan',['#/','#/jadwal','#/pelaksanaan','#/il12','#/mobile','#/temuan','#/gangguan','#/skenario']],eng:['Verifikator / Engineer',['#/','#/eng','#/eam','#/verifikasi','#/il12','#/ahi','#/inspeksi','#/temuan','#/gangguan','#/ffe','#/peta','#/laporan','#/skenario']],eam:['Enterprise Asset Management',['#/','#/eam','#/eng','#/ahi','#/jadwal','#/verifikasi','#/inspeksi','#/temuan','#/laporan','#/ffe','#/peta']],man:['Manajer',['#/','#/jadwal','#/ahi','#/temuan','#/laporan','#/ffe','#/skenario']],pln:['Perencana inspeksi',['#/','#/jadwal','#/temuan','#/ahi','#/gangguan','#/ffe','#/master','#/laporan','#/skenario']],all:['Semua menu',null]};
+const NAV=[['#/','ri-bar-chart-box-line','Dashboard'],['#/master','ri-database-2-line','Master Data & Parameter Inspeksi'],['#/jadwal','ri-calendar-line','Perencanaan & Jadwal Inspeksi'],['#/persetujuan','ri-shield-check-line','Persetujuan WO'],['#/pelaksanaan','ri-scan-2-line','Pelaksanaan Inspeksi'],['#/il12','ri-eye-line','Inspeksi IL1/IL2 GI'],['#/mobile','ri-smartphone-line','Mockup Mobile'],['#/verifikasi','ri-checkbox-circle-line','Verifikasi'],['#/eam','ri-node-tree','Populasi aset'],['#/eng','ri-flask-line','Engineering · Fungsi Setara'],['#/ahi','ri-heart-pulse-line','Monitoring AHI & Kualitas Data'],['#/peta','ri-map-2-line','Konteks bay & aset'],['#/inspeksi','ri-line-chart-line','Hasil Inspeksi per Bay'],['#/temuan','ri-flag-line','Temuan & Tindak Lanjut'],['#/gangguan','ri-flashlight-line','Event Gangguan & Pre-energize'],['#/laporan','ri-file-list-3-line','Monitoring & Laporan'],['#/ffe','ri-lightbulb-flash-line','FFE — Knowledge Gangguan & Temuan'],['#/skenario','ri-route-line','End-to-End Scenario'],['#/arsitektur','ri-share-line','Peta Halaman & Integrasi']];
+const ROLES={lap:['Petugas lapangan',['#/','#/jadwal','#/pelaksanaan','#/il12','#/mobile','#/temuan','#/gangguan','#/skenario']],eng:['Verifikator / Engineer',['#/','#/eng','#/eam','#/persetujuan','#/verifikasi','#/il12','#/ahi','#/inspeksi','#/temuan','#/gangguan','#/ffe','#/peta','#/laporan','#/skenario']],eam:['Enterprise Asset Management',['#/','#/eam','#/eng','#/ahi','#/jadwal','#/persetujuan','#/verifikasi','#/inspeksi','#/temuan','#/laporan','#/ffe','#/peta']],man:['Manajer',['#/','#/jadwal','#/persetujuan','#/ahi','#/temuan','#/laporan','#/ffe','#/skenario']],pln:['Perencana inspeksi',['#/','#/jadwal','#/persetujuan','#/temuan','#/ahi','#/gangguan','#/ffe','#/master','#/laporan','#/skenario']],all:['Semua menu',null]};
 /* Peran kerja di atas kemampuan dasar (ROLES): level, bidang, dan level WO yang boleh disetujui.
    src: 'BPR' dan 'BRS' punya rujukan; 'Asumsi' menunggu matriks pengguna dari BPO. */
 const JAB={
@@ -1020,13 +1034,15 @@ function setJab(k){
 if(localStorage.getItem('pi-notes')==='1')document.body.classList.add('notes');
 
 /* ===== M8.1 · grup menu, perspektif, unit simulasi, resolusi identitas dan guard lokal ===== */
-const NAV_GROUPS=[['Ringkasan',['#/']],['Perencanaan',['#/jadwal']],['Pelaksanaan',['#/pelaksanaan','#/il12','#/mobile','#/gangguan']],['Review',['#/verifikasi','#/temuan']],['Analisis',['#/eam','#/eng','#/ahi','#/peta','#/inspeksi','#/ffe']],['Master & laporan',['#/master','#/laporan']],['Demo & dokumentasi',['#/skenario','#/arsitektur']]];
+/* Menu mengikuti urutan kerja. Tahap yang bukan bagian peran tetap tampil bersama pelaksananya. */
+const NAV_GROUPS=[['Ringkasan',['#/']],['Perencanaan',['#/jadwal'],'TL ULTG dan UPT'],['Persetujuan',['#/persetujuan'],'Manager ULTG, Asman UPT'],['Pelaksanaan',['#/pelaksanaan','#/il12','#/mobile'],'Pelaksana Har ULTG'],['Verifikasi',['#/verifikasi'],'Engineer UPT'],['Tindak lanjut',['#/temuan','#/gangguan','#/ffe'],'TL, Engineer dan UIT'],['Evaluasi aset',['#/inspeksi','#/ahi','#/eam','#/eng','#/peta'],'Engineer, UIT dan Pusat'],['Pendukung',['#/laporan','#/master']],['Demo & dokumentasi',['#/skenario','#/arsitektur']]];
+const NAV_STAGE=NAV_GROUPS.filter(x=>x[2]).map(x=>x[0]);
 const NAV_GROUP=Object.fromEntries(NAV_GROUPS.flatMap(([g,l])=>l.map(h=>[h,g])));
 const NAV_ALIAS={'/dashboard':'#/','/riwayat':'#/eng','/aset':'#/ahi','/hasil':'#/inspeksi','/penghantar':'#/inspeksi','/hv':'#/inspeksi','/kapasitor':'#/inspeksi','/reaktor':'#/inspeksi','/jejak':'#/ahi','/isian':'#/pelaksanaan','/m':'#/mobile'};
 const navCur=key=>key==='/populasi'?(/^#\/populasi\/./.test(routeState().path)?'#/':'#/eam'):key==='/riwayat'&&routeState().path.startsWith('#/riwayat/wo/')?
-  '#/jadwal':NAV_GROUP['#'+key]?'#'+key:(NAV_ALIAS[key]||'');
+  '#/jadwal':key==='/jadwal'&&/^#\/jadwal\/persetujuan\//.test(routeState().path)&&navItems().some(x=>x[0]==='#/persetujuan')?'#/persetujuan':NAV_GROUP['#'+key]?'#'+key:(NAV_ALIAS[key]||'');
 const navItems=()=>NAV.filter(([h])=>!ROLES[role][1]||ROLES[role][1].includes(h));
-const navGrouped=()=>{const v=navItems();return NAV_GROUPS.map(([g,hs])=>[g,v.filter(([h])=>hs.includes(h))]).filter(([,l])=>l.length)};
+const navGrouped=()=>{const v=navItems();return NAV_GROUPS.map(([g,hs,who])=>[g,hs.map(h=>v.find(x=>x[0]===h)).filter(Boolean),who]).filter(([,l,who])=>l.length||who)};
 let persp=localStorage.getItem('pi-persp')||(role==='eam'?'eam':'eng');
 const setPersp=v=>{persp=v==='eam'?'eam':'eng';localStorage.setItem('pi-persp',persp)};
 /* Petugas mulai di unit yang WO contohnya punya aset dan formulir. Unit yang dipilih sendiri tetap dipakai. */
@@ -1103,7 +1119,7 @@ function resolveRoute(parts){
  }
  return null;
 }
-const crumbNav=crumbs=>{const k=routeState().path.split('/')[1]||'',g=k&&NAV_GROUP[navCur('/'+k)],all=[...(k?[['Beranda','#/']]:[]),...(g?[[g]]:[]),...(g&&crumbs.length>1?crumbs.slice(1):crumbs)];
+const crumbNav=crumbs=>{const k=routeState().path.split('/')[1]||'',g=k&&NAV_GROUP[navCur('/'+k)],all=[...(k?[['Beranda','#/']]:[]),...(g&&g!==crumbs.at(-1)?.[0]?[[g]]:[]),...(g&&crumbs.length>1?crumbs.slice(1):crumbs)];
  return `<nav class="crumb" aria-label="Breadcrumb">${all.map((c,i)=>i<all.length-1?(c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`)+' › ':`<span aria-current="page">${c[0]}</span>`).join('')}</nav>`};
 const page=(title,crumbs,body,right='')=>`<div class="hd"><div><h1><a class="bk" href="javascript:history.back()" aria-label="Kembali">←</a>${title}</h1>${crumbNav(crumbs)}</div><div>${right}</div></div>${body}`;
 const P=(t,b,r='')=>`<section class="panel"><h3 class="${/^\d+\./.test(t)?'sec':''}"><span>${t}</span><span>${r}</span></h3><div class="pb">${b}</div></section>`;
@@ -3522,6 +3538,12 @@ function ggChecklist(){const items=[
  ['Keputusan "layak energize" oleh pejabat berwenang dengan alasan tertulis',ggStep>=4]];
  return `<table>${items.map(([t,ok])=>`<tr><td style="width:26px">${ok?'<span class="lbl ok">✓</span>':'<span class="lbl na">○</span>'}</td><td>${t}</td></tr>`).join('')}</table>`;}
 function ggStatus(){return ggStep>=4?['ok','LAYAK ENERGIZE — diteruskan ke OPS']:['bad','TIDAK BOLEH ENERGIZE — menunggu evaluasi'];}
+/* Antrean persetujuan: satu daftar per tahap, memakai cakupan yang sama dengan jadwal. */
+R['/persetujuan']=()=>{
+ const row=x=>dashRow('',`${x.level} · ${safe(x.asset)}`,`${safe(x.wo)} · ${dashPlace(x)} · ${fmtD(x.due)}${wfRec(x).step==='wo'?' · '+safe(wfApprover(x)):''}`,wfHref(x.id),wfRec(x).step==='wo'&&!wfApproveDenied(x)?'Tinjau WO':'Buka',`data-ap-wo="${x.id}"`);
+ const part=(k,title,who)=>{const l=wfWait(k).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));return `<div data-ap-step="${k}">${P(`${title} · ${l.length}`,dashList(l.map(row),'Tidak ada WO pada tahap ini.',50),`<small class="dim">${who}</small>`)}</div>`};
+ const steps=[['susun','Belum diajukan','TL ULTG dan UPT'],['wo','Persetujuan WO','Manager ULTG untuk IL1 dan IL2, Asman UPT untuk IL3'],['jalur','Persetujuan padam','JALUR'],...(wfWait('geser').length?[['geser','JALUR minta jadwal lain','TL Perencanaan UPT']]:[]),['wp','Working permit','Inspekta']];
+ return page('Persetujuan WO',[['Persetujuan WO']],`<div class="dashScope">${dashFilter()}</div><div class="eng-sum">${steps.map(([k,t,who])=>`<div class="eng-k" data-ap-n="${k}"><span>${t}</span><b>${wfWait(k).length}</b><small>${who}</small></div>`).join('')}</div>${steps.filter(([k])=>wfWait(k).length).map(([k,t,who])=>part(k,t,who)).join('')||P('Persetujuan','<p class="empty">Tidak ada WO yang menunggu pada cakupan ini.</p>')}`,`<a class="btn" href="${safe(scheduleHref('#/jadwal'))}">Jadwal & WO</a>`)};
 R['/gangguan']=()=>{GG_STEPS=ggPath==='ganti'?GG_STEPS_G:GG_STEPS_L;const [c,t]=ggStatus();const can=ggStep<4;
  return page('Event Gangguan & Pre-energize',[['Temuan & Tindak Lanjut','#/temuan'],['Event Gangguan']],
  `<div class="banner"><span class="b">DATA SINTETIS</span><span>Skenario disusun dari pola BA gangguan lapangan, dengan identitas, nilai dan nama diganti. Batas kapasitansi mengikuti Pedoman Kapasitor 2024.</span></div>
@@ -8232,7 +8254,7 @@ function shell(){
  top.append(rail.querySelector('.rl'));
  const key='/'+(routeState().path.slice(2).split('/')[0]||''),cur=navCur(key);
  const menu=top.querySelector('#navlist');
- menu.innerHTML=`<div class="nvh"><b>Menu</b><button type="button" class="btn s" data-menu-close><i class="ri-close-line"></i> Tutup</button></div>`+navGrouped().map(([g,l])=>`<section aria-label="${g}"><h2>${g}</h2>${l.map(([h,i,t])=>`<a href="${workflowNavHref(h)}"${cur===h?` aria-current="${'#'+key===h?'page':'location'}"`:''}><i class="${i}"></i><span>${t}</span></a>`).join('')}</section>`).join('')+`<p class="nvn">${GUARD_NOTE} Escape menutup menu.</p>`;
+ menu.innerHTML=`<div class="nvh"><b>Menu</b><button type="button" class="btn s" data-menu-close><i class="ri-close-line"></i> Tutup</button></div>`+navGrouped().map(([g,l,who])=>`<section aria-label="${g}"${l.length?'':' class="off"'}><h2>${navHead(g,who)}</h2>${l.map(([h,i,t])=>`<a href="${workflowNavHref(h)}"${cur===h?` aria-current="${'#'+key===h?'page':'location'}"`:''} aria-label="${t}"><i class="${i}"></i>${navText(h,t)}</a>`).join('')}</section>`).join('')+`<p class="nvn">${GUARD_NOTE} Escape menutup menu.</p>`;
  const toggle=top.querySelector('#menuButton');
  toggle.setAttribute('aria-controls',narrowMenu.matches?'navlist':'rail');
  /* Layar lebar: sidebar selalu berlabel, tombol Menu hanya menciutkannya. */
@@ -8614,10 +8636,15 @@ document.addEventListener('change',e=>{const t=e.target;if(!location.hash.starts
 /* Label sidebar yang ringkas; nama lengkap tetap di aria-label dan judul halaman. */
 /* WO tindak lanjut dan penutupan dipulihkan dari catatan temuan dan alur WO. */
 fdSync();
-const NAV_SHORT={'#/master':'Master & formulir','#/jadwal':'Jadwal inspeksi','#/pelaksanaan':'Pelaksanaan','#/il12':'Inspeksi IL1/IL2','#/mobile':'Tampilan mobile','#/verifikasi':'Verifikasi','#/eam':'Populasi aset','#/eng':'Engineering','#/ahi':'AHI & kualitas data','#/peta':'Diagram bay','#/inspeksi':'Hasil inspeksi','#/temuan':'Temuan','#/gangguan':'Event gangguan','#/laporan':'Laporan','#/ffe':'FFE','#/skenario':'Skenario demo','#/arsitektur':'Peta halaman'};
-const workflowNavHref=h=>['#/','#/jadwal'].includes(h)?safe(scheduleHref(h)):h;
+const NAV_SHORT={'#/master':'Master & formulir','#/jadwal':'Jadwal & WO','#/persetujuan':'Persetujuan WO','#/pelaksanaan':'Hasil uji IL3','#/il12':'Inspeksi IL1/IL2','#/mobile':'Tampilan mobile','#/verifikasi':'Verifikasi hasil','#/eam':'Populasi aset','#/eng':'Engineering','#/ahi':'AHI & kualitas data','#/peta':'Diagram bay','#/inspeksi':'Hasil inspeksi','#/temuan':'Temuan','#/gangguan':'Event gangguan','#/laporan':'Laporan','#/ffe':'FFE','#/skenario':'Skenario demo','#/arsitektur':'Peta halaman'};
+const NAV_FN={'#/jadwal':'Jadwal dan penerbitan WO','#/persetujuan':'WO, JALUR dan WP','#/pelaksanaan':'Isi hasil uji pada WO','#/il12':'Isi inspeksi rutin GI','#/mobile':'Aplikasi petugas di GI','#/verifikasi':'Periksa hasil uji','#/temuan':'Dari hasil ke WO','#/gangguan':'Uji sebelum energize','#/ffe':'Rapat gangguan mingguan','#/inspeksi':'Hasil terakhir per bay','#/ahi':'Kondisi tiap aset','#/eam':'Sebaran kondisi per GI','#/eng':'Bandingkan aset sejenis','#/peta':'Kaitan alat dan relai','#/laporan':'Rekap dan dokumen','#/master':'Formulir dan parameter'};
+/* Jumlah pekerjaan yang menunggu, sama dengan isi halamannya. */
+const NAV_N={'#/persetujuan':()=>['wo','jalur','geser','wp'].reduce((n,k)=>n+wfWait(k).length,0),'#/verifikasi':()=>session.submits.filter(x=>x.status==='submitted').length+(session.status.startsWith('Menunggu')?1:0)+1/* INS-DEMO-0150, baris contoh pada antrean */,'#/temuan':()=>fdOpen().length};
+const navText=(h,t)=>{const n=NAV_N[h]?.()||0;return `<span class="rtx"><b>${NAV_SHORT[h]||t}</b>${NAV_FN[h]?`<small>${NAV_FN[h]}</small>`:''}</span>${n?`<em title="${n} menunggu">${n}</em>`:''}`};
+const navHead=(g,who)=>who?`<i>${NAV_STAGE.indexOf(g)+1}</i><span>${g}<small>${who}</small></span>`:g;
+const workflowNavHref=h=>['#/','#/jadwal','#/persetujuan'].includes(h)?safe(scheduleHref(h)):h;
 const navRailHtml=key=>{const cur=navCur(key);
- return navGrouped().map(([g,l],gi)=>(gi?'<span class="rsep" aria-hidden="true"></span>':'')+`<span class="rgh">${g}</span>`+l.map(([h,i,t])=>`<a href="${workflowNavHref(h)}" data-t="${t}" data-s="${NAV_SHORT[h]||t}" title="${t}" data-g="${g}" aria-label="${t}"${cur===h?` aria-current="${'#'+key===h?'page':'location'}"`:''} class="${cur===h?'on':''}"><i class="${i}"></i></a>`).join('')).join('')};
+ return navGrouped().map(([g,l,who],gi)=>(gi?'<span class="rsep" aria-hidden="true"></span>':'')+`<span class="rgh${who?' stage':''}${l.length?'':' off'}" data-stage="${g}">${navHead(g,who)}</span>`+l.map(([h,i,t])=>`<a href="${workflowNavHref(h)}" data-t="${t}" data-s="${NAV_SHORT[h]||t}" title="${t}" data-g="${g}" aria-label="${t}"${cur===h?` aria-current="${'#'+key===h?'page':'location'}"`:''} class="${cur===h?'on':''}"><i class="${i}"></i>${navText(h,t)}</a>`).join('')).join('')};
 /* Unit jadwal dan unit register memakai penamaan fixture berbeda; keduanya ditampilkan tanpa pemetaan. */
 const simUnits=()=>[...new Set([...UNITS,...assetRows.map(a=>a.ultg).filter(u=>/^ULTG (DEMO|CAK)/.test(u))])];
 const roleSimHtml=()=>`<div class="rl" role="group" aria-labelledby="rlab" title="${GUARD_NOTE}"><span class="rlab" id="rlab">Simulasi peran</span><select data-jab aria-labelledby="rlab">${Object.entries(JAB_LVL).map(([lv,name])=>`<optgroup label="${name}">${Object.entries(JAB).filter(([,x])=>x.lvl===lv).map(([k,x])=>`<option value="${k}" ${k===jab?'selected':''}>${x.l}</option>`).join('')}</optgroup>`).join('')}</select><select data-unit-sim ${['UIT','Pusat'].includes(JAB[jab].lvl)?'hidden':''} aria-label="Unit pengguna simulasi (Asumsi demo)" title="Unit pengguna simulasi · Asumsi demo">${simUnits().map(u=>`<option ${u===userUnit?'selected':''}>${u}</option>`).join('')}</select><button type="button" data-notes title="Tampilkan/sembunyikan catatan desain" aria-label="Catatan desain" class="${document.body.classList.contains('notes')?'on':''}"><i class="ri-information-line"></i></button></div>`;
@@ -8647,7 +8674,7 @@ function render(){
    setTrace(null);
    const target='#/'+parts.slice(0,parts[0]==='laporan'?2:1).join('/');
    if(location.hash===target)render();else location.hash=target;
- };document.getElementById('rail').innerHTML=`<div class="logo"><b></b>PLN</div>`+navRailHtml(key)+roleSimHtml();document.querySelector('[data-jab]').onchange=e=>{const focus=main.querySelector('.picked button')?.dataset.focusAsset,old=role;setJab(e.target.value);if(role!==old){if(focus)deskState.focus=focus;deskState.filter='all';saveDesk()}render();document.querySelector('[data-jab]').focus()};document.querySelector('[data-unit-sim]').onchange=e=>{userUnit=e.target.value;localStorage.setItem('pi-unit',userUnit);render()};document.querySelector('[data-notes]').onclick=()=>{const on=document.body.classList.toggle('notes');localStorage.setItem('pi-notes',on?'1':'0');render()};
+ };document.getElementById('rail').innerHTML=`<div class="logo"><b></b>PLN</div>`+navRailHtml(key)+roleSimHtml();{const box=document.getElementById('rail'),on=box.querySelector('[aria-current]');if(on&&on.offsetTop+on.offsetHeight>box.clientHeight)box.scrollTop=on.offsetTop-box.clientHeight/2}document.querySelector('[data-jab]').onchange=e=>{const focus=main.querySelector('.picked button')?.dataset.focusAsset,old=role;setJab(e.target.value);if(role!==old){if(focus)deskState.focus=focus;deskState.filter='all';saveDesk()}render();document.querySelector('[data-jab]').focus()};document.querySelector('[data-unit-sim]').onchange=e=>{userUnit=e.target.value;localStorage.setItem('pi-unit',userUnit);render()};document.querySelector('[data-notes]').onclick=()=>{const on=document.body.classList.toggle('notes');localStorage.setItem('pi-notes',on?'1':'0');render()};
  document.body.classList.toggle('home',!blocked&&key==='/');
  /* ID dan tanggal pendek tidak dipatahkan di tanda hubung. */
  main.querySelectorAll('td,td a').forEach(e=>{const t=e.textContent.trim();if(!e.closest('.a4')&&t.length<21&&/^[\w./]+(-[\w./]+)+$/.test(t))e.classList.add('nw')});
